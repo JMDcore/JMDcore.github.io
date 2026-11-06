@@ -1,0 +1,37 @@
+import { Activity, Search, Wifi } from 'lucide-react';
+import { APP_REGISTRY } from '../../apps/registry';
+import type { WindowInstance } from '../../window-manager/types';
+
+interface TopBarProps {
+  focusedWindow?: WindowInstance;
+}
+
+export function TopBar({ focusedWindow }: TopBarProps) {
+  const activeLabel = focusedWindow
+    ? APP_REGISTRY[focusedWindow.appId].label
+    : 'Escritorio';
+  const time = new Intl.DateTimeFormat('es-ES', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date());
+
+  return (
+    <header className="top-bar glass-surface" role="banner">
+      <div className="top-bar__group">
+        <span className="top-bar__mark" aria-label="JMDCore OS">
+          JM
+        </span>
+        <strong>{activeLabel}</strong>
+        <span className="top-bar__menu">Archivo</span>
+        <span className="top-bar__menu">Ventana</span>
+        <span className="top-bar__menu">Ayuda</span>
+      </div>
+      <div className="top-bar__group top-bar__status" aria-label="Estado del sistema">
+        <span className="top-bar__live"><Activity size={13} /> Operativo</span>
+        <Search size={14} aria-label="Buscar" />
+        <Wifi size={14} aria-label="Conexión disponible" />
+        <time>{time}</time>
+      </div>
+    </header>
+  );
+}
