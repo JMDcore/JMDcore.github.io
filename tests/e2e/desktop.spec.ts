@@ -48,13 +48,57 @@ test('Genie funnels Perfil into its Dock icon and unfolds it again', async ({ pa
   await expect(profile).toHaveAttribute('data-window-transition', 'minimize');
   await expect(profile).toHaveCSS('pointer-events', 'none');
   await expect(profile).toBeVisible();
+  const outgoingHitTest = await profile.evaluate((element) => {
+    const animation = element.getAnimations()[0];
+    animation?.pause();
+    if (animation) animation.currentTime = 180;
+    const wrapper = element.parentElement!;
+    const rect = wrapper.getBoundingClientRect();
+    const points = [
+      [rect.left + rect.width / 2, rect.top + rect.height / 2],
+      [rect.right - 2, rect.top + rect.height / 2],
+    ];
+    const blocked = points.map(([x, y]) => wrapper.contains(document.elementFromPoint(x, y)));
+    animation?.play();
+    return blocked;
+  });
+  expect(outgoingHitTest).toEqual([false, false]);
   await expect(profile).toBeHidden({ timeout: 2_000 });
 
   await profileDockIcon.click();
   await expect(profile).toBeVisible();
   await expect(profile).toHaveAttribute('data-window-transition', 'restore');
   await expect(profile).toHaveCSS('pointer-events', 'none');
+  const restoreAlignment = await profile.evaluate((element) => {
+    const animation = element.getAnimations()[0];
+    animation?.pause();
+    if (animation) animation.currentTime = 0;
+    const frame = element.getBoundingClientRect();
+    const dock = document.querySelector<HTMLElement>('[data-dock-app="profile"]')!.getBoundingClientRect();
+    const result = {
+      x: frame.left + frame.width / 2 - (dock.left + dock.width / 2),
+      y: frame.top + frame.height / 2 - (dock.top + dock.height / 2),
+    };
+    animation?.play();
+    return result;
+  });
+  expect(Math.abs(restoreAlignment.x)).toBeLessThan(3);
+  expect(Math.abs(restoreAlignment.y)).toBeLessThan(3);
   await expect(profile).not.toHaveAttribute('data-window-transition', 'restore', { timeout: 2_000 });
+});
+
+test('Genie yields to a newer Dock activation', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+
+  await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
+  await expect(profile).toHaveAttribute('data-window-transition', 'minimize');
+  await page.locator('[data-dock-app="profile"]').click();
+  await page.waitForTimeout(650);
+
+  await expect(profile).toBeVisible();
+  await expect(page).toHaveURL(/#\/app\/profile$/);
 });
 
 test('uses the desktop menus to control the active workspace', async ({ page }) => {

@@ -775,6 +775,10 @@ textarea {
   will-change: transform, clip-path, filter, opacity;
 }
 
+[data-window-transition-host] {
+  pointer-events: none !important;
+}
+
 .window-frame[data-window-transition] .window-frame__content {
   overflow: hidden;
 }

@@ -62,8 +62,10 @@ describe('Genie window transition runner', () => {
   });
 
   it('keeps the transition state until the exit animation finishes', async () => {
+    const host = document.createElement('div');
     const element = document.createElement('section');
     const dock = document.createElement('button');
+    host.append(element);
     element.getBoundingClientRect = vi.fn(() => windowRect);
     dock.getBoundingClientRect = vi.fn(() => dockRect);
     let finishAnimation!: () => void;
@@ -74,6 +76,7 @@ describe('Genie window transition runner', () => {
     const transition = animateWindowToDock(element, dock, 'minimize');
 
     expect(element).toHaveAttribute('data-window-transition', 'minimize');
+    expect(host).toHaveAttribute('data-window-transition-host', 'minimize');
     expect(animate).toHaveBeenCalledOnce();
     expect(animate.mock.calls[0]?.[0]).toEqual(buildGenieKeyframes('minimize', { x: 26, y: 476 }));
     expect(animate.mock.calls[0]?.[1]).toMatchObject({ duration: 460, fill: 'both' });
@@ -81,6 +84,7 @@ describe('Genie window transition runner', () => {
     finishAnimation();
     await transition;
     expect(element).not.toHaveAttribute('data-window-transition');
+    expect(host).not.toHaveAttribute('data-window-transition-host');
   });
 
   it('measures the live rectangles and reverses the motion when restoring', async () => {
@@ -88,7 +92,10 @@ describe('Genie window transition runner', () => {
     const dock = document.createElement('button');
     const movedWindow = new DOMRect(240, 90, 620, 480);
     const movedDock = new DOMRect(920, 760, 52, 52);
-    element.getBoundingClientRect = vi.fn(() => movedWindow);
+    const arrivalShiftedWindow = new DOMRect(240, 124, 620, 480);
+    element.getBoundingClientRect = vi.fn(() => (
+      element.dataset.windowTransition === 'restore' ? movedWindow : arrivalShiftedWindow
+    ));
     dock.getBoundingClientRect = vi.fn(() => movedDock);
     const animate = vi.fn<AnimateElement>(() => ({ finished: Promise.resolve() } as unknown as Animation));
     Object.defineProperty(element, 'animate', { configurable: true, value: animate });

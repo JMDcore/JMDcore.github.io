@@ -113,13 +113,18 @@ async function runGenieTransition(
     return;
   }
 
-  const vector = calculateDockVector(
-    element.getBoundingClientRect(),
-    dock.getBoundingClientRect(),
-  );
+  const host = element.parentElement;
   element.dataset.windowTransition = kind;
+  if (host) host.dataset.windowTransitionHost = kind;
   let animation: Animation | undefined;
   try {
+    // A freshly restored window can still be running its CSS arrival animation.
+    // Cancel it before measuring so the Genie starts from the settled frame.
+    element.getAnimations?.().forEach((activeAnimation) => activeAnimation.cancel());
+    const vector = calculateDockVector(
+      element.getBoundingClientRect(),
+      dock.getBoundingClientRect(),
+    );
     animation = element.animate(buildGenieKeyframes(kind, vector), {
       duration: transitionDurations[kind],
       easing: kind === 'restore'
@@ -133,6 +138,7 @@ async function runGenieTransition(
   } finally {
     animation?.cancel?.();
     delete element.dataset.windowTransition;
+    if (host) delete host.dataset.windowTransitionHost;
   }
 }
 

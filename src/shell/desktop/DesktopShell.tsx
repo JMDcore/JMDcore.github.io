@@ -42,6 +42,8 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const missionReturnFocusRef = useRef<HTMLElement | null>(null);
   const transitioningWindowsRef = useRef(new Set<string>());
+  const transitionSequenceRef = useRef(0);
+  const windowTransitionTokensRef = useRef(new Map<string, number>());
   const opaque = requiresOpaqueGlass();
   const searchIndex = useMemo(() => buildSearchIndex(portfolioContent), []);
   const focusedWindow = useMemo(
@@ -91,10 +93,13 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     const window = windows.find((candidate) => candidate.appId === appId);
     if (!window) {
       dispatch({ type: 'open', appId });
-    } else if (window.minimized) {
-      dispatch({ type: 'restore', windowId: window.id });
     } else {
-      dispatch({ type: 'focus', windowId: window.id });
+      invalidateWindowTransition(window.id);
+      if (window.minimized) {
+        dispatch({ type: 'restore', windowId: window.id });
+      } else {
+        dispatch({ type: 'focus', windowId: window.id });
+      }
     }
   }
 
@@ -104,6 +109,34 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
 
   function dockIcon(appId: AppId) {
     return document.querySelector<HTMLElement>(`[data-dock-app="${appId}"]`);
+  }
+
+  function beginWindowTransition(windowId: string) {
+    const token = ++transitionSequenceRef.current;
+    windowTransitionTokensRef.current.set(windowId, token);
+    transitioningWindowsRef.current.add(windowId);
+    return token;
+  }
+
+  function isCurrentWindowTransition(windowId: string, token: number) {
+    return windowTransitionTokensRef.current.get(windowId) === token;
+  }
+
+  function finishWindowTransition(windowId: string, token: number) {
+    if (!isCurrentWindowTransition(windowId, token)) return;
+    windowTransitionTokensRef.current.delete(windowId);
+    transitioningWindowsRef.current.delete(windowId);
+  }
+
+  function invalidateWindowTransition(windowId: string) {
+    if (!transitioningWindowsRef.current.has(windowId)) return;
+    windowTransitionTokensRef.current.set(windowId, ++transitionSequenceRef.current);
+    windowFrame(windowId)?.getAnimations?.().forEach((animation) => animation.cancel());
+    transitioningWindowsRef.current.delete(windowId);
+  }
+
+  function invalidateAllWindowTransitions() {
+    [...transitioningWindowsRef.current].forEach(invalidateWindowTransition);
   }
 
   async function requestWindowExit(window: WindowInstance, kind: WindowExitKind) {
@@ -117,22 +150,23 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
       return;
     }
 
-    transitioningWindowsRef.current.add(window.id);
+    const token = beginWindowTransition(window.id);
     try {
       await animateWindowToDock(frame, icon, kind);
-      dispatch(action);
+      if (isCurrentWindowTransition(window.id, token)) dispatch(action);
     } finally {
-      transitioningWindowsRef.current.delete(window.id);
+      finishWindowTransition(window.id, token);
     }
   }
 
   function restoreWindowFromDock(window: WindowInstance) {
     if (transitioningWindowsRef.current.has(window.id)) return;
-    transitioningWindowsRef.current.add(window.id);
+    const token = beginWindowTransition(window.id);
     dispatch({ type: 'restore', windowId: window.id });
     requestAnimationFrame(() => {
+      if (!isCurrentWindowTransition(window.id, token)) return;
       void animateWindowFromDock(windowFrame(window.id), dockIcon(window.appId))
-        .finally(() => transitioningWindowsRef.current.delete(window.id));
+        .finally(() => finishWindowTransition(window.id, token));
     });
   }
 
@@ -178,6 +212,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
           }}
           onOpenMissionControl={openMissionControl}
           onResetDesktop={() => {
+            invalidateAllWindowTransitions();
             resetDesktop(desktopViewport());
             navigateToRoute({ kind: 'home' });
           }}

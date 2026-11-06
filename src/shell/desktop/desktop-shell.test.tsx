@@ -149,6 +149,37 @@ describe('DesktopShell', () => {
     finishers[0]?.();
   });
 
+  it('keeps Perfil open when Dock activation supersedes a pending minimize', async () => {
+    const { finishers } = installControlledAnimations();
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Perfil' }));
+    await act(async () => {
+      finishers[0]?.();
+      await Promise.resolve();
+    });
+
+    expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+    expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'profile')?.minimized).toBe(false);
+  });
+
+  it('does not let a pending minimize alter a newly reset desktop', async () => {
+    const { finishers } = installControlledAnimations();
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Archivo' }));
+    fireEvent.click(within(screen.getByRole('menu', { name: 'Archivo' })).getByRole('menuitem', { name: 'Restablecer escritorio' }));
+    await act(async () => {
+      finishers[0]?.();
+      await Promise.resolve();
+    });
+
+    expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+    expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'profile')?.minimized).toBe(false);
+  });
+
   it('minimizes immediately without animation when JMDCore reduced motion is active', () => {
     const { animate } = installControlledAnimations();
     document.documentElement.dataset.motion = 'reduced';
