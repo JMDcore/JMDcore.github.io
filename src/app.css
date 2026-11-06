@@ -1,0 +1,80 @@
+@import './design-system/tokens.css';
+@import './design-system/glass.css';
+@import './design-system/controls.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at 76% 18%, rgba(255, 255, 255, 0.9), transparent 22%),
+    linear-gradient(145deg, #eaf8ff 0%, #a6d8f4 30%, #7589e8 64%, #ab80cc 100%);
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+}
+
+.foundation-shell {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.foundation-shell__mark {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--space-4);
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-md);
+  color: white;
+  background: linear-gradient(145deg, #6fc7ff, #6d66ee 55%, #d778d8);
+  box-shadow: 0 16px 38px rgba(70, 65, 160, 0.32);
+  font-weight: 800;
+}
+
+.foundation-shell__eyebrow {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foundation-shell h1 {
+  margin: var(--space-2) 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: -0.06em;
+}
+
+.foundation-shell p:last-child {
+  color: var(--color-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

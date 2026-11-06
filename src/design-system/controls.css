@@ -1,0 +1,13 @@
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-focus) 72%, white);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+}

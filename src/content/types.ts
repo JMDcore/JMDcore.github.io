@@ -1,0 +1,69 @@
+export interface ProfileContent {
+  name: string;
+  role: string;
+  headline: string;
+  summary: string;
+  quote: string;
+  currentStatus: string;
+  university: string;
+  focus: string[];
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  category: string;
+  status: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  stack: string[];
+  repositoryUrl?: string;
+}
+
+export interface Credential {
+  id: string;
+  title: string;
+  issuer: string;
+  area: string;
+  status: string;
+  verificationUrl: string;
+}
+
+export interface TimelineEntry {
+  id: string;
+  date: string;
+  sortOrder: number;
+  title: string;
+  description: string;
+  kind: 'education' | 'project' | 'credential';
+}
+
+export interface ContactLinks {
+  email: string;
+  github: string;
+  linkedin: string;
+}
+
+export interface OptionalCv {
+  available: boolean;
+  downloadUrl?: string;
+}
+
+export interface Capability {
+  id: string;
+  title: string;
+  description: string;
+  technologies: string[];
+}
+
+export interface PortfolioContent {
+  locale: 'es';
+  profile: ProfileContent;
+  projects: Project[];
+  credentials: Credential[];
+  timeline: TimelineEntry[];
+  capabilities: Capability[];
+  contact: ContactLinks;
+  cv: OptionalCv;
+}

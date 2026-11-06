@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --color-ink: #172033;
+  --color-ink-muted: #526078;
+  --color-surface: rgba(248, 251, 255, 0.62);
+  --color-surface-strong: rgba(248, 251, 255, 0.88);
+  --color-border: rgba(255, 255, 255, 0.54);
+  --color-accent: #4f75e8;
+  --color-focus: #245eea;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --blur-glass: 28px;
+  --shadow-window: 0 24px 70px rgba(29, 39, 82, 0.24);
+  --duration-fast: 160ms;
+  --duration-medium: 240ms;
+  --duration-slow: 320ms;
+  font-family:
+    Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", sans-serif;
+}
