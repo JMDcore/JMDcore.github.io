@@ -38,6 +38,25 @@ test('moves, minimizes and restores a real window', async ({ page }) => {
   await expect(profile).toBeVisible();
 });
 
+test('Genie funnels Perfil into its Dock icon and unfolds it again', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const profileDockIcon = page.locator('[data-dock-app="profile"]');
+
+  await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
+  await expect(profile).toHaveAttribute('data-window-transition', 'minimize');
+  await expect(profile).toHaveCSS('pointer-events', 'none');
+  await expect(profile).toBeVisible();
+  await expect(profile).toBeHidden({ timeout: 2_000 });
+
+  await profileDockIcon.click();
+  await expect(profile).toBeVisible();
+  await expect(profile).toHaveAttribute('data-window-transition', 'restore');
+  await expect(profile).toHaveCSS('pointer-events', 'none');
+  await expect(profile).not.toHaveAttribute('data-window-transition', 'restore', { timeout: 2_000 });
+});
+
 test('uses the desktop menus to control the active workspace', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');

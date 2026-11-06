@@ -766,6 +766,19 @@ textarea {
   animation: window-maximize 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.window-frame[data-window-transition] {
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transition: none;
+  will-change: transform, clip-path, filter, opacity;
+}
+
+.window-frame[data-window-transition] .window-frame__content {
+  overflow: hidden;
+}
+
 @keyframes window-arrive {
   from { opacity: 0; filter: blur(9px) saturate(0.75); transform: translateY(34px) scale(0.94); }
 }

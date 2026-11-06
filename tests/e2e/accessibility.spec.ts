@@ -90,3 +90,15 @@ test('reduced motion skips boot and opaque fallback remains legible', async ({ p
   expect(background).not.toContain('0.88');
   await expectNoAxeViolations(page, '[data-window-id="window-profile"]');
 });
+
+test('Genie is skipped when reduced motion is requested', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const profile = page.locator('[data-window-id="window-profile"]');
+
+  await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
+
+  await expect(profile).toBeHidden();
+  await expect(profile).not.toHaveAttribute('data-window-transition');
+  await expectNoAxeViolations(page);
+});

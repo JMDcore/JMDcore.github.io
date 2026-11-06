@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { portfolioContent } from '../content/portfolio';
 import { useWindowStore } from '../window-manager/store';
 import { DesktopShell } from './desktop/DesktopShell';
@@ -34,9 +34,14 @@ describe('advanced desktop navigation', () => {
   beforeEach(() => {
     window.location.hash = '#/';
     window.localStorage.clear();
+    document.documentElement.dataset.motion = 'reduced';
     act(() => {
       useWindowStore.getState().resetDesktop({ width: 1440, height: 870 });
     });
+  });
+
+  afterEach(() => {
+    delete document.documentElement.dataset.motion;
   });
 
   it('opens Spotlight from its button and activates a result', () => {
