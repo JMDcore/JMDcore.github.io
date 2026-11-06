@@ -1,32 +1,6 @@
-import {
-  Activity,
-  Blocks,
-  FileUser,
-  Folder,
-  GraduationCap,
-  LayoutDashboard,
-  Milestone,
-  Send,
-  Settings,
-  SquareTerminal,
-  UserRound,
-  type LucideIcon,
-} from 'lucide-react';
 import { APP_REGISTRY, type AppId } from '../../apps/registry';
+import { AppIcon } from '../../design-system/AppIcon';
 import type { WindowInstance } from '../../window-manager/types';
-
-const icons: Record<AppId, LucideIcon> = {
-  profile: UserRound,
-  projects: Blocks,
-  academy: GraduationCap,
-  terminal: SquareTerminal,
-  monitor: Activity,
-  finder: Folder,
-  timeline: Milestone,
-  cv: FileUser,
-  contact: Send,
-  settings: Settings,
-};
 
 interface DockProps {
   windows: WindowInstance[];
@@ -41,7 +15,6 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
       {(Object.keys(APP_REGISTRY) as AppId[]).map((appId) => {
         const definition = APP_REGISTRY[appId];
         const window = windows.find((candidate) => candidate.appId === appId);
-        const Icon = icons[appId];
         const active = window?.id === focusedWindowId && !window.minimized;
 
         return (
@@ -55,7 +28,7 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
             data-active={active.toString()}
             onClick={() => onAppClick(appId)}
           >
-            <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
+            <AppIcon iconId={appId} />
             {window ? <span className="dock__indicator" aria-hidden="true" /> : null}
           </button>
         );
@@ -68,7 +41,7 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
         title="Mission Control"
         onClick={(event) => onOpenMissionControl(event.currentTarget)}
       >
-        <LayoutDashboard size={21} strokeWidth={1.8} aria-hidden="true" />
+        <AppIcon iconId="mission" />
       </button>
     </div>
   );

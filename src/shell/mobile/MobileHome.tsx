@@ -1,33 +1,11 @@
 import {
   Activity,
-  Blocks,
   ChevronRight,
   Compass,
-  FileUser,
-  Folder,
-  GraduationCap,
-  Milestone,
-  Send,
-  Settings,
-  SquareTerminal,
-  UserRound,
-  type LucideIcon,
 } from 'lucide-react';
 import { APP_REGISTRY, type AppId } from '../../apps/registry';
 import { portfolioContent } from '../../content/portfolio';
-
-const icons: Record<AppId, LucideIcon> = {
-  profile: UserRound,
-  projects: Blocks,
-  academy: GraduationCap,
-  terminal: SquareTerminal,
-  monitor: Activity,
-  finder: Folder,
-  timeline: Milestone,
-  cv: FileUser,
-  contact: Send,
-  settings: Settings,
-};
+import { AppIcon } from '../../design-system/AppIcon';
 
 const orderedApps = (Object.keys(APP_REGISTRY) as AppId[]).sort(
   (left, right) => APP_REGISTRY[left].mobilePriority - APP_REGISTRY[right].mobilePriority,
@@ -41,10 +19,9 @@ interface MobileHomeProps {
 
 function AppButton({ appId, onOpen }: { appId: AppId; onOpen(appId: AppId): void }) {
   const app = APP_REGISTRY[appId];
-  const Icon = icons[appId];
   return (
     <button type="button" aria-label={`Abrir ${app.label}`} onClick={() => onOpen(appId)}>
-      <span className={`mobile-app-icon mobile-app-icon--${appId}`}><Icon size={24} strokeWidth={1.7} aria-hidden="true" /></span>
+      <span className="mobile-app-icon"><AppIcon iconId={appId} /></span>
       <small>{app.label}</small>
     </button>
   );
