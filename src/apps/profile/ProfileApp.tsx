@@ -15,6 +15,16 @@ export function ProfileApp() {
           <div className="profile-preview__focus" aria-label="Áreas de interés">
             {profile.focus.map((item) => <span key={item}>{item}</span>)}
           </div>
+          <div className="profile-app__evidence" aria-label="Evidencia del portfolio">
+            <strong>{portfolioContent.projects.length} proyectos</strong>
+            <strong>{capabilities.length} capacidades</strong>
+            <strong>
+              {portfolioContent.credentials.length}{' '}
+              {portfolioContent.credentials.length === 1
+                ? 'credencial verificada'
+                : 'credenciales verificadas'}
+            </strong>
+          </div>
           <div className="profile-app__links" aria-label="Enlaces profesionales">
             <a href={contact.github} target="_blank" rel="noreferrer">
               <Code2 size={16} /> GitHub

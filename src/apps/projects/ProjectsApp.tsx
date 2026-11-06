@@ -9,6 +9,9 @@ export function ProjectsApp() {
   const selected =
     portfolioContent.projects.find(({ id }) => id === selectedId) ??
     portfolioContent.projects[0];
+  const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
+  const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
+  const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
 
   return (
     <div className="os-app projects-app">
@@ -33,7 +36,10 @@ export function ProjectsApp() {
         </div>
       </aside>
       <article className="projects-app__detail">
-        <div className="projects-app__status"><span />{selected.status}</div>
+        <div className="projects-app__meta">
+          <p>Proyecto {projectPosition} de {projectCount}</p>
+          <div className="projects-app__status"><span />{selected.status}</div>
+        </div>
         <h1>{selected.name}</h1>
         <p className="projects-app__summary">{selected.summary}</p>
         <div className="projects-app__visual" data-project={selected.id} aria-hidden="true">
@@ -46,14 +52,17 @@ export function ProjectsApp() {
           <div><dt>Solución</dt><dd>{selected.solution}</dd></div>
         </dl>
         <footer className="projects-app__footer">
-          <div className="tag-list">
-            {selected.stack.map((technology) => <span key={technology}>{technology}</span>)}
+          <div className="projects-app__architecture">
+            <strong>Arquitectura</strong>
+            <div className="tag-list">
+              {selected.stack.map((technology) => <span key={technology}>{technology}</span>)}
+            </div>
           </div>
           {selected.repositoryUrl ? (
             <a href={selected.repositoryUrl} target="_blank" rel="noreferrer">
               <Code2 size={16} /> Repositorio <ExternalLink size={14} />
             </a>
-          ) : null}
+          ) : <span className="projects-app__repository-status">Repositorio no publicado</span>}
         </footer>
       </article>
     </div>

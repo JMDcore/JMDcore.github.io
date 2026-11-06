@@ -23,6 +23,9 @@ describe('primary portfolio apps', () => {
       'href',
       'https://github.com/JMDcore',
     );
+    expect(screen.getByText('3 proyectos')).toBeInTheDocument();
+    expect(screen.getByText('4 capacidades')).toBeInTheDocument();
+    expect(screen.getByText('1 credencial verificada')).toBeInTheDocument();
   });
 
   it('opens the linked ClientFlow project detail', () => {
@@ -37,6 +40,21 @@ describe('primary portfolio apps', () => {
     expect(screen.getByRole('heading', { name: 'ClientFlow' })).toBeInTheDocument();
     expect(screen.getByText(/CRM ligero para organizar clientes/)).toBeInTheDocument();
     expect(screen.getByText('MVP funcional')).toBeInTheDocument();
+  });
+
+  it('presents every project as an honest case study without inventing links', () => {
+    window.history.replaceState(null, '', '#/projects/changelens');
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    expect(screen.getByText('Proyecto 02 de 03')).toBeInTheDocument();
+    expect(screen.getByText('Arquitectura')).toBeInTheDocument();
+    expect(screen.getByText('Repositorio no publicado')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Repositorio/i })).not.toBeInTheDocument();
   });
 
   it('shows only real academic and verified credential records', () => {

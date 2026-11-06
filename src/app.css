@@ -836,6 +836,23 @@ textarea {
   line-height: 1.68;
 }
 
+.profile-app__evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 1.1rem;
+}
+
+.profile-app__evidence strong {
+  border: 1px solid rgba(70, 99, 143, 0.12);
+  border-radius: 999px;
+  padding: 6px 9px;
+  color: #315f8d;
+  background: rgba(255, 255, 255, 0.36);
+  font-size: 0.66rem;
+  font-weight: 760;
+}
+
 .profile-app__links {
   display: flex;
   flex-wrap: wrap;
@@ -1021,6 +1038,22 @@ textarea {
   padding: clamp(1.8rem, 4vw, 3.2rem);
 }
 
+.projects-app__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projects-app__meta > p {
+  margin: 0;
+  color: #667b98;
+  font-size: 0.64rem;
+  font-weight: 780;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
 .projects-app__status {
   display: inline-flex;
   align-items: center;
@@ -1148,6 +1181,27 @@ textarea {
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.35rem;
+}
+
+.projects-app__architecture {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.projects-app__architecture > strong {
+  color: #62739c;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.projects-app__repository-status {
+  flex: 0 0 auto;
+  color: #78879a;
+  font-size: 0.67rem;
+  font-weight: 700;
 }
 
 .academy-app,
