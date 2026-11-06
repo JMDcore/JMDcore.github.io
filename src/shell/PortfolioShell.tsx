@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { BootScreen } from './desktop/BootScreen';
 import { DesktopShell } from './desktop/DesktopShell';
+import { MobileShell } from './mobile/MobileShell';
 
 const BOOT_SEEN_KEY = 'jmdcore-os:boot-seen';
 
@@ -20,6 +22,7 @@ function shouldShowBoot(reducedMotion: boolean) {
 
 export function PortfolioShell() {
   const reducedMotion = useReducedMotionPreference();
+  const mobile = useMediaQuery('(max-width: 767px)');
   const [booting, setBooting] = useState(() => shouldShowBoot(reducedMotion));
 
   useEffect(() => {
@@ -39,7 +42,7 @@ export function PortfolioShell() {
 
   return (
     <PortfolioRouter>
-      <DesktopShell />
+      {mobile ? <MobileShell /> : <DesktopShell />}
       {booting ? <BootScreen onComplete={completeBoot} /> : null}
     </PortfolioRouter>
   );
