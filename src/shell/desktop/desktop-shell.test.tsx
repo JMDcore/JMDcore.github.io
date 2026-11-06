@@ -34,7 +34,7 @@ describe('DesktopShell', () => {
   it('renders the top bar, dock and approved living desktop windows', () => {
     render(<DesktopShell />);
 
-    expect(screen.getByRole('banner')).toBeInTheDocument();
+    expect(screen.getByRole('toolbar', { name: 'Barra de menú' })).toBeInTheDocument();
     expect(screen.getByRole('toolbar', { name: 'Aplicaciones' })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Monitor del sistema' })).toBeInTheDocument();

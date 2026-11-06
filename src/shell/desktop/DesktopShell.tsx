@@ -14,7 +14,7 @@ import { WindowLayer } from './WindowLayer';
 function desktopViewport() {
   return {
     width: Math.max(320, window.innerWidth),
-    height: Math.max(420, window.innerHeight - 30),
+    height: Math.max(1, window.innerHeight - 30),
   };
 }
 
@@ -30,6 +30,7 @@ export function DesktopShell() {
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [missionControlOpen, setMissionControlOpen] = useState(false);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const missionReturnFocusRef = useRef<HTMLElement | null>(null);
   const opaque = requiresOpaqueGlass();
   const searchIndex = useMemo(() => buildSearchIndex(portfolioContent), []);
   const focusedWindow = useMemo(
@@ -49,6 +50,17 @@ export function DesktopShell() {
     queueMicrotask(() => searchButtonRef.current?.focus());
   }, []);
 
+  const closeMissionControl = useCallback(() => {
+    setMissionControlOpen(false);
+    queueMicrotask(() => missionReturnFocusRef.current?.focus());
+  }, []);
+
+  const openMissionControl = useCallback((trigger: HTMLButtonElement) => {
+    missionReturnFocusRef.current = trigger;
+    setSpotlightOpen(false);
+    setMissionControlOpen(true);
+  }, []);
+
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === 'k') {
@@ -57,14 +69,14 @@ export function DesktopShell() {
         setSpotlightOpen(true);
       } else if (event.key === 'Escape') {
         if (spotlightOpen) closeSpotlight();
-        if (missionControlOpen) setMissionControlOpen(false);
+        if (missionControlOpen) closeMissionControl();
       }
     };
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
-  }, [closeSpotlight, missionControlOpen, spotlightOpen]);
+  }, [closeMissionControl, closeSpotlight, missionControlOpen, spotlightOpen]);
 
-  function handleAppClick(appId: AppId) {
+  function activateApp(appId: AppId) {
     const window = windows.find((candidate) => candidate.appId === appId);
     if (!window) {
       dispatch({ type: 'open', appId });
@@ -75,9 +87,14 @@ export function DesktopShell() {
     }
   }
 
+  function handleDockAppClick(appId: AppId) {
+    activateApp(appId);
+    navigateToRoute({ kind: 'app', appId });
+  }
+
   function handleRoute(route: PortfolioRoute) {
-    if (route.kind === 'app') handleAppClick(route.appId);
-    if (route.kind === 'project') handleAppClick('projects');
+    if (route.kind === 'app') activateApp(route.appId);
+    if (route.kind === 'project') activateApp('projects');
     navigateToRoute(route);
     closeSpotlight();
   }
@@ -85,51 +102,53 @@ export function DesktopShell() {
   function handleMissionSelect(window: WindowInstance) {
     dispatch({ type: window.minimized ? 'restore' : 'focus', windowId: window.id });
     setMissionControlOpen(false);
+    queueMicrotask(() => {
+      document.querySelector<HTMLElement>(`[data-window-id="${window.id}"]`)?.focus();
+    });
   }
 
   return (
     <main className="desktop-shell" aria-label="Escritorio JMDCore OS">
       <div className="desktop-shell__aurora desktop-shell__aurora--one" aria-hidden="true" />
       <div className="desktop-shell__aurora desktop-shell__aurora--two" aria-hidden="true" />
-      <TopBar
-        focusedWindow={focusedWindow}
-        onOpenSpotlight={() => {
-          setMissionControlOpen(false);
-          setSpotlightOpen(true);
-        }}
-        onOpenMissionControl={() => {
-          setSpotlightOpen(false);
-          setMissionControlOpen(true);
-        }}
-        searchButtonRef={searchButtonRef}
-      />
-      <div className="desktop-workspace">
-        <WindowLayer
+      <div
+        className="desktop-shell__surface"
+        inert={spotlightOpen || missionControlOpen ? true : undefined}
+      >
+        <TopBar
+          focusedWindow={focusedWindow}
+          onOpenSpotlight={() => {
+            setMissionControlOpen(false);
+            setSpotlightOpen(true);
+          }}
+          onOpenMissionControl={openMissionControl}
+          searchButtonRef={searchButtonRef}
+        />
+        <div className="desktop-workspace">
+          <WindowLayer
+            windows={windows}
+            focusedWindowId={focusedWindowId}
+            opaque={opaque}
+          />
+          <div className="desktop-note glass-surface" aria-label="Ahora mismo">
+            <span>AHORA MISMO</span>
+            <strong>Construyendo productos y terminando el grado.</strong>
+          </div>
+        </div>
+        <Dock
           windows={windows}
           focusedWindowId={focusedWindowId}
-          opaque={opaque}
+          onAppClick={handleDockAppClick}
+          onOpenMissionControl={openMissionControl}
         />
-        <div className="desktop-note glass-surface" aria-label="Ahora mismo">
-          <span>AHORA MISMO</span>
-          <strong>Construyendo productos y terminando el grado.</strong>
-        </div>
       </div>
-      <Dock
-        windows={windows}
-        focusedWindowId={focusedWindowId}
-        onAppClick={handleAppClick}
-        onOpenMissionControl={() => {
-          setSpotlightOpen(false);
-          setMissionControlOpen(true);
-        }}
-      />
       {spotlightOpen ? (
         <Spotlight index={searchIndex} onActivate={handleRoute} onClose={closeSpotlight} />
       ) : null}
       {missionControlOpen ? (
         <MissionControl
           windows={windows}
-          onClose={() => setMissionControlOpen(false)}
+          onClose={closeMissionControl}
           onSelect={handleMissionSelect}
         />
       ) : null}

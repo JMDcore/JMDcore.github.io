@@ -8,6 +8,7 @@ interface WindowFrameProps extends PropsWithChildren {
   viewport: Viewport;
   active: boolean;
   opaque: boolean;
+  hidden?: boolean;
   onFocus(): void;
   onMinimize(): void;
   onMaximize(): void;
@@ -20,6 +21,7 @@ export function WindowFrame({
   viewport,
   active,
   opaque,
+  hidden,
   onFocus,
   onMinimize,
   onMaximize,
@@ -36,11 +38,11 @@ export function WindowFrame({
       cancel=".window-frame__controls,button,a,input,textarea,select"
       position={{ x: window.geometry.x, y: window.geometry.y }}
       size={{ width: window.geometry.width, height: window.geometry.height }}
-      minWidth={app.minSize.width}
-      minHeight={app.minSize.height}
+      minWidth={Math.min(app.minSize.width, Math.max(1, viewport.width - 24))}
+      minHeight={Math.min(app.minSize.height, Math.max(1, viewport.height - 24))}
       disableDragging={window.maximized}
       enableResizing={!window.maximized}
-      style={{ zIndex: window.zIndex }}
+      style={{ zIndex: window.zIndex, display: hidden ? 'none' : undefined }}
       onDragStart={onFocus}
       onDragStop={(_event, data) =>
         onGeometryChange({ ...window.geometry, x: data.x, y: data.y })
@@ -58,6 +60,7 @@ export function WindowFrame({
       <section
         className={`window-frame glass-surface ${active ? 'window-frame--active' : ''} ${opaque ? 'glass-surface--opaque' : ''}`}
         role="dialog"
+        tabIndex={-1}
         aria-label={app.label}
         data-window-id={window.id}
         onMouseDown={onFocus}
@@ -86,7 +89,7 @@ export function WindowFrame({
           <strong>{app.label}</strong>
           <span className="window-frame__spacer" aria-hidden="true" />
         </div>
-        <div className="window-frame__content">{children}</div>
+        <div className="window-frame__content" tabIndex={0}>{children}</div>
       </section>
     </Rnd>
   );

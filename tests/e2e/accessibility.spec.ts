@@ -27,6 +27,16 @@ test('home, primary apps, Spotlight and Terminal have no detectable axe violatio
 
   await page.getByRole('button', { name: 'Abrir Terminal' }).click();
   await expectNoAxeViolations(page, '[data-window-id="window-terminal"]');
+  await expectNoAxeViolations(page);
+});
+
+test('adaptive mobile home has a valid accessible page structure', async ({ page }) => {
+  await skipBoot(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  await expect(page.getByRole('main', { name: 'Inicio JMDCore OS' })).toBeVisible();
+  await expectNoAxeViolations(page);
 });
 
 test('keyboard navigation opens and closes Spotlight without trapping focus', async ({ page }) => {
@@ -59,6 +69,7 @@ test('reduced motion skips boot and opaque fallback remains legible', async ({ p
   const profile = page.getByRole('dialog', { name: 'Perfil' });
   await expect(profile).toHaveClass(/glass-surface--opaque/);
   const background = await profile.evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(background).not.toBe('rgba(0, 0, 0, 0)');
+  expect(background).not.toMatch(/rgba\([^)]*,\s*0(?:\.|\))/);
+  expect(background).not.toContain('0.88');
   await expectNoAxeViolations(page, '[data-window-id="window-profile"]');
 });

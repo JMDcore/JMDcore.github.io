@@ -51,12 +51,16 @@ export function MobileHome({ onOpen }: MobileHomeProps) {
   return (
     <main className="mobile-home" aria-label="Inicio JMDCore OS">
       <header className="mobile-home__header">
-        <div><span>JMDCore OS</span><strong>Hola, soy José Miguel.</strong></div>
+        <div><span>JMDCore OS</span><h1>Hola, soy José Miguel.</h1></div>
         <span className="mobile-home__avatar" aria-hidden="true">JM</span>
       </header>
 
       <section className="mobile-widgets" aria-label="Resumen">
-        <button className="mobile-widget mobile-widget--profile" type="button" aria-label="Perfil destacado" onClick={() => onOpen('profile')}>
+        <button
+          className="mobile-widget mobile-widget--profile"
+          type="button"
+          onClick={() => onOpen('profile')}
+        >
           <span className="app-eyebrow">PERFIL</span>
           <strong>{portfolioContent.profile.headline}</strong>
           <small>{portfolioContent.profile.focus.join(' · ')}</small>

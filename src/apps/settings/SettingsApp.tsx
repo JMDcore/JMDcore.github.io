@@ -1,44 +1,23 @@
 import { RotateCcw } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useWindowStore } from '../../window-manager/store';
-
-interface VisualPreferences {
-  reducedMotion: boolean;
-  reducedTransparency: boolean;
-  highContrast: boolean;
-}
-
-const STORAGE_KEY = 'jmdcore-os:visual-preferences';
-const defaults: VisualPreferences = {
-  reducedMotion: false,
-  reducedTransparency: false,
-  highContrast: false,
-};
-
-function loadPreferences(): VisualPreferences {
-  try {
-    return { ...defaults, ...JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}') };
-  } catch {
-    return defaults;
-  }
-}
-
-function applyPreferences(preferences: VisualPreferences) {
-  document.documentElement.dataset.motion = preferences.reducedMotion ? 'reduced' : 'full';
-  document.documentElement.dataset.transparency = preferences.reducedTransparency ? 'reduced' : 'full';
-  document.documentElement.dataset.contrast = preferences.highContrast ? 'high' : 'standard';
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
-}
+import {
+  applyVisualPreferences,
+  loadVisualPreferences,
+  type VisualPreferences,
+} from './preferences';
 
 export function SettingsApp() {
   const resetDesktop = useWindowStore((state) => state.resetDesktop);
   const viewport = useWindowStore((state) => state.viewport);
-  const [preferences, setPreferences] = useState(loadPreferences);
+  const [preferences, setPreferences] = useState(loadVisualPreferences);
+
+  useEffect(() => applyVisualPreferences(preferences, false), [preferences]);
 
   function update(key: keyof VisualPreferences) {
     setPreferences((current) => {
       const next = { ...current, [key]: !current[key] };
-      applyPreferences(next);
+      applyVisualPreferences(next);
       return next;
     });
   }

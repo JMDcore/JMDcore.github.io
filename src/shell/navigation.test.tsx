@@ -80,4 +80,30 @@ describe('advanced desktop navigation', () => {
     expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Mission Control' })).not.toBeInTheDocument();
   });
+
+  it('makes the desktop inert while Mission Control is open and restores launcher focus', async () => {
+    render(<DesktopShell />);
+    const trigger = screen.getAllByRole('button', { name: 'Mostrar Mission Control' })[0];
+    fireEvent.click(trigger);
+
+    expect(document.querySelector('.desktop-shell__surface')).toHaveAttribute('inert');
+    expect(screen.getByRole('button', { name: 'Cerrar Mission Control' })).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('preserves Terminal history while minimizing and restoring its window', () => {
+    render(<DesktopShell />);
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Terminal' }));
+    const command = screen.getByRole('textbox', { name: 'Comando' });
+    fireEvent.change(command, { target: { value: 'whoami' } });
+    fireEvent.submit(command.closest('form')!);
+    expect(screen.getByText(/José Miguel Díaz —/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar Terminal' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Terminal' }));
+
+    expect(screen.getByText(/José Miguel Díaz —/)).toBeInTheDocument();
+  });
 });

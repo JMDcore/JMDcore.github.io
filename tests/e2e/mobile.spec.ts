@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 test('uses the adaptive home and full-screen app views', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('button', { name: 'Perfil destacado' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Investigar el problema/ })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Estado del sistema' })).toBeVisible();
   const grid = page.getByRole('navigation', { name: 'Todas las aplicaciones' });
   await expect(grid.getByRole('button')).toHaveCount(10);

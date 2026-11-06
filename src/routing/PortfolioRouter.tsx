@@ -28,6 +28,8 @@ export function PortfolioRouter({ children }: PropsWithChildren) {
         dispatch({ type: 'open', appId: nextRoute.appId });
       } else if (nextRoute.kind === 'project') {
         dispatch({ type: 'open', appId: 'projects' });
+      } else {
+        dispatch({ type: 'focus', windowId: 'window-profile' });
       }
     };
 

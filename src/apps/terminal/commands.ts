@@ -74,14 +74,14 @@ export function executeTerminalCommand(
 
   if (command === 'open' && arguments_.length === 1) {
     const appId = arguments_[0] as AppId;
-    if (appId in APP_REGISTRY) {
+    if (Object.hasOwn(APP_REGISTRY, appId)) {
       context.openApp(appId);
       context.navigate({ kind: 'app', appId });
       return { lines: [`Abriendo ${APP_REGISTRY[appId].label}…`] };
     }
   }
 
-  const handler = commands[normalized];
+  const handler = Object.hasOwn(commands, normalized) ? commands[normalized] : undefined;
   if (handler) return handler(context);
 
   return {

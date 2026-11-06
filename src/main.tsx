@@ -1,7 +1,16 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { initializeVisualPreferences } from './apps/settings/preferences';
 import './app.css';
+
+initializeVisualPreferences();
+if (
+  typeof CSS !== 'undefined' &&
+  !CSS.supports('backdrop-filter', 'blur(1px)')
+) {
+  document.documentElement.classList.add('no-backdrop-filter');
+}
 
 const root = document.getElementById('root');
 

@@ -5,6 +5,7 @@ import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { BootScreen } from './desktop/BootScreen';
 import { DesktopShell } from './desktop/DesktopShell';
 import { MobileShell } from './mobile/MobileShell';
+import { loadVisualPreferences } from '../apps/settings/preferences';
 
 const BOOT_SEEN_KEY = 'jmdcore-os:boot-seen';
 
@@ -21,7 +22,8 @@ function shouldShowBoot(reducedMotion: boolean) {
 }
 
 export function PortfolioShell() {
-  const reducedMotion = useReducedMotionPreference();
+  const reducedMotion =
+    useReducedMotionPreference() || loadVisualPreferences().reducedMotion;
   const mobile = useMediaQuery('(max-width: 767px)');
   const [booting, setBooting] = useState(() => shouldShowBoot(reducedMotion));
 

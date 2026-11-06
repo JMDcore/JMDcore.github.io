@@ -47,7 +47,7 @@ describe('safe terminal commands', () => {
   it('clears terminal output without executing external code', () => {
     expect(executeTerminalCommand('clear', commandContext())).toMatchObject({ clear: true });
 
-    for (const input of ['javascript:alert(1)', 'rm -rf /', 'unknown-command']) {
+    for (const input of ['javascript:alert(1)', 'rm -rf /', 'unknown-command', '__proto__', 'constructor']) {
       expect(executeTerminalCommand(input, commandContext()).lines.join(' ')).toContain(
         'Comando no reconocido',
       );
@@ -112,5 +112,17 @@ describe('portfolio utility applications', () => {
       'monitor',
       'projects',
     ]);
+  });
+
+  it('reapplies saved visual preferences when Settings mounts again', () => {
+    const first = render(<SettingsApp />);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Reducir movimiento' }));
+    first.unmount();
+    delete document.documentElement.dataset.motion;
+
+    render(<SettingsApp />);
+
+    expect(screen.getByRole('checkbox', { name: 'Reducir movimiento' })).toBeChecked();
+    expect(document.documentElement.dataset.motion).toBe('reduced');
   });
 });

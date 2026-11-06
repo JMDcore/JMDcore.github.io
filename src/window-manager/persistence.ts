@@ -11,16 +11,42 @@ interface StoredGeometry {
   geometry: Partial<Record<AppId, WindowGeometry>>;
 }
 
+function readStoredGeometry(storage: StorageLike) {
+  const raw = storage.getItem(WINDOW_GEOMETRY_STORAGE_KEY);
+  if (!raw) return {};
+  const parsed = JSON.parse(raw) as Partial<StoredGeometry>;
+  if (parsed.version !== SCHEMA_VERSION || !parsed.geometry) return {};
+
+  return Object.fromEntries(
+    Object.entries(parsed.geometry).filter(
+      ([appId, geometry]) =>
+        Object.hasOwn(APP_REGISTRY, appId) && isValidGeometry(geometry),
+    ),
+  ) as Partial<Record<AppId, WindowGeometry>>;
+}
+
 export function savePersistedGeometry(
   storage: StorageLike,
   windows: WindowInstance[],
 ) {
-  const geometry = Object.fromEntries(
-    windows.map(({ appId, geometry }) => [appId, geometry]),
-  ) as Partial<Record<AppId, WindowGeometry>>;
-  const payload: StoredGeometry = { version: SCHEMA_VERSION, geometry };
+  let previous: Partial<Record<AppId, WindowGeometry>> = {};
+  try {
+    previous = readStoredGeometry(storage);
+  } catch {
+    // Corrupt or obsolete data is replaced by the next valid snapshot.
+  }
 
   try {
+    const updates = Object.fromEntries(
+      windows.map(({ appId, geometry, maximized, restoreGeometry }) => [
+        appId,
+        maximized && restoreGeometry ? restoreGeometry : geometry,
+      ]),
+    ) as Partial<Record<AppId, WindowGeometry>>;
+    const payload: StoredGeometry = {
+      version: SCHEMA_VERSION,
+      geometry: { ...previous, ...updates },
+    };
     storage.setItem(WINDOW_GEOMETRY_STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // A private or full browser storage must not break the desktop.
@@ -32,19 +58,8 @@ export function loadPersistedGeometry(
   viewport: Viewport,
 ): Partial<Record<AppId, WindowGeometry>> {
   try {
-    const raw = storage.getItem(WINDOW_GEOMETRY_STORAGE_KEY);
-    if (!raw) {
-      return {};
-    }
-    const parsed = JSON.parse(raw) as Partial<StoredGeometry>;
-    if (parsed.version !== SCHEMA_VERSION || !parsed.geometry) {
-      return {};
-    }
-
-    const entries = Object.entries(parsed.geometry).flatMap(([appId, geometry]) => {
-      if (!(appId in APP_REGISTRY) || !isValidGeometry(geometry)) {
-        return [];
-      }
+    const entries = Object.entries(readStoredGeometry(storage)).flatMap(([appId, geometry]) => {
+      if (!Object.hasOwn(APP_REGISTRY, appId) || !isValidGeometry(geometry)) return [];
       const typedAppId = appId as AppId;
       return [
         [

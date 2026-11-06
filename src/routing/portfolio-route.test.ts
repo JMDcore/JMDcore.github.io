@@ -32,6 +32,8 @@ describe('portfolio routes', () => {
       projectId: 'clientflow',
     });
     expect(parsePortfolioHash('#/projects/unknown')).toEqual({ kind: 'home' });
+    expect(parsePortfolioHash('#/app/constructor')).toEqual({ kind: 'home' });
+    expect(parsePortfolioHash('#/app/__proto__')).toEqual({ kind: 'home' });
   });
 
   it('formats every public route using static-host-safe hashes', () => {
@@ -63,5 +65,21 @@ describe('portfolio routes', () => {
 
     navigateToRoute({ kind: 'app', appId: 'academy' });
     expect(pushState).not.toHaveBeenCalled();
+  });
+
+  it('restores the home presentation when browser navigation returns home', () => {
+    render(createElement(PortfolioRouter, null, createElement(RouteProbe)));
+    act(() => {
+      window.location.hash = '#/app/terminal';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(useWindowStore.getState().focusedWindowId).toBe('window-terminal');
+
+    act(() => {
+      window.location.hash = '#/';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(useWindowStore.getState().focusedWindowId).toBe('window-profile');
   });
 });

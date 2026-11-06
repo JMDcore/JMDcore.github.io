@@ -9,7 +9,11 @@ export type PortfolioRoute =
 export function parsePortfolioHash(hash: string): PortfolioRoute {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 
-  if (parts.length === 2 && parts[0] === 'app' && parts[1] in APP_REGISTRY) {
+  if (
+    parts.length === 2 &&
+    parts[0] === 'app' &&
+    Object.hasOwn(APP_REGISTRY, parts[1])
+  ) {
     return { kind: 'app', appId: parts[1] as AppId };
   }
 

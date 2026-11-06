@@ -43,7 +43,7 @@ describe('adaptive mobile home', () => {
   it('renders profile and system widgets, ten apps and a priority dock', () => {
     render(<PortfolioRouter><MobileShell /></PortfolioRouter>);
 
-    expect(screen.getByRole('button', { name: 'Perfil destacado' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Investigar el problema/ })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Estado del sistema' })).toBeInTheDocument();
     expect(within(screen.getByRole('navigation', { name: 'Todas las aplicaciones' })).getAllByRole('button')).toHaveLength(10);
     expect(within(screen.getByRole('toolbar', { name: 'Aplicaciones prioritarias' })).getAllByRole('button')).toHaveLength(4);
@@ -83,5 +83,16 @@ describe('adaptive mobile home', () => {
     const projectState = useWindowStore.getState().windows.find(({ appId }) => appId === 'projects');
     expect(projectState?.geometry.width).toBeGreaterThan(0);
     expect(projectState?.geometry.height).toBeGreaterThan(0);
+  });
+
+  it('preserves an app opened from the desktop dock when switching to mobile', () => {
+    const media = installMediaController(false);
+    render(<PortfolioShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Terminal' }));
+    expect(window.location.hash).toBe('#/app/terminal');
+
+    act(() => media.setMobile(true));
+    expect(screen.getByRole('main', { name: 'Aplicación Terminal' })).toBeInTheDocument();
   });
 });

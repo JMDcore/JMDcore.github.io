@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { act } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { createInitialDesktopState } from './defaults';
 import { clampGeometry } from './geometry';
 import {
@@ -9,6 +10,7 @@ import {
 import { reduceWindowState } from './reducer';
 import type { StorageLike } from '../lib/storage';
 import type { WindowAction } from './types';
+import { useWindowStore } from './store';
 
 class MemoryStorage implements StorageLike {
   private readonly values = new Map<string, string>();
@@ -29,6 +31,7 @@ class MemoryStorage implements StorageLike {
 const viewport = { width: 1440, height: 900 };
 
 describe('window manager', () => {
+  beforeEach(() => window.localStorage.clear());
   it('starts with the approved living desktop composition', () => {
     const initial = createInitialDesktopState(viewport);
 
@@ -127,6 +130,37 @@ describe('window manager', () => {
     expect((settings?.geometry.y ?? 0) + (settings?.geometry.height ?? 0)).toBeLessThanOrEqual(588);
   });
 
+  it('recomputes maximized bounds and compact geometry when the viewport changes', () => {
+    const maximized = reduceWindowState(createInitialDesktopState(viewport), {
+      type: 'toggleMaximize',
+      windowId: 'window-profile',
+      viewport,
+    });
+    act(() => {
+      useWindowStore.setState({ ...maximized, viewport });
+      useWindowStore.getState().setViewport({ width: 844, height: 360 });
+    });
+    const profile = useWindowStore.getState().windows.find(({ appId }) => appId === 'profile');
+
+    expect(profile?.geometry).toEqual({ x: 12, y: 12, width: 820, height: 336 });
+  });
+
+  it('expands a maximized window when the viewport grows', () => {
+    const compactViewport = { width: 844, height: 360 };
+    const maximized = reduceWindowState(createInitialDesktopState(compactViewport), {
+      type: 'toggleMaximize',
+      windowId: 'window-profile',
+      viewport: compactViewport,
+    });
+    act(() => {
+      useWindowStore.setState({ ...maximized, viewport: compactViewport });
+      useWindowStore.getState().setViewport(viewport);
+    });
+
+    expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'profile')?.geometry)
+      .toEqual({ x: 12, y: 12, width: 1416, height: 876 });
+  });
+
   it('clamps invalid and off-screen geometry into the visible viewport', () => {
     expect(
       clampGeometry(
@@ -139,6 +173,7 @@ describe('window manager', () => {
 });
 
 describe('window geometry persistence', () => {
+  beforeEach(() => window.localStorage.clear());
   it('stores geometry only and clamps it when loading into a smaller viewport', () => {
     const storage = new MemoryStorage();
     const initial = createInitialDesktopState(viewport);
@@ -168,5 +203,37 @@ describe('window geometry persistence', () => {
 
     expect(() => loadPersistedGeometry(storage, viewport)).not.toThrow();
     expect(loadPersistedGeometry(storage, viewport)).toEqual({});
+  });
+
+  it('keeps normal geometry after close/reopen and does not persist maximized bounds', () => {
+    const normal = { x: 48, y: 52, width: 620, height: 410 };
+    act(() => {
+      useWindowStore.getState().resetDesktop(viewport);
+      useWindowStore.getState().dispatch({ type: 'open', appId: 'terminal' });
+      useWindowStore.getState().dispatch({
+        type: 'setGeometry',
+        windowId: 'window-terminal',
+        geometry: normal,
+        viewport,
+      });
+      useWindowStore.getState().dispatch({
+        type: 'toggleMaximize',
+        windowId: 'window-terminal',
+        viewport,
+      });
+      useWindowStore.getState().dispatch({ type: 'close', windowId: 'window-terminal' });
+      useWindowStore.getState().dispatch({ type: 'open', appId: 'terminal' });
+    });
+
+    expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'terminal')?.geometry).toEqual(normal);
+  });
+
+  it('replaces corrupt stored geometry on the next successful save', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(WINDOW_GEOMETRY_STORAGE_KEY, '{broken');
+
+    savePersistedGeometry(storage, createInitialDesktopState(viewport).windows);
+
+    expect(loadPersistedGeometry(storage, viewport).profile).toBeDefined();
   });
 });

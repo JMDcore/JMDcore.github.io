@@ -32,7 +32,7 @@ interface DockProps {
   windows: WindowInstance[];
   focusedWindowId: string | null;
   onAppClick(appId: AppId): void;
-  onOpenMissionControl(): void;
+  onOpenMissionControl(trigger: HTMLButtonElement): void;
 }
 
 export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionControl }: DockProps) {
@@ -66,7 +66,7 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
         type="button"
         aria-label="Mostrar Mission Control"
         title="Mission Control"
-        onClick={onOpenMissionControl}
+        onClick={(event) => onOpenMissionControl(event.currentTarget)}
       >
         <LayoutDashboard size={21} strokeWidth={1.8} aria-hidden="true" />
       </button>

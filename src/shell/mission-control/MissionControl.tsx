@@ -19,7 +19,7 @@ export function MissionControl({ windows, onClose, onSelect }: MissionControlPro
         <header role="group" className="mission-control__header">
           <span>VISTA GLOBAL</span>
           <h1>Todo tu portfolio, de un vistazo.</h1>
-          <button type="button" onClick={onClose}>Cerrar</button>
+          <button type="button" aria-label="Cerrar Mission Control" autoFocus onClick={onClose}>Cerrar</button>
         </header>
         <div className="mission-control__grid">
           {orderedWindows.map((window) => {

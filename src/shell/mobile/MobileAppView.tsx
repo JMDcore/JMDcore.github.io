@@ -10,6 +10,7 @@ import { APP_REGISTRY, type AppId } from '../../apps/registry';
 import { SettingsApp } from '../../apps/settings/SettingsApp';
 import { TerminalApp } from '../../apps/terminal/TerminalApp';
 import { TimelineApp } from '../../apps/timeline/TimelineApp';
+import { AppErrorBoundary } from '../../apps/AppErrorBoundary';
 
 function MobileAppContent({ appId }: { appId: AppId }) {
   switch (appId) {
@@ -44,7 +45,9 @@ export function MobileAppView({ appId, onHome }: MobileAppViewProps) {
         <span aria-hidden="true" />
       </header>
       <div className={`mobile-app-view__content mobile-app-view__content--${appId}`}>
-        <MobileAppContent appId={appId} />
+        <AppErrorBoundary appLabel={app.label}>
+          <MobileAppContent appId={appId} />
+        </AppErrorBoundary>
       </div>
     </main>
   );

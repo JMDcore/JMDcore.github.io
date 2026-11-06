@@ -70,3 +70,23 @@ test('opens ClientFlow directly from a shareable route', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
   await expect(page).toHaveURL(/#\/projects\/clientflow$/);
 });
+
+test('rejects prototype route keys without crashing the shell', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/constructor');
+
+  await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+  await expect(page).toHaveURL(/#\/app\/constructor$/);
+});
+
+test('reapplies reduced-motion settings after reload', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/settings');
+  const settings = page.getByRole('dialog', { name: 'Ajustes' });
+  await settings.getByRole('checkbox', { name: 'Reducir movimiento' }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+
+  await page.reload();
+
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+});

@@ -40,7 +40,7 @@
 
 .overlay-scrim {
   position: fixed;
-  z-index: 10000;
+  z-index: 20000;
   inset: 0;
   display: grid;
   padding: 11vh 24px 24px;
@@ -253,6 +253,10 @@ textarea {
     linear-gradient(145deg, #edf9ff 0%, #a9daf3 30%, #788be7 64%, #ad82ca 100%);
 }
 
+.desktop-shell__surface {
+  display: contents;
+}
+
 .desktop-shell::before {
   position: absolute;
   z-index: -2;
@@ -457,6 +461,26 @@ textarea {
   flex: 1;
   overflow: auto;
 }
+
+.app-boundary {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+.app-error {
+  display: grid;
+  min-height: 100%;
+  place-content: center;
+  gap: 9px;
+  padding: 24px;
+  color: #1b3554;
+  text-align: center;
+  background: #f8fbff;
+}
+
+.app-error p { margin: 0; color: #64778e; }
+.app-error button { justify-self: center; padding: 9px 13px; border: 1px solid rgb(37 79 120 / 0.18); border-radius: 10px; color: #285d91; background: white; cursor: pointer; }
 
 .dock {
   position: absolute;
@@ -1421,6 +1445,18 @@ html[data-motion='reduced'] *,
 html[data-motion='reduced'] *::before,
 html[data-motion='reduced'] *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 
+html.no-backdrop-filter .glass-surface,
+html.no-backdrop-filter .mobile-widget,
+html.no-backdrop-filter .mobile-dock,
+html.no-backdrop-filter .mobile-app-view__bar,
+html[data-transparency='reduced'] .mobile-widget,
+html[data-transparency='reduced'] .mobile-dock,
+html[data-transparency='reduced'] .mobile-app-view__bar {
+  background-color: #f8fbff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 @media (max-width: 680px) {
   .finder-app { grid-template-columns: 1fr; }
   .finder-app > aside { display: none; }
@@ -1467,7 +1503,7 @@ html[data-motion='reduced'] *::after { animation-duration: 0.01ms !important; tr
 .mobile-home__header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
 .mobile-home__header > div { display: grid; gap: 3px; }
 .mobile-home__header span:first-child { color: #69809c; font-size: 0.68rem; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
-.mobile-home__header strong { font-size: 1.22rem; letter-spacing: -0.025em; }
+.mobile-home__header h1 { margin: 0; font-size: 1.22rem; letter-spacing: -0.025em; }
 .mobile-home__avatar { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgb(255 255 255 / 0.75); border-radius: 15px; color: white; font-size: 0.76rem; font-weight: 850; letter-spacing: -0.04em; background: linear-gradient(145deg, #588fd1, #8676d4); box-shadow: 0 10px 26px rgb(68 91 151 / 0.24), inset 0 1px rgb(255 255 255 / 0.4); }
 
 .mobile-widgets { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px; }

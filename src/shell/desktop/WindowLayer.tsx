@@ -8,6 +8,8 @@ import { ProjectsApp } from '../../apps/projects/ProjectsApp';
 import { SettingsApp } from '../../apps/settings/SettingsApp';
 import { TerminalApp } from '../../apps/terminal/TerminalApp';
 import { TimelineApp } from '../../apps/timeline/TimelineApp';
+import { AppErrorBoundary } from '../../apps/AppErrorBoundary';
+import { APP_REGISTRY } from '../../apps/registry';
 import { useWindowStore } from '../../window-manager/store';
 import type { AppId } from '../../apps/registry';
 import type { WindowInstance } from '../../window-manager/types';
@@ -38,7 +40,6 @@ export function WindowLayer({ windows, focusedWindowId, opaque }: WindowLayerPro
   const { dispatch, viewport } = useWindowStore();
 
   return windows
-    .filter(({ minimized }) => !minimized)
     .sort((first, second) => first.zIndex - second.zIndex)
     .map((window) => (
       <WindowFrame
@@ -47,6 +48,7 @@ export function WindowLayer({ windows, focusedWindowId, opaque }: WindowLayerPro
         viewport={viewport}
         active={window.id === focusedWindowId}
         opaque={opaque}
+        hidden={window.minimized}
         onFocus={() => dispatch({ type: 'focus', windowId: window.id })}
         onMinimize={() => dispatch({ type: 'minimize', windowId: window.id })}
         onMaximize={() => dispatch({ type: 'toggleMaximize', windowId: window.id, viewport })}
@@ -55,7 +57,9 @@ export function WindowLayer({ windows, focusedWindowId, opaque }: WindowLayerPro
           dispatch({ type: 'setGeometry', windowId: window.id, geometry, viewport })
         }
       >
-        <AppContent appId={window.appId} />
+        <AppErrorBoundary appLabel={APP_REGISTRY[window.appId].label}>
+          <AppContent appId={window.appId} />
+        </AppErrorBoundary>
       </WindowFrame>
     ));
 }

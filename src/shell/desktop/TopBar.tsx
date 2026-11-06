@@ -6,7 +6,7 @@ import type { WindowInstance } from '../../window-manager/types';
 interface TopBarProps {
   focusedWindow?: WindowInstance;
   onOpenSpotlight(): void;
-  onOpenMissionControl(): void;
+  onOpenMissionControl(trigger: HTMLButtonElement): void;
   searchButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
@@ -25,7 +25,7 @@ export function TopBar({
   }).format(new Date());
 
   return (
-    <header className="top-bar glass-surface" role="banner">
+    <div className="top-bar glass-surface" role="toolbar" aria-label="Barra de menú">
       <div className="top-bar__group">
         <span className="top-bar__mark" aria-label="JMDCore OS">
           JM
@@ -52,13 +52,13 @@ export function TopBar({
           type="button"
           aria-label="Mostrar Mission Control"
           title="Mission Control"
-          onClick={onOpenMissionControl}
+          onClick={(event) => onOpenMissionControl(event.currentTarget)}
         >
           <LayoutDashboard size={14} aria-hidden="true" />
         </button>
         <Wifi size={14} aria-label="Conexión disponible" />
         <time>{time}</time>
       </div>
-    </header>
+    </div>
   );
 }
