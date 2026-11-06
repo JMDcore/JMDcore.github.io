@@ -4,6 +4,7 @@ a {
 }
 
 :focus-visible {
+  outline: 3px solid var(--color-focus);
   outline: 3px solid color-mix(in srgb, var(--color-focus) 72%, white);
   outline-offset: 3px;
 }

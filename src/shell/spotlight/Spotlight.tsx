@@ -69,16 +69,16 @@ export function Spotlight({ index, onActivate, onClose }: SpotlightProps) {
               type="button"
               role="option"
               aria-selected={position === activeIndex}
-              aria-label={`Abrir ${document.label}`}
+              aria-label={document.kind === 'action' ? document.label : `Abrir ${document.label}`}
               className="spotlight__result"
               key={document.id}
               onMouseEnter={() => setActiveIndex(position)}
               onClick={() => activate(document)}
             >
-              <span className="spotlight__result-kind">{kindLabels[document.kind]}</span>
+              <span className="spotlight__result-kind" aria-hidden="true">{kindLabels[document.kind]}</span>
               <span>
                 <strong>{document.label}</strong>
-                <small>{document.description}</small>
+                <small aria-hidden="true">{document.description}</small>
               </span>
               <CornerDownLeft size={16} aria-hidden="true" />
             </button>

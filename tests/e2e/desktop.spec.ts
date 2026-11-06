@@ -1,0 +1,72 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function skipBoot(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem('jmdcore-os:boot-seen', 'true'));
+}
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test('boots into a living desktop with Perfil visible', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByText('Iniciando JMDCore OS')).toBeVisible();
+  await expect(page.getByText('Iniciando JMDCore OS')).toBeHidden();
+  await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
+  await expect(page.getByRole('toolbar', { name: 'Aplicaciones' })).toBeVisible();
+});
+
+test('moves, minimizes and restores a real window', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const wrapper = profile.locator('..');
+  const before = await wrapper.getAttribute('style');
+  const titlebar = profile.locator('.window-frame__titlebar');
+  const box = await titlebar.boundingBox();
+  if (!box) throw new Error('Perfil titlebar is not measurable');
+
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2 + 35, { steps: 6 });
+  await page.mouse.up();
+  await expect(wrapper).not.toHaveAttribute('style', before ?? '');
+
+  await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
+  await expect(profile).toBeHidden();
+  await page.getByRole('button', { name: 'Abrir Perfil' }).click();
+  await expect(profile).toBeVisible();
+});
+
+test('navigates through Mission Control, Spotlight and Terminal', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
+  await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
+  await expect(page.getByRole('dialog', { name: 'Mission Control' })).toBeVisible();
+  await page.getByRole('button', { name: 'Restaurar Perfil' }).click();
+  await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+
+  await page.keyboard.press('Control+K');
+  await expect(page.getByRole('dialog', { name: 'Spotlight' })).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Buscar en el portfolio' }).fill('ClientFlow');
+  await page.getByRole('option', { name: 'Abrir ClientFlow' }).click();
+  await expect(page).toHaveURL(/#\/projects\/clientflow$/);
+  await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Abrir Terminal' }).click();
+  const terminal = page.getByRole('dialog', { name: 'Terminal' });
+  await terminal.getByRole('textbox', { name: 'Comando' }).fill('help');
+  await terminal.getByRole('textbox', { name: 'Comando' }).press('Enter');
+  await expect(terminal.getByText('Comandos disponibles:')).toBeVisible();
+});
+
+test('opens ClientFlow directly from a shareable route', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/projects/clientflow');
+
+  await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
+  await expect(page).toHaveURL(/#\/projects\/clientflow$/);
+});
