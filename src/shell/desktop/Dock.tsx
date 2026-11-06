@@ -4,6 +4,7 @@ import {
   FileUser,
   Folder,
   GraduationCap,
+  LayoutDashboard,
   Milestone,
   Send,
   Settings,
@@ -31,9 +32,10 @@ interface DockProps {
   windows: WindowInstance[];
   focusedWindowId: string | null;
   onAppClick(appId: AppId): void;
+  onOpenMissionControl(): void;
 }
 
-export function Dock({ windows, focusedWindowId, onAppClick }: DockProps) {
+export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionControl }: DockProps) {
   return (
     <div className="dock glass-surface" role="toolbar" aria-label="Aplicaciones">
       {(Object.keys(APP_REGISTRY) as AppId[]).map((appId) => {
@@ -58,6 +60,16 @@ export function Dock({ windows, focusedWindowId, onAppClick }: DockProps) {
           </button>
         );
       })}
+      <span className="dock__separator" aria-hidden="true" />
+      <button
+        className="dock__app dock__app--mission"
+        type="button"
+        aria-label="Mostrar Mission Control"
+        title="Mission Control"
+        onClick={onOpenMissionControl}
+      >
+        <LayoutDashboard size={21} strokeWidth={1.8} aria-hidden="true" />
+      </button>
     </div>
   );
 }
