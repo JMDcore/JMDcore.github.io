@@ -41,6 +41,26 @@ describe('window manager', () => {
       'projects',
     ]);
     expect(initial.focusedWindowId).toBe('window-profile');
+
+    const profile = initial.windows.find(({ appId }) => appId === 'profile')?.geometry;
+    const projects = initial.windows.find(({ appId }) => appId === 'projects')?.geometry;
+    expect(profile?.width).toBeGreaterThanOrEqual(936);
+    expect(profile?.height).toBeGreaterThanOrEqual(630);
+    expect(projects?.width).toBeGreaterThanOrEqual(900);
+    expect(projects?.height).toBeGreaterThanOrEqual(620);
+    expect(projects?.x).not.toBe(profile?.x);
+    expect(projects?.y).not.toBe(profile?.y);
+
+    const overlapWidth = Math.min(
+      (profile?.x ?? 0) + (profile?.width ?? 0),
+      (projects?.x ?? 0) + (projects?.width ?? 0),
+    ) - Math.max(profile?.x ?? 0, projects?.x ?? 0);
+    const overlapHeight = Math.min(
+      (profile?.y ?? 0) + (profile?.height ?? 0),
+      (projects?.y ?? 0) + (projects?.height ?? 0),
+    ) - Math.max(profile?.y ?? 0, projects?.y ?? 0);
+    expect(overlapWidth).toBeGreaterThan(300);
+    expect(overlapHeight).toBeGreaterThan(300);
   });
 
   it('opens one window per app and focuses the last requested app', () => {
@@ -185,6 +205,18 @@ describe('window geometry persistence', () => {
     expect(loaded.profile?.x).toBeLessThanOrEqual(308);
     expect(loaded.profile).not.toHaveProperty('minimized');
     expect(loaded.profile).not.toHaveProperty('zIndex');
+  });
+
+  it('ignores geometry from the previous small-window layout', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(WINDOW_GEOMETRY_STORAGE_KEY, JSON.stringify({
+      version: 1,
+      geometry: {
+        profile: { x: 110, y: 72, width: 760, height: 570 },
+      },
+    }));
+
+    expect(loadPersistedGeometry(storage, viewport)).toEqual({});
   });
 
   it.each([

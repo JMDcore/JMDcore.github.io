@@ -4,7 +4,7 @@ import { clampGeometry, isValidGeometry } from './geometry';
 import type { Viewport, WindowGeometry, WindowInstance } from './types';
 
 export const WINDOW_GEOMETRY_STORAGE_KEY = 'jmdcore-os:window-geometry';
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 interface StoredGeometry {
   version: number;

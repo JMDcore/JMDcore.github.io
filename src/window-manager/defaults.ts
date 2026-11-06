@@ -10,26 +10,31 @@ const initialApps: Array<{
   {
     appId: 'profile',
     zIndex: 3,
-    place: () => ({ x: 110, y: 72, width: 760, height: 570 }),
+    place: (viewport) => ({
+      x: Math.round(viewport.width * 0.035),
+      y: Math.round(viewport.height * 0.045),
+      width: Math.min(1040, Math.round(viewport.width * 0.7)),
+      height: Math.min(730, Math.round(viewport.height * 0.8)),
+    }),
   },
   {
     appId: 'monitor',
     zIndex: 1,
     place: (viewport) => ({
       x: viewport.width - 480,
-      y: 58,
-      width: 420,
-      height: 350,
+      y: Math.round(viewport.height * 0.055),
+      width: 430,
+      height: 340,
     }),
   },
   {
     appId: 'projects',
     zIndex: 2,
     place: (viewport) => ({
-      x: viewport.width - 850,
-      y: viewport.height - 650,
-      width: 780,
-      height: 590,
+      x: viewport.width - Math.min(980, Math.round(viewport.width * 0.68)) - 54,
+      y: viewport.height - Math.min(690, Math.round(viewport.height * 0.74)) - 48,
+      width: Math.min(980, Math.round(viewport.width * 0.68)),
+      height: Math.min(690, Math.round(viewport.height * 0.74)),
     }),
   },
 ];
