@@ -10,6 +10,12 @@ import { buildSearchIndex } from '../spotlight/search';
 import { Dock } from './Dock';
 import { TopBar } from './TopBar';
 import { WindowLayer } from './WindowLayer';
+import {
+  animateWindowFromDock,
+  animateWindowToDock,
+  prefersReducedWindowMotion,
+  type WindowExitKind,
+} from './window-transition';
 
 function desktopViewport() {
   return {
@@ -35,6 +41,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
   const [missionControlOpen, setMissionControlOpen] = useState(false);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const missionReturnFocusRef = useRef<HTMLElement | null>(null);
+  const transitioningWindowsRef = useRef(new Set<string>());
   const opaque = requiresOpaqueGlass();
   const searchIndex = useMemo(() => buildSearchIndex(portfolioContent), []);
   const focusedWindow = useMemo(
@@ -91,8 +98,51 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     }
   }
 
+  function windowFrame(windowId: string) {
+    return document.querySelector<HTMLElement>(`[data-window-id="${windowId}"]`);
+  }
+
+  function dockIcon(appId: AppId) {
+    return document.querySelector<HTMLElement>(`[data-dock-app="${appId}"]`);
+  }
+
+  async function requestWindowExit(window: WindowInstance, kind: WindowExitKind) {
+    if (transitioningWindowsRef.current.has(window.id)) return;
+    const frame = windowFrame(window.id);
+    const icon = dockIcon(window.appId);
+    const action = { type: kind, windowId: window.id } as const;
+
+    if (!frame || !icon || prefersReducedWindowMotion() || typeof frame.animate !== 'function') {
+      dispatch(action);
+      return;
+    }
+
+    transitioningWindowsRef.current.add(window.id);
+    try {
+      await animateWindowToDock(frame, icon, kind);
+      dispatch(action);
+    } finally {
+      transitioningWindowsRef.current.delete(window.id);
+    }
+  }
+
+  function restoreWindowFromDock(window: WindowInstance) {
+    if (transitioningWindowsRef.current.has(window.id)) return;
+    transitioningWindowsRef.current.add(window.id);
+    dispatch({ type: 'restore', windowId: window.id });
+    requestAnimationFrame(() => {
+      void animateWindowFromDock(windowFrame(window.id), dockIcon(window.appId))
+        .finally(() => transitioningWindowsRef.current.delete(window.id));
+    });
+  }
+
   function handleDockAppClick(appId: AppId) {
-    activateApp(appId);
+    const window = windows.find((candidate) => candidate.appId === appId);
+    if (window?.minimized) {
+      restoreWindowFromDock(window);
+    } else {
+      activateApp(appId);
+    }
     navigateToRoute({ kind: 'app', appId });
   }
 
@@ -132,7 +182,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             navigateToRoute({ kind: 'home' });
           }}
           onMinimizeFocused={() => {
-            if (focusedWindow) dispatch({ type: 'minimize', windowId: focusedWindow.id });
+            if (focusedWindow) void requestWindowExit(focusedWindow, 'minimize');
           }}
           onToggleMaximizeFocused={() => {
             if (focusedWindow) {
@@ -144,7 +194,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             }
           }}
           onCloseFocused={() => {
-            if (focusedWindow) dispatch({ type: 'close', windowId: focusedWindow.id });
+            if (focusedWindow) void requestWindowExit(focusedWindow, 'close');
           }}
           onOpenContact={() => handleDockAppClick('contact')}
           searchButtonRef={searchButtonRef}
@@ -154,6 +204,8 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             windows={windows}
             focusedWindowId={focusedWindowId}
             opaque={opaque}
+            onMinimizeWindow={(window) => { void requestWindowExit(window, 'minimize'); }}
+            onCloseWindow={(window) => { void requestWindowExit(window, 'close'); }}
           />
           <div className="desktop-note glass-surface" aria-label="Ahora mismo">
             <span>AHORA MISMO</span>

@@ -1,8 +1,30 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PortfolioShell } from '../PortfolioShell';
 import { DesktopShell } from './DesktopShell';
 import { useWindowStore } from '../../window-manager/store';
+
+type AnimateElement = (
+  keyframes: Keyframe[] | PropertyIndexedKeyframes | null,
+  options?: number | KeyframeAnimationOptions,
+) => Animation;
+
+const originalAnimate = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'animate');
+
+function installControlledAnimations() {
+  const finishers: Array<() => void> = [];
+  const animate = vi.fn<AnimateElement>(() => {
+    let finish!: () => void;
+    const finished = new Promise<void>((resolve) => { finish = resolve; });
+    finishers.push(finish);
+    return { finished } as unknown as Animation;
+  });
+  Object.defineProperty(HTMLElement.prototype, 'animate', {
+    configurable: true,
+    value: animate,
+  });
+  return { animate, finishers };
+}
 
 function setMediaPreference(reducedMotion: boolean) {
   vi.stubGlobal(
@@ -23,12 +45,26 @@ function setMediaPreference(reducedMotion: boolean) {
 describe('DesktopShell', () => {
   beforeEach(() => {
     setMediaPreference(false);
+    Object.defineProperty(HTMLElement.prototype, 'animate', {
+      configurable: true,
+      value: undefined,
+    });
     window.localStorage.clear();
     window.sessionStorage.clear();
     document.documentElement.classList.remove('no-backdrop-filter');
     act(() => {
       useWindowStore.getState().resetDesktop({ width: 1440, height: 870 });
     });
+  });
+
+  afterEach(() => {
+    delete document.documentElement.dataset.motion;
+    if (originalAnimate) {
+      Object.defineProperty(HTMLElement.prototype, 'animate', originalAnimate);
+    } else {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
+    }
+    vi.unstubAllGlobals();
   });
 
   it('renders the top bar, dock and approved living desktop windows', () => {
@@ -55,6 +91,73 @@ describe('DesktopShell', () => {
       'data-open',
       'true',
     );
+  });
+
+  it('keeps Perfil visible until its minimize animation finishes', async () => {
+    const { animate, finishers } = installControlledAnimations();
+    render(<DesktopShell />);
+    const profile = screen.getByRole('dialog', { name: 'Perfil' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar Perfil' }));
+
+    expect(profile).toBeVisible();
+    expect(profile).toHaveAttribute('data-window-transition', 'minimize');
+    expect(animate).toHaveBeenCalledOnce();
+
+    await act(async () => {
+      finishers[0]?.();
+      await Promise.resolve();
+    });
+    expect(screen.queryByRole('dialog', { name: 'Perfil' })).not.toBeInTheDocument();
+  });
+
+  it('keeps Perfil attached until its close animation finishes and ignores a duplicate request', async () => {
+    const { animate, finishers } = installControlledAnimations();
+    render(<DesktopShell />);
+    const close = screen.getByRole('button', { name: 'Cerrar Perfil' });
+
+    fireEvent.click(close);
+    fireEvent.click(close);
+
+    expect(screen.getByRole('dialog', { name: 'Perfil' })).toHaveAttribute('data-window-transition', 'close');
+    expect(animate).toHaveBeenCalledOnce();
+
+    await act(async () => {
+      finishers[0]?.();
+      await Promise.resolve();
+    });
+    expect(screen.queryByRole('dialog', { name: 'Perfil' })).not.toBeInTheDocument();
+  });
+
+  it('restores a minimized window from its Dock icon', async () => {
+    const { animate, finishers } = installControlledAnimations();
+    let nextFrame: FrameRequestCallback | undefined;
+    vi.stubGlobal('requestAnimationFrame', vi.fn((callback: FrameRequestCallback) => {
+      nextFrame = callback;
+      return 1;
+    }));
+    act(() => useWindowStore.getState().dispatch({ type: 'minimize', windowId: 'window-profile' }));
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Perfil' }));
+    expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+    expect(animate).not.toHaveBeenCalled();
+
+    nextFrame?.(0);
+    expect(animate).toHaveBeenCalledOnce();
+    expect(screen.getByRole('dialog', { name: 'Perfil' })).toHaveAttribute('data-window-transition', 'restore');
+    finishers[0]?.();
+  });
+
+  it('minimizes immediately without animation when JMDCore reduced motion is active', () => {
+    const { animate } = installControlledAnimations();
+    document.documentElement.dataset.motion = 'reduced';
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minimizar Perfil' }));
+
+    expect(screen.queryByRole('dialog', { name: 'Perfil' })).not.toBeInTheDocument();
+    expect(animate).not.toHaveBeenCalled();
   });
 
   it('turns Archivo, Ventana and Ayuda into functional desktop menus', () => {

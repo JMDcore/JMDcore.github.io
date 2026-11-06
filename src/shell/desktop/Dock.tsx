@@ -24,6 +24,7 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
             key={appId}
             aria-label={`Abrir ${definition.label}`}
             title={definition.label}
+            data-dock-app={appId}
             data-open={Boolean(window).toString()}
             data-active={active.toString()}
             onClick={() => onAppClick(appId)}
