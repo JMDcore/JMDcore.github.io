@@ -1,53 +1,31 @@
-import { portfolioContent } from '../../content/portfolio';
-import { APP_REGISTRY } from '../../apps/registry';
 import { AcademyApp } from '../../apps/academy/AcademyApp';
 import { ContactApp } from '../../apps/contact/ContactApp';
+import { CvApp } from '../../apps/cv/CvApp';
+import { FinderApp } from '../../apps/finder/FinderApp';
+import { SystemMonitorApp } from '../../apps/monitor/SystemMonitorApp';
 import { ProfileApp } from '../../apps/profile/ProfileApp';
 import { ProjectsApp } from '../../apps/projects/ProjectsApp';
+import { SettingsApp } from '../../apps/settings/SettingsApp';
+import { TerminalApp } from '../../apps/terminal/TerminalApp';
+import { TimelineApp } from '../../apps/timeline/TimelineApp';
 import { useWindowStore } from '../../window-manager/store';
 import type { AppId } from '../../apps/registry';
 import type { WindowInstance } from '../../window-manager/types';
 import { WindowFrame } from './WindowFrame';
 
-function PlaceholderApp({ appId }: { appId: AppId }) {
-  if (appId === 'profile') {
-    return <ProfileApp />;
+function AppContent({ appId }: { appId: AppId }) {
+  switch (appId) {
+    case 'profile': return <ProfileApp />;
+    case 'projects': return <ProjectsApp />;
+    case 'academy': return <AcademyApp />;
+    case 'contact': return <ContactApp />;
+    case 'terminal': return <TerminalApp />;
+    case 'finder': return <FinderApp />;
+    case 'timeline': return <TimelineApp />;
+    case 'monitor': return <SystemMonitorApp />;
+    case 'cv': return <CvApp />;
+    case 'settings': return <SettingsApp />;
   }
-
-  if (appId === 'projects') {
-    return <ProjectsApp />;
-  }
-
-  if (appId === 'academy') {
-    return <AcademyApp />;
-  }
-
-  if (appId === 'contact') {
-    return <ContactApp />;
-  }
-
-  if (appId === 'monitor') {
-    return (
-      <div className="monitor-preview">
-        <div className="app-eyebrow">ESTADO DEL SISTEMA</div>
-        <div className="monitor-preview__score">100<span>%</span></div>
-        <p>Portfolio local operativo</p>
-        <div className="monitor-preview__bars" aria-hidden="true">
-          {[36, 58, 44, 72, 61, 88, 69, 94].map((height, index) => (
-            <i key={index} style={{ height: `${height}%` }} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="app-placeholder">
-      <span className={`app-placeholder__icon app-placeholder__icon--${appId}`} aria-hidden="true" />
-      <h2>{APP_REGISTRY[appId].label}</h2>
-      <p>Aplicación preparada para integrarse en JMDCore OS.</p>
-    </div>
-  );
 }
 
 interface WindowLayerProps {
@@ -77,7 +55,7 @@ export function WindowLayer({ windows, focusedWindowId, opaque }: WindowLayerPro
           dispatch({ type: 'setGeometry', windowId: window.id, geometry, viewport })
         }
       >
-        <PlaceholderApp appId={window.appId} />
+        <AppContent appId={window.appId} />
       </WindowFrame>
     ));
 }
