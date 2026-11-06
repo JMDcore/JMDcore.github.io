@@ -25,7 +25,11 @@ function requiresOpaqueGlass() {
   return typeof CSS !== 'undefined' && !CSS.supports('backdrop-filter', 'blur(1px)');
 }
 
-export function DesktopShell() {
+interface DesktopShellProps {
+  onStartTour?(trigger: HTMLElement): void;
+}
+
+export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
   const { windows, focusedWindowId, dispatch, setViewport } = useWindowStore();
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [missionControlOpen, setMissionControlOpen] = useState(false);
@@ -117,6 +121,7 @@ export function DesktopShell() {
       >
         <TopBar
           focusedWindow={focusedWindow}
+          onStartTour={(trigger) => onStartTour?.(trigger)}
           onOpenSpotlight={() => {
             setMissionControlOpen(false);
             setSpotlightOpen(true);

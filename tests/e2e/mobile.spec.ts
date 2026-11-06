@@ -39,3 +39,19 @@ test('keeps a direct project route across simulated rotation', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
   await expect(page).toHaveURL(/#\/projects\/clientflow$/);
 });
+
+test('guides a mobile visitor and leaves normal navigation available', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'Descubrir JMDCore' }).click();
+  const tour = page.getByRole('dialog', { name: 'Descubrir JMDCore' });
+  await expect(tour).toBeVisible();
+  await tour.getByRole('button', { name: 'Siguiente' }).click();
+  await tour.getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page).toHaveURL(/#\/projects\/clientflow$/);
+
+  await tour.getByRole('button', { name: 'Cerrar visita' }).click();
+  await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();
+  await page.getByRole('button', { name: 'Volver al inicio' }).click();
+  await expect(page.getByRole('navigation', { name: 'Todas las aplicaciones' })).toBeVisible();
+});

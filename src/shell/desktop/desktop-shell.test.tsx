@@ -66,6 +66,20 @@ describe('DesktopShell', () => {
       'glass-surface--opaque',
     );
   });
+
+  it('starts the guided visit from the menu bar and restores its trigger', async () => {
+    window.sessionStorage.setItem('jmdcore-os:boot-seen', 'true');
+    render(<PortfolioShell />);
+
+    const trigger = screen.getByRole('button', { name: 'Descubrir JMDCore' });
+    fireEvent.click(trigger);
+
+    expect(screen.getByRole('dialog', { name: 'Descubrir JMDCore' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar visita' }));
+
+    expect(screen.queryByRole('dialog', { name: 'Descubrir JMDCore' })).not.toBeInTheDocument();
+    await vi.waitFor(() => expect(trigger).toHaveFocus());
+  });
 });
 
 describe('PortfolioShell boot behavior', () => {

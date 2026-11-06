@@ -1,6 +1,8 @@
 import {
   Activity,
   Blocks,
+  ChevronRight,
+  Compass,
   FileUser,
   Folder,
   GraduationCap,
@@ -34,6 +36,7 @@ const priorityApps: AppId[] = ['profile', 'projects', 'terminal', 'academy'];
 
 interface MobileHomeProps {
   onOpen(appId: AppId): void;
+  onStartTour?(trigger: HTMLElement): void;
 }
 
 function AppButton({ appId, onOpen }: { appId: AppId; onOpen(appId: AppId): void }) {
@@ -47,13 +50,23 @@ function AppButton({ appId, onOpen }: { appId: AppId; onOpen(appId: AppId): void
   );
 }
 
-export function MobileHome({ onOpen }: MobileHomeProps) {
+export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
   return (
     <main className="mobile-home" aria-label="Inicio JMDCore OS">
       <header className="mobile-home__header">
         <div><span>JMDCore OS</span><h1>Hola, soy José Miguel.</h1></div>
         <span className="mobile-home__avatar" aria-hidden="true">JM</span>
       </header>
+
+      <button
+        className="mobile-tour-cta glass-surface"
+        type="button"
+        onClick={(event) => onStartTour?.(event.currentTarget)}
+      >
+        <span className="mobile-tour-cta__icon"><Compass size={20} aria-hidden="true" /></span>
+        <span><strong>Descubrir JMDCore</strong><small>Una visita guiada por el escritorio</small></span>
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
 
       <section className="mobile-widgets" aria-label="Resumen">
         <button

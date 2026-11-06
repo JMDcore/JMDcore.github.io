@@ -95,4 +95,21 @@ describe('adaptive mobile home', () => {
     act(() => media.setMobile(true));
     expect(screen.getByRole('main', { name: 'Aplicación Terminal' })).toBeInTheDocument();
   });
+
+  it('starts the guided visit from mobile and leaves the activated app operable', () => {
+    installMediaController(true);
+    render(<PortfolioShell />);
+
+    fireEvent.click(screen.getByRole('button', {
+      name: 'Descubrir JMDCore Una visita guiada por el escritorio',
+    }));
+    expect(screen.getByRole('dialog', { name: 'Descubrir JMDCore' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar visita' }));
+
+    expect(screen.getByRole('main', { name: 'Aplicación Perfil' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Volver al inicio' }));
+    expect(screen.getByRole('navigation', { name: 'Todas las aplicaciones' })).toBeInTheDocument();
+  });
 });

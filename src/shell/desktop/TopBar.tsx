@@ -1,10 +1,11 @@
-import { Activity, LayoutDashboard, Search, Wifi } from 'lucide-react';
+import { Activity, Compass, LayoutDashboard, Search, Wifi } from 'lucide-react';
 import type { RefObject } from 'react';
 import { APP_REGISTRY } from '../../apps/registry';
 import type { WindowInstance } from '../../window-manager/types';
 
 interface TopBarProps {
   focusedWindow?: WindowInstance;
+  onStartTour(trigger: HTMLButtonElement): void;
   onOpenSpotlight(): void;
   onOpenMissionControl(trigger: HTMLButtonElement): void;
   searchButtonRef: RefObject<HTMLButtonElement | null>;
@@ -12,6 +13,7 @@ interface TopBarProps {
 
 export function TopBar({
   focusedWindow,
+  onStartTour,
   onOpenSpotlight,
   onOpenMissionControl,
   searchButtonRef,
@@ -36,6 +38,15 @@ export function TopBar({
         <span className="top-bar__menu">Ayuda</span>
       </div>
       <div className="top-bar__group top-bar__status" aria-label="Estado del sistema">
+        <button
+          className="top-bar__tour"
+          type="button"
+          aria-label="Descubrir JMDCore"
+          onClick={(event) => onStartTour(event.currentTarget)}
+        >
+          <Compass size={13} aria-hidden="true" />
+          <span>Descubrir</span>
+        </button>
         <span className="top-bar__live"><Activity size={13} /> Operativo</span>
         <button
           ref={searchButtonRef}

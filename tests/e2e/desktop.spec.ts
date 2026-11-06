@@ -71,6 +71,26 @@ test('opens ClientFlow directly from a shareable route', async ({ page }) => {
   await expect(page).toHaveURL(/#\/projects\/clientflow$/);
 });
 
+test('guides a visitor through real desktop apps and returns control', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+
+  const trigger = page.getByRole('button', { name: 'Descubrir JMDCore' });
+  await trigger.click();
+  const tour = page.getByRole('dialog', { name: 'Descubrir JMDCore' });
+  await expect(tour).toBeVisible();
+
+  await tour.getByRole('button', { name: 'Siguiente' }).click();
+  await tour.getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page).toHaveURL(/#\/projects\/clientflow$/);
+  await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeAttached();
+
+  await tour.getByRole('button', { name: 'Cerrar visita' }).click();
+  await expect(tour).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
+});
+
 test('rejects prototype route keys without crashing the shell', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/#/app/constructor');
