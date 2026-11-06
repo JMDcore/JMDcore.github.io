@@ -1,5 +1,9 @@
 import { portfolioContent } from '../../content/portfolio';
 import { APP_REGISTRY } from '../../apps/registry';
+import { AcademyApp } from '../../apps/academy/AcademyApp';
+import { ContactApp } from '../../apps/contact/ContactApp';
+import { ProfileApp } from '../../apps/profile/ProfileApp';
+import { ProjectsApp } from '../../apps/projects/ProjectsApp';
 import { useWindowStore } from '../../window-manager/store';
 import type { AppId } from '../../apps/registry';
 import type { WindowInstance } from '../../window-manager/types';
@@ -7,36 +11,19 @@ import { WindowFrame } from './WindowFrame';
 
 function PlaceholderApp({ appId }: { appId: AppId }) {
   if (appId === 'profile') {
-    return (
-      <div className="profile-preview">
-        <div className="app-eyebrow">JMDCORE · SOFTWARE ENGINEER</div>
-        <h1>{portfolioContent.profile.name}</h1>
-        <p className="profile-preview__headline">{portfolioContent.profile.headline}</p>
-        <p>{portfolioContent.profile.summary}</p>
-        <div className="profile-preview__focus">
-          {portfolioContent.profile.focus.map((item) => <span key={item}>{item}</span>)}
-        </div>
-        <div className="core-orb" aria-hidden="true"><span /></div>
-      </div>
-    );
+    return <ProfileApp />;
   }
 
   if (appId === 'projects') {
-    return (
-      <div className="projects-preview">
-        <div className="app-eyebrow">PROYECTOS DESTACADOS</div>
-        <h2>Productos construidos de extremo a extremo.</h2>
-        <div className="projects-preview__grid">
-          {portfolioContent.projects.map((project, index) => (
-            <article key={project.id}>
-              <span>0{index + 1}</span>
-              <strong>{project.name}</strong>
-              <small>{project.category}</small>
-            </article>
-          ))}
-        </div>
-      </div>
-    );
+    return <ProjectsApp />;
+  }
+
+  if (appId === 'academy') {
+    return <AcademyApp />;
+  }
+
+  if (appId === 'contact') {
+    return <ContactApp />;
   }
 
   if (appId === 'monitor') {

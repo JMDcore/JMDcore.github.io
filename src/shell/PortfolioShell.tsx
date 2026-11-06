@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { BootScreen } from './desktop/BootScreen';
 import { DesktopShell } from './desktop/DesktopShell';
 
@@ -37,9 +38,9 @@ export function PortfolioShell() {
   }
 
   return (
-    <>
+    <PortfolioRouter>
       <DesktopShell />
       {booting ? <BootScreen onComplete={completeBoot} /> : null}
-    </>
+    </PortfolioRouter>
   );
 }
