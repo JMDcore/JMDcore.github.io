@@ -96,7 +96,7 @@ describe('adaptive mobile home', () => {
     expect(screen.getByRole('main', { name: 'Aplicación Terminal' })).toBeInTheDocument();
   });
 
-  it('starts the guided visit from mobile and leaves the activated app operable', () => {
+  it('starts the guided visit from mobile and leaves the activated app operable', async () => {
     installMediaController(true);
     render(<PortfolioShell />);
 
@@ -109,7 +109,9 @@ describe('adaptive mobile home', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar visita' }));
 
     expect(screen.getByRole('main', { name: 'Aplicación Perfil' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Volver al inicio' }));
+    const homeButton = screen.getByRole('button', { name: 'Volver al inicio' });
+    await waitFor(() => expect(homeButton).toHaveFocus());
+    fireEvent.click(homeButton);
     expect(screen.getByRole('navigation', { name: 'Todas las aplicaciones' })).toBeInTheDocument();
   });
 });

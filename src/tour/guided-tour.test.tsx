@@ -88,4 +88,24 @@ describe('GuidedTour', () => {
       'mailto:jmdcore.dev@gmail.com',
     );
   });
+
+  it('keeps keyboard focus inside the modal dialog', () => {
+    render(
+      <PortfolioRouter>
+        <GuidedTour open onClose={vi.fn()} returnFocusRef={createRef<HTMLElement>()} />
+      </PortfolioRouter>,
+    );
+
+    const dialog = screen.getByRole('dialog', { name: 'Descubrir JMDCore' });
+    const close = screen.getByRole('button', { name: 'Cerrar visita' });
+    const next = screen.getByRole('button', { name: 'Siguiente' });
+
+    next.focus();
+    fireEvent.keyDown(dialog, { key: 'Tab' });
+    expect(close).toHaveFocus();
+
+    close.focus();
+    fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true });
+    expect(next).toHaveFocus();
+  });
 });

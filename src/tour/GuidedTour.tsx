@@ -1,5 +1,11 @@
 import { ChevronLeft, ChevronRight, Compass, Mail, X } from 'lucide-react';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type RefObject,
+} from 'react';
 import { portfolioContent } from '../content/portfolio';
 import { navigateToRoute } from '../routing/portfolio-route';
 import { useWindowStore } from '../window-manager/store';
@@ -22,6 +28,17 @@ function activateApp(appId: NonNullable<(typeof TOUR_STEPS)[number]['appId']>) {
   } else {
     dispatch({ type: 'focus', windowId: instance.id });
   }
+}
+
+function restoreTourFocus(returnFocusRef: RefObject<HTMLElement | null>) {
+  queueMicrotask(() => {
+    const trigger = returnFocusRef.current;
+    if (trigger?.isConnected) {
+      trigger.focus();
+      return;
+    }
+    document.querySelector<HTMLElement>('[data-tour-focus-fallback]')?.focus();
+  });
 }
 
 export function GuidedTour({ open, onClose, returnFocusRef }: GuidedTourProps) {
@@ -51,7 +68,7 @@ export function GuidedTour({ open, onClose, returnFocusRef }: GuidedTourProps) {
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
-        queueMicrotask(() => returnFocusRef.current?.focus());
+        restoreTourFocus(returnFocusRef);
       }
     };
     window.addEventListener('keydown', closeOnEscape);
@@ -62,7 +79,26 @@ export function GuidedTour({ open, onClose, returnFocusRef }: GuidedTourProps) {
 
   function closeTour() {
     onClose();
-    queueMicrotask(() => returnFocusRef.current?.focus());
+    restoreTourFocus(returnFocusRef);
+  }
+
+  function keepFocusInDialog(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (event.key !== 'Tab' || !dialogRef.current) return;
+
+    const focusable = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]'),
+    );
+    const first = focusable[0];
+    const last = focusable.at(-1);
+
+    if (!first || !last) return;
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   return (
@@ -75,6 +111,7 @@ export function GuidedTour({ open, onClose, returnFocusRef }: GuidedTourProps) {
         aria-label="Descubrir JMDCore"
         aria-describedby="guided-tour-description"
         tabIndex={-1}
+        onKeyDown={keepFocusInDialog}
       >
         <header className="guided-tour__chrome">
           <span><Compass size={15} aria-hidden="true" /> Descubrir JMDCore</span>

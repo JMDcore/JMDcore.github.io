@@ -37,7 +37,12 @@ export function MobileAppView({ appId, onHome }: MobileAppViewProps) {
   return (
     <main className="mobile-app-view" aria-label={`Aplicación ${app.label}`}>
       <header className="mobile-app-view__bar">
-        <button type="button" aria-label="Volver al inicio" onClick={onHome}>
+        <button
+          type="button"
+          aria-label="Volver al inicio"
+          data-tour-focus-fallback
+          onClick={onHome}
+        >
           <ChevronLeft size={24} aria-hidden="true" />
           <span>Inicio</span>
         </button>
