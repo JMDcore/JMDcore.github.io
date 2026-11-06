@@ -58,11 +58,12 @@ export function WindowFrame({
       }
     >
       <section
-        className={`window-frame glass-surface ${active ? 'window-frame--active' : ''} ${opaque ? 'glass-surface--opaque' : ''}`}
+        className={`window-frame glass-surface ${active ? 'window-frame--active' : ''} ${window.maximized ? 'window-frame--maximized' : ''} ${opaque ? 'glass-surface--opaque' : ''}`}
         role="dialog"
         tabIndex={-1}
         aria-label={app.label}
         data-window-id={window.id}
+        data-app={window.appId}
         onMouseDown={onFocus}
       >
         <div className="window-frame__titlebar" onDoubleClick={onMaximize}>

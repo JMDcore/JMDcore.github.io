@@ -54,6 +54,23 @@ test('keyboard navigation opens and closes Spotlight without trapping focus', as
   await expect(page.locator(':focus')).not.toHaveCount(0);
 });
 
+test('desktop menus support keyboard navigation and restore focus', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const fileMenuButton = page.getByRole('button', { name: 'Archivo' });
+
+  await fileMenuButton.focus();
+  await page.keyboard.press('ArrowDown');
+  const fileMenu = page.getByRole('menu', { name: 'Archivo' });
+  await expect(fileMenu).toBeVisible();
+  await expect(fileMenu.getByRole('menuitem', { name: 'Abrir Spotlight' })).toBeFocused();
+  await expectNoAxeViolations(page, '.desktop-menu__panel');
+
+  await page.keyboard.press('Escape');
+  await expect(fileMenu).toBeHidden();
+  await expect(fileMenuButton).toBeFocused();
+});
+
 test('reduced motion skips boot and opaque fallback remains legible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {

@@ -2,12 +2,18 @@ import { Activity, Compass, LayoutDashboard, Search, Wifi } from 'lucide-react';
 import type { RefObject } from 'react';
 import { APP_REGISTRY } from '../../apps/registry';
 import type { WindowInstance } from '../../window-manager/types';
+import { DesktopMenuBar } from './DesktopMenuBar';
 
 interface TopBarProps {
   focusedWindow?: WindowInstance;
   onStartTour(trigger: HTMLButtonElement): void;
   onOpenSpotlight(): void;
   onOpenMissionControl(trigger: HTMLButtonElement): void;
+  onResetDesktop(): void;
+  onMinimizeFocused(): void;
+  onToggleMaximizeFocused(): void;
+  onCloseFocused(): void;
+  onOpenContact(): void;
   searchButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
@@ -16,6 +22,11 @@ export function TopBar({
   onStartTour,
   onOpenSpotlight,
   onOpenMissionControl,
+  onResetDesktop,
+  onMinimizeFocused,
+  onToggleMaximizeFocused,
+  onCloseFocused,
+  onOpenContact,
   searchButtonRef,
 }: TopBarProps) {
   const activeLabel = focusedWindow
@@ -33,9 +44,17 @@ export function TopBar({
           JM
         </span>
         <strong>{activeLabel}</strong>
-        <span className="top-bar__menu">Archivo</span>
-        <span className="top-bar__menu">Ventana</span>
-        <span className="top-bar__menu">Ayuda</span>
+        <DesktopMenuBar
+          focusedWindow={focusedWindow}
+          onOpenSpotlight={onOpenSpotlight}
+          onResetDesktop={onResetDesktop}
+          onMinimizeFocused={onMinimizeFocused}
+          onToggleMaximizeFocused={onToggleMaximizeFocused}
+          onCloseFocused={onCloseFocused}
+          onOpenMissionControl={onOpenMissionControl}
+          onStartTour={onStartTour}
+          onOpenContact={onOpenContact}
+        />
       </div>
       <div className="top-bar__group top-bar__status" aria-label="Estado del sistema">
         <button

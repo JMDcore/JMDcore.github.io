@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PortfolioShell } from '../PortfolioShell';
 import { DesktopShell } from './DesktopShell';
@@ -57,6 +57,29 @@ describe('DesktopShell', () => {
     );
   });
 
+  it('turns Archivo, Ventana and Ayuda into functional desktop menus', () => {
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Archivo' }));
+    const fileMenu = screen.getByRole('menu', { name: 'Archivo' });
+    fireEvent.click(within(fileMenu).getByRole('menuitem', { name: 'Abrir Spotlight' }));
+    expect(screen.getByRole('dialog', { name: 'Spotlight' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ventana' }));
+    const windowMenu = screen.getByRole('menu', { name: 'Ventana' });
+    fireEvent.click(within(windowMenu).getByRole('menuitem', { name: 'Minimizar Perfil' }));
+    expect(screen.queryByRole('dialog', { name: 'Perfil' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Archivo' }));
+    fireEvent.click(within(screen.getByRole('menu', { name: 'Archivo' })).getByRole('menuitem', { name: 'Restablecer escritorio' }));
+    expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ayuda' }));
+    fireEvent.click(within(screen.getByRole('menu', { name: 'Ayuda' })).getByRole('menuitem', { name: 'Abrir Contacto' }));
+    expect(screen.getByRole('dialog', { name: 'Contacto' })).toBeInTheDocument();
+  });
+
   it('uses an opaque glass fallback when backdrop filters are unavailable', () => {
     document.documentElement.classList.add('no-backdrop-filter');
 
@@ -78,6 +101,20 @@ describe('DesktopShell', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar visita' }));
 
     expect(screen.queryByRole('dialog', { name: 'Descubrir JMDCore' })).not.toBeInTheDocument();
+    await vi.waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('starts the guided visit from Ayuda and restores the persistent menu trigger', async () => {
+    window.sessionStorage.setItem('jmdcore-os:boot-seen', 'true');
+    render(<PortfolioShell />);
+
+    const trigger = screen.getByRole('button', { name: 'Ayuda' });
+    fireEvent.click(trigger);
+    fireEvent.click(within(screen.getByRole('menu', { name: 'Ayuda' })).getByRole('menuitem', { name: 'Iniciar visita guiada' }));
+
+    expect(screen.getByRole('dialog', { name: 'Descubrir JMDCore' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar visita' }));
+
     await vi.waitFor(() => expect(trigger).toHaveFocus());
   });
 });

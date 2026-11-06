@@ -38,6 +38,28 @@ test('moves, minimizes and restores a real window', async ({ page }) => {
   await expect(profile).toBeVisible();
 });
 
+test('uses the desktop menus to control the active workspace', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const profileBox = await profile.boundingBox();
+  expect(profileBox?.width).toBeGreaterThan(930);
+  expect(profileBox?.height).toBeGreaterThan(620);
+
+  await page.getByRole('button', { name: 'Ventana' }).click();
+  await page.getByRole('menu', { name: 'Ventana' }).getByRole('menuitem', { name: 'Minimizar Perfil' }).click();
+  await expect(profile).toBeHidden();
+
+  await page.getByRole('button', { name: 'Archivo' }).click();
+  await page.getByRole('menu', { name: 'Archivo' }).getByRole('menuitem', { name: 'Restablecer escritorio' }).click();
+  await expect(profile).toBeVisible();
+
+  await page.getByRole('button', { name: 'Ayuda' }).click();
+  await page.getByRole('menu', { name: 'Ayuda' }).getByRole('menuitem', { name: 'Abrir Contacto' }).click();
+  await expect(page.getByRole('dialog', { name: 'Contacto' })).toBeVisible();
+});
+
 test('navigates through Mission Control, Spotlight and Terminal', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');

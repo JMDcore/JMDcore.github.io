@@ -30,7 +30,7 @@ interface DesktopShellProps {
 }
 
 export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
-  const { windows, focusedWindowId, dispatch, setViewport } = useWindowStore();
+  const { windows, focusedWindowId, dispatch, resetDesktop, setViewport } = useWindowStore();
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [missionControlOpen, setMissionControlOpen] = useState(false);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
@@ -127,6 +127,26 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             setSpotlightOpen(true);
           }}
           onOpenMissionControl={openMissionControl}
+          onResetDesktop={() => {
+            resetDesktop(desktopViewport());
+            navigateToRoute({ kind: 'home' });
+          }}
+          onMinimizeFocused={() => {
+            if (focusedWindow) dispatch({ type: 'minimize', windowId: focusedWindow.id });
+          }}
+          onToggleMaximizeFocused={() => {
+            if (focusedWindow) {
+              dispatch({
+                type: 'toggleMaximize',
+                windowId: focusedWindow.id,
+                viewport: desktopViewport(),
+              });
+            }
+          }}
+          onCloseFocused={() => {
+            if (focusedWindow) dispatch({ type: 'close', windowId: focusedWindow.id });
+          }}
+          onOpenContact={() => handleDockAppClick('contact')}
           searchButtonRef={searchButtonRef}
         />
         <div className="desktop-workspace">
