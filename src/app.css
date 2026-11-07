@@ -979,6 +979,25 @@ textarea {
   filter: saturate(1.08) brightness(1.08);
 }
 
+.dock__icon-motion {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.dock__app[data-dock-launching='true']::after {
+  position: absolute;
+  z-index: -1;
+  inset: -5px;
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: 20px;
+  background: radial-gradient(circle, rgb(142 211 255 / 0.34), transparent 68%);
+  content: '';
+  animation: dock-launch-aura 520ms ease-out both;
+  pointer-events: none;
+}
+
 .dock__app .app-icon {
   filter: drop-shadow(0 7px 8px rgb(31 46 76 / 0.15));
   transform: perspective(360px) rotateX(calc(var(--dock-influence) * -3deg));
@@ -1043,6 +1062,12 @@ textarea {
 
 @keyframes dock-indicator-in {
   from { opacity: 0; transform: scale(0); }
+}
+
+@keyframes dock-launch-aura {
+  0% { opacity: 0; transform: scale(0.72); }
+  38% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.28); }
 }
 
 .app-eyebrow {

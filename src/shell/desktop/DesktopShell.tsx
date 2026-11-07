@@ -8,6 +8,7 @@ import { MissionControl } from '../mission-control/MissionControl';
 import { Spotlight } from '../spotlight/Spotlight';
 import { buildSearchIndex } from '../spotlight/search';
 import { Dock } from './Dock';
+import { animateDockLaunch } from './dock-motion';
 import { TopBar } from './TopBar';
 import { WindowLayer } from './WindowLayer';
 import {
@@ -92,7 +93,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
   function activateApp(appId: AppId) {
     const window = windows.find((candidate) => candidate.appId === appId);
     if (!window) {
-      dispatch({ type: 'open', appId });
+      openWindowFromDock(appId);
     } else {
       invalidateWindowTransition(window.id);
       if (window.minimized) {
@@ -137,6 +138,25 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
 
   function invalidateAllWindowTransitions() {
     [...transitioningWindowsRef.current].forEach(invalidateWindowTransition);
+  }
+
+  function openWindowFromDock(appId: AppId) {
+    const windowId = `window-${appId}`;
+    const icon = dockIcon(appId);
+
+    if (prefersReducedWindowMotion()) {
+      dispatch({ type: 'open', appId });
+      return;
+    }
+
+    const token = beginWindowTransition(windowId);
+    void animateDockLaunch(icon);
+    dispatch({ type: 'open', appId });
+    requestAnimationFrame(() => {
+      if (!isCurrentWindowTransition(windowId, token)) return;
+      void animateWindowFromDock(windowFrame(windowId), icon, 'open')
+        .finally(() => finishWindowTransition(windowId, token));
+    });
   }
 
   async function requestWindowExit(window: WindowInstance, kind: WindowExitKind) {

@@ -170,6 +170,55 @@ describe('DesktopShell', () => {
     finishers[0]?.();
   });
 
+  it('launches a closed app from its Dock icon without delaying the open state', async () => {
+    const { animate, finishers } = installControlledAnimations();
+    let nextFrame: FrameRequestCallback | undefined;
+    vi.stubGlobal('requestAnimationFrame', vi.fn((callback: FrameRequestCallback) => {
+      nextFrame = callback;
+      return 1;
+    }));
+    render(<DesktopShell />);
+    const contactDock = screen.getByRole('button', { name: 'Abrir Contacto' });
+
+    fireEvent.click(contactDock);
+
+    expect(screen.getByRole('dialog', { name: 'Contacto' })).toBeVisible();
+    expect(contactDock).toHaveAttribute('data-dock-launching', 'true');
+    expect(animate).toHaveBeenCalledOnce();
+    nextFrame?.(0);
+    expect(screen.getByRole('dialog', { name: 'Contacto' })).toHaveAttribute('data-window-transition', 'open');
+    expect(animate).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      finishers.forEach((finish) => finish());
+      await Promise.resolve();
+    });
+    expect(contactDock).not.toHaveAttribute('data-dock-launching');
+  });
+
+  it('focuses an already open app without replaying its launch', () => {
+    const { animate } = installControlledAnimations();
+    render(<DesktopShell />);
+    const profileDock = screen.getByRole('button', { name: 'Abrir Perfil' });
+
+    fireEvent.click(profileDock);
+
+    expect(animate).not.toHaveBeenCalled();
+    expect(profileDock).not.toHaveAttribute('data-dock-launching');
+    expect(useWindowStore.getState().focusedWindowId).toBe('window-profile');
+  });
+
+  it('opens a closed app immediately without launch decoration under reduced motion', () => {
+    const { animate } = installControlledAnimations();
+    document.documentElement.dataset.motion = 'reduced';
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Contacto' }));
+
+    expect(screen.getByRole('dialog', { name: 'Contacto' })).toBeVisible();
+    expect(animate).not.toHaveBeenCalled();
+  });
+
   it('keeps Perfil open when Dock activation supersedes a pending minimize', async () => {
     const { finishers } = installControlledAnimations();
     render(<DesktopShell />);

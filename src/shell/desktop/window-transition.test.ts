@@ -53,6 +53,15 @@ describe('Genie window transition geometry', () => {
       transform: 'translate3d(0, 0, 0) scale(1, 1)',
     });
   });
+
+  it('gives a newly opened window a longer unfold with a settled final frame', () => {
+    const open = buildGenieKeyframes('open', { x: 26, y: 476 });
+
+    expect(open).toHaveLength(5);
+    expect(open[0]).toMatchObject({ opacity: 0.18, offset: 0 });
+    expect(open[3]).toMatchObject({ opacity: 1, offset: 0.84 });
+    expect(open[4]).toMatchObject({ opacity: 1, offset: 1 });
+  });
 });
 
 describe('Genie window transition runner', () => {
@@ -107,6 +116,24 @@ describe('Genie window transition runner', () => {
     expect(animate.mock.calls[0]?.[0]).toEqual(buildGenieKeyframes('restore', { x: 396, y: 456 }));
     expect(animate.mock.calls[0]?.[1]).toMatchObject({ duration: 420, fill: 'both' });
     expect(element).not.toHaveAttribute('data-window-transition');
+  });
+
+  it('labels a new-app unfold separately from a restore', async () => {
+    const element = document.createElement('section');
+    const dock = document.createElement('button');
+    element.getBoundingClientRect = vi.fn(() => windowRect);
+    dock.getBoundingClientRect = vi.fn(() => dockRect);
+    let finish!: () => void;
+    const finished = new Promise<void>((resolve) => { finish = resolve; });
+    const animate = vi.fn<AnimateElement>(() => ({ finished } as unknown as Animation));
+    Object.defineProperty(element, 'animate', { configurable: true, value: animate });
+
+    const opening = animateWindowFromDock(element, dock, 'open');
+
+    expect(element).toHaveAttribute('data-window-transition', 'open');
+    expect(animate.mock.calls[0]?.[1]).toMatchObject({ duration: 520 });
+    finish();
+    await opening;
   });
 
   it('resolves immediately when animation is unavailable or the Dock target is missing', async () => {

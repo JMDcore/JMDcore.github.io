@@ -1,3 +1,5 @@
+import { prefersReducedWindowMotion } from './window-transition';
+
 export interface DockItemMotion {
   influence: number;
   scale: number;
@@ -32,4 +34,38 @@ export function calculateDockMotion(
       lift: rounded(influence * MAX_LIFT),
     };
   });
+}
+
+export async function animateDockLaunch(icon: HTMLElement | null) {
+  const motionTarget = icon?.querySelector<Element>('.dock__icon-motion, .app-icon') ?? icon;
+  if (
+    !icon ||
+    !motionTarget ||
+    prefersReducedWindowMotion() ||
+    typeof motionTarget.animate !== 'function'
+  ) {
+    return;
+  }
+
+  icon.dataset.dockLaunching = 'true';
+  let animation: Animation | undefined;
+  try {
+    animation = motionTarget.animate([
+      { transform: 'translateY(0) scale(1)', filter: 'brightness(1)', offset: 0 },
+      { transform: 'translateY(-14px) scale(1.045)', filter: 'brightness(1.08)', offset: 0.28 },
+      { transform: 'translateY(0) scale(0.98)', filter: 'brightness(1.02)', offset: 0.48 },
+      { transform: 'translateY(-5px) scale(1.02)', filter: 'brightness(1.06)', offset: 0.7 },
+      { transform: 'translateY(0) scale(1)', filter: 'brightness(1)', offset: 1 },
+    ], {
+      duration: 520,
+      easing: 'cubic-bezier(0.2, 0.82, 0.24, 1)',
+      fill: 'both',
+    });
+    await animation.finished;
+  } catch {
+    // The application launch must not depend on decorative icon motion.
+  } finally {
+    animation?.cancel?.();
+    delete icon.dataset.dockLaunching;
+  }
 }

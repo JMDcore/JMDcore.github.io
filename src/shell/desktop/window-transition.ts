@@ -1,4 +1,5 @@
 export type WindowExitKind = 'minimize' | 'close';
+export type WindowArrivalKind = 'restore' | 'open';
 
 export interface DockVector {
   x: number;
@@ -13,6 +14,7 @@ const transitionDurations = {
   minimize: 460,
   close: 320,
   restore: 420,
+  open: 520,
 } as const;
 
 function rounded(value: number) {
@@ -33,7 +35,7 @@ export function calculateDockVector(windowRect: DOMRect, dockRect: DOMRect): Doc
 }
 
 export function buildGenieKeyframes(
-  kind: WindowExitKind | 'restore',
+  kind: WindowExitKind | WindowArrivalKind,
   vector: DockVector,
 ): Keyframe[] {
   const normal: Keyframe = {
@@ -65,6 +67,20 @@ export function buildGenieKeyframes(
     transform: transform(vector.x, vector.y, 0.06, 0.035),
     offset: 1,
   };
+
+  if (kind === 'open') {
+    return [
+      { ...minimized, offset: 0 },
+      { ...funnel, opacity: 0.72, offset: 0.24 },
+      { ...tapered, offset: 0.58 },
+      {
+        ...normal,
+        transform: transform(0, -3, 1.018, 1.012),
+        offset: 0.84,
+      },
+      { ...normal, offset: 1 },
+    ];
+  }
 
   if (kind === 'restore') {
     return [
@@ -102,7 +118,7 @@ export function prefersReducedWindowMotion() {
 async function runGenieTransition(
   element: HTMLElement | null,
   dock: HTMLElement | null,
-  kind: WindowExitKind | 'restore',
+  kind: WindowExitKind | WindowArrivalKind,
 ) {
   if (
     !element ||
@@ -127,7 +143,7 @@ async function runGenieTransition(
     );
     animation = element.animate(buildGenieKeyframes(kind, vector), {
       duration: transitionDurations[kind],
-      easing: kind === 'restore'
+      easing: kind === 'restore' || kind === 'open'
         ? 'cubic-bezier(0.16, 0.84, 0.28, 1)'
         : 'cubic-bezier(0.32, 0, 0.18, 1)',
       fill: 'both',
@@ -153,6 +169,7 @@ export function animateWindowToDock(
 export function animateWindowFromDock(
   element: HTMLElement | null,
   dock: HTMLElement | null,
+  kind: WindowArrivalKind = 'restore',
 ) {
-  return runGenieTransition(element, dock, 'restore');
+  return runGenieTransition(element, dock, kind);
 }

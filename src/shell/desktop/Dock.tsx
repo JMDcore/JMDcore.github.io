@@ -84,7 +84,9 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
             onClick={() => onAppClick(appId)}
             onFocus={(event) => focusDockApp(event.currentTarget)}
           >
-            <AppIcon iconId={appId} />
+            <span className="dock__icon-motion" aria-hidden="true">
+              <AppIcon iconId={appId} />
+            </span>
             {window ? <span className="dock__indicator" aria-hidden="true" /> : null}
           </button>
         );
@@ -98,7 +100,9 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
         onClick={(event) => onOpenMissionControl(event.currentTarget)}
         onFocus={(event) => focusDockApp(event.currentTarget)}
       >
-        <AppIcon iconId="mission" />
+        <span className="dock__icon-motion" aria-hidden="true">
+          <AppIcon iconId="mission" />
+        </span>
       </button>
     </div>
   );
