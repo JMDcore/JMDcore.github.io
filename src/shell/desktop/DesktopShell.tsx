@@ -300,6 +300,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
       {missionControlOpen ? (
         <MissionControl
           windows={windows}
+          focusedWindowId={focusedWindowId}
           onClose={closeMissionControl}
           onSelect={handleMissionSelect}
         />

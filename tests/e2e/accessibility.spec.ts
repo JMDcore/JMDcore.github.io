@@ -25,6 +25,10 @@ test('home, primary apps, Spotlight and Terminal have no detectable axe violatio
   await expectNoAxeViolations(page, '.spotlight');
   await page.keyboard.press('Escape');
 
+  await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
+  await expectNoAxeViolations(page, '.mission-control');
+  await page.keyboard.press('Escape');
+
   await page.getByRole('button', { name: 'Abrir Terminal' }).click();
   await expectNoAxeViolations(page, '[data-window-id="window-terminal"]');
   await expectNoAxeViolations(page);

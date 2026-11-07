@@ -34,6 +34,7 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
       return;
     }
 
+    dockRef.current?.getAnimations?.().forEach((animation) => animation.cancel());
     const buttons = dockButtons();
     const centres = buttons.map((button) => {
       const rect = button.getBoundingClientRect();

@@ -47,6 +47,7 @@ export async function animateDockLaunch(icon: HTMLElement | null) {
     return;
   }
 
+  icon.getAnimations?.().forEach((activeAnimation) => activeAnimation.cancel());
   icon.dataset.dockLaunching = 'true';
   let animation: Animation | undefined;
   try {

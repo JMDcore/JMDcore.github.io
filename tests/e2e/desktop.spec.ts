@@ -38,6 +38,121 @@ test('moves, minimizes and restores a real window', async ({ page }) => {
   await expect(profile).toBeVisible();
 });
 
+test('Dock motion creates a continuous neighbour wave and settles cleanly', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const profile = page.locator('[data-dock-app="profile"]');
+  const projects = page.locator('[data-dock-app="projects"]');
+  const settings = page.locator('[data-dock-app="settings"]');
+  const profileBox = await profile.boundingBox();
+  if (!profileBox) throw new Error('Profile Dock icon is not measurable');
+
+  await profile.hover();
+  const scales = await Promise.all([profile, projects, settings].map((icon) => (
+    icon.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--dock-scale')))
+  )));
+
+  expect(scales[0]).toBeCloseTo(1.42, 2);
+  expect(scales[1]).toBeGreaterThan(1);
+  expect(scales[1]).toBeLessThan(scales[0]);
+  expect(scales[2]).toBe(1);
+
+  await page.mouse.move(20, 120);
+  await expect.poll(() => profile.evaluate((element) => element.style.getPropertyValue('--dock-scale'))).toBe('1');
+});
+
+test('launches a closed app from its live Dock icon', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const dock = page.locator('[data-dock-app="contact"]');
+  await dock.click();
+  const contact = page.getByRole('dialog', { name: 'Contacto' });
+
+  await expect(contact).toHaveAttribute('data-window-transition', 'open', { timeout: 300 });
+  await expect(dock).toHaveAttribute('data-dock-launching', 'true', { timeout: 300 });
+  const alignment = await contact.evaluate((element) => {
+    const animation = element.getAnimations()[0];
+    animation?.pause();
+    if (animation) animation.currentTime = 0;
+    const frame = element.getBoundingClientRect();
+    const icon = document.querySelector<HTMLElement>('[data-dock-app="contact"]')!.getBoundingClientRect();
+    const result = {
+      x: frame.left + frame.width / 2 - (icon.left + icon.width / 2),
+      y: frame.top + frame.height / 2 - (icon.top + icon.height / 2),
+    };
+    animation?.play();
+    return result;
+  });
+  expect(Math.abs(alignment.x)).toBeLessThan(3);
+  expect(Math.abs(alignment.y)).toBeLessThan(3);
+  await expect(contact).not.toHaveAttribute('data-window-transition', 'open', { timeout: 2_000 });
+});
+
+test('geometry transition preserves the previous window rectangle while maximizing', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const before = await profile.locator('..').boundingBox();
+  if (!before) throw new Error('Profile window is not measurable');
+
+  await page.getByRole('button', { name: 'Maximizar Perfil' }).click();
+  await expect(profile).toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 300 });
+  const start = await profile.evaluate((element) => {
+    const animation = element.getAnimations()[0];
+    animation?.pause();
+    if (animation) animation.currentTime = 0;
+    const rect = element.getBoundingClientRect();
+    animation?.play();
+    return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+  });
+  const desktopScroll = await page.locator('.desktop-shell').evaluate((element) => ({
+    left: element.scrollLeft,
+    top: element.scrollTop,
+  }));
+  expect(desktopScroll).toEqual({ left: 0, top: 0 });
+  expect(Math.abs(start.x - before.x)).toBeLessThan(3);
+  expect(Math.abs(start.y - before.y)).toBeLessThan(3);
+  expect(Math.abs(start.width - before.width)).toBeLessThan(3);
+  expect(Math.abs(start.height - before.height)).toBeLessThan(3);
+  await expect(profile).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+});
+
+test('Mission Control depth exposes real app identity and window state', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const profileDialog = page.getByRole('dialog', { name: 'Perfil' });
+  await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
+  await expect(profileDialog).toBeHidden({ timeout: 2_000 });
+  await page.getByRole('button', { name: 'Abrir Academy' }).click();
+  await expect(page.getByRole('dialog', { name: 'Academy' })).not.toHaveAttribute('data-window-transition', 'open', { timeout: 2_000 });
+  await page.getByRole('button', { name: 'Abrir Terminal' }).click();
+  await expect(page.getByRole('dialog', { name: 'Terminal' })).not.toHaveAttribute('data-window-transition', 'open', { timeout: 2_000 });
+  await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
+  const mission = page.getByRole('dialog', { name: 'Mission Control' });
+  const profile = mission.getByRole('button', { name: 'Restaurar Perfil' });
+
+  await expect(profile).toHaveAttribute('data-minimized', 'true');
+  await expect(profile.locator('[data-app-icon="profile"]')).toBeVisible();
+  await expect(mission.locator('[data-active="true"]')).toHaveCount(1);
+  const previews = mission.locator('[data-mission-index]');
+  await expect(previews).toHaveCount(5);
+  await expect(mission.locator('.mission-control__grid')).toHaveCSS('perspective', '1100px');
+  const lastRow = await previews.evaluateAll((elements) => {
+    const boxes = elements.map((element) => element.getBoundingClientRect());
+    const bottomRowY = Math.max(...boxes.map((box) => box.y));
+    const bottomRow = boxes.filter((box) => Math.abs(box.y - bottomRowY) < 3);
+    const left = Math.min(...bottomRow.map((box) => box.left));
+    const right = Math.max(...bottomRow.map((box) => box.right));
+    const grid = elements[0]!.parentElement!.getBoundingClientRect();
+    return {
+      count: bottomRow.length,
+      offset: (left + right) / 2 - (grid.left + grid.right) / 2,
+    };
+  });
+  expect(lastRow.count).toBe(2);
+  expect(Math.abs(lastRow.offset)).toBeLessThan(3);
+});
+
 test('Genie funnels Perfil into its Dock icon and unfolds it again', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
