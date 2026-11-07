@@ -158,11 +158,14 @@ export function AppIcon({ iconId, className = '', size }: AppIconProps) {
           <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#223858" floodOpacity="0.27" />
         </filter>
       </defs>
-      <g filter={`url(#${shadowId})`}>
-        <rect x="4" y="4" width="56" height="56" rx="17" fill={`url(#${surfaceId})`} />
-        <rect x="5" y="5" width="54" height="54" rx="16" fill={`url(#${shineId})`} />
-        <rect x="5" y="5" width="54" height="54" rx="16" fill="none" stroke="rgb(255 255 255 / 0.47)" />
-        <Glyph iconId={iconId} accentId={accentId} />
+      <g className="app-icon__body" filter={`url(#${shadowId})`} data-icon-layer="body">
+        <rect className="app-icon__surface" x="4" y="4" width="56" height="56" rx="17" fill={`url(#${surfaceId})`} />
+        <circle className="app-icon__aura" cx="19" cy="14" r="24" fill={`url(#${shineId})`} />
+        <path className="app-icon__gloss" d="M11 26C14 12 25 7 40 9c7 1 12 4 15 9-11-3-19 7-29 8-6 1-11 1-15 0Z" fill="rgb(255 255 255 / 0.13)" />
+        <rect x="5" y="5" width="54" height="54" rx="16" fill="none" stroke="rgb(255 255 255 / 0.54)" />
+        <g className="app-icon__glyph" data-icon-layer="glyph">
+          <Glyph iconId={iconId} accentId={accentId} />
+        </g>
       </g>
     </svg>
   );

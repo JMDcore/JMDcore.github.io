@@ -77,6 +77,27 @@ describe('DesktopShell', () => {
     expect(screen.getByRole('dialog', { name: 'Proyectos' })).toBeInTheDocument();
   });
 
+  it('moves a continuous Dock wave with pointer and keyboard, then settles at rest', () => {
+    render(<DesktopShell />);
+    const dock = screen.getByRole('toolbar', { name: 'Aplicaciones' });
+    const apps = within(dock).getAllByRole('button');
+    apps.forEach((app, index) => {
+      app.getBoundingClientRect = vi.fn(() => new DOMRect(index * 75, 0, 50, 50));
+    });
+
+    fireEvent.pointerMove(dock, { clientX: 25 });
+    expect(apps[0]).toHaveStyle({ '--dock-scale': '1.42', '--dock-lift': '18px' });
+    expect(apps[1]).toHaveStyle({ '--dock-scale': '1.21', '--dock-lift': '9px' });
+    expect(apps[2]).toHaveStyle({ '--dock-scale': '1', '--dock-lift': '0px' });
+
+    fireEvent.pointerLeave(dock);
+    expect(apps[0]).toHaveStyle({ '--dock-scale': '1', '--dock-lift': '0px' });
+
+    fireEvent.focus(apps[2]);
+    expect(apps[2]).toHaveStyle({ '--dock-scale': '1.42', '--dock-lift': '18px' });
+    expect(apps[1]).toHaveStyle({ '--dock-scale': '1.21', '--dock-lift': '9px' });
+  });
+
   it('provides accessible controls and keeps minimized apps available in the dock', () => {
     render(<DesktopShell />);
 
