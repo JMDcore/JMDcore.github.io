@@ -165,7 +165,10 @@
 }
 
 .mission-control-scrim {
+  overflow-x: hidden;
+  overflow-y: auto;
   padding-top: 7vh;
+  overscroll-behavior: contain;
   background:
     radial-gradient(circle at 50% 20%, rgb(120 185 240 / 0.2), transparent 42%),
     linear-gradient(160deg, rgb(13 29 52 / 0.48), rgb(31 39 72 / 0.56));
@@ -174,6 +177,7 @@
 
 .mission-control {
   width: min(1120px, calc(100vw - 42px));
+  padding-bottom: max(7vh, 48px);
   color: white;
 }
 

@@ -153,6 +153,30 @@ test('Mission Control depth exposes real app identity and window state', async (
   expect(Math.abs(lastRow.offset)).toBeLessThan(3);
 });
 
+test('Mission Control keeps every open app reachable in a short viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 760 });
+  await skipBoot(page);
+  await page.goto('/');
+
+  for (const appId of ['academy', 'terminal', 'finder', 'timeline', 'cv', 'contact', 'settings']) {
+    await page.locator(`[data-dock-app="${appId}"]`).click();
+  }
+
+  await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
+  const mission = page.getByRole('dialog', { name: 'Mission Control' });
+  const scrim = page.locator('.mission-control-scrim');
+  const previews = mission.locator('[data-mission-index]');
+  const lastPreview = previews.last();
+
+  await expect(previews).toHaveCount(10);
+  await expect(scrim).toHaveCSS('overflow-y', 'auto');
+  await lastPreview.scrollIntoViewIfNeeded();
+  await expect(lastPreview).toBeInViewport({ ratio: 1 });
+
+  await lastPreview.click();
+  await expect(mission).toBeHidden();
+});
+
 test('Genie funnels Perfil into its Dock icon and unfolds it again', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
