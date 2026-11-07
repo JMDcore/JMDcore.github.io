@@ -219,6 +219,45 @@ describe('DesktopShell', () => {
     expect(animate).not.toHaveBeenCalled();
   });
 
+  it('maximizes state immediately and animates from the previous geometry after layout', async () => {
+    const { animate, finishers } = installControlledAnimations();
+    let nextFrame: FrameRequestCallback | undefined;
+    vi.stubGlobal('requestAnimationFrame', vi.fn((callback: FrameRequestCallback) => {
+      nextFrame = callback;
+      return 1;
+    }));
+    render(<DesktopShell />);
+    const profile = screen.getByRole('dialog', { name: 'Perfil' });
+    const wrapper = profile.parentElement!;
+    wrapper.getBoundingClientRect = vi.fn(() => new DOMRect(200, 100, 800, 600));
+    profile.getBoundingClientRect = vi.fn(() => new DOMRect(12, 12, 1416, 846));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Maximizar Perfil' }));
+
+    expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'profile')?.maximized).toBe(true);
+    expect(animate).not.toHaveBeenCalled();
+    nextFrame?.(0);
+    expect(profile).toHaveAttribute('data-window-geometry-transition', 'true');
+    expect(animate).toHaveBeenCalledOnce();
+
+    await act(async () => {
+      finishers[0]?.();
+      await Promise.resolve();
+    });
+    expect(profile).not.toHaveAttribute('data-window-geometry-transition');
+  });
+
+  it('maximizes immediately without FLIP decoration under reduced motion', () => {
+    const { animate } = installControlledAnimations();
+    document.documentElement.dataset.motion = 'reduced';
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Maximizar Perfil' }));
+
+    expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'profile')?.maximized).toBe(true);
+    expect(animate).not.toHaveBeenCalled();
+  });
+
   it('keeps Perfil open when Dock activation supersedes a pending minimize', async () => {
     const { finishers } = installControlledAnimations();
     render(<DesktopShell />);

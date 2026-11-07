@@ -6,6 +6,13 @@ export interface DockVector {
   y: number;
 }
 
+export interface GeometryFlip {
+  x: number;
+  y: number;
+  scaleX: number;
+  scaleY: number;
+}
+
 const FULL_CLIP = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
 const TAPERED_CLIP = 'polygon(7% 0, 93% 0, 78% 100%, 22% 100%)';
 const FUNNEL_CLIP = 'polygon(25% 0, 75% 0, 58% 100%, 42% 100%)';
@@ -31,6 +38,20 @@ export function calculateDockVector(windowRect: DOMRect, dockRect: DOMRect): Doc
   return {
     x: rounded(dockRect.left + dockRect.width / 2 - (windowRect.left + windowRect.width / 2)),
     y: rounded(dockRect.top + dockRect.height / 2 - (windowRect.top + windowRect.height / 2)),
+  };
+}
+
+export function calculateGeometryFlip(from: DOMRect, to: DOMRect): GeometryFlip {
+  const fromCentreX = from.left + from.width / 2;
+  const fromCentreY = from.top + from.height / 2;
+  const toCentreX = to.left + to.width / 2;
+  const toCentreY = to.top + to.height / 2;
+
+  return {
+    x: rounded(fromCentreX - toCentreX),
+    y: rounded(fromCentreY - toCentreY),
+    scaleX: rounded(to.width > 0 ? from.width / to.width : 1),
+    scaleY: rounded(to.height > 0 ? from.height / to.height : 1),
   };
 }
 
@@ -172,4 +193,50 @@ export function animateWindowFromDock(
   kind: WindowArrivalKind = 'restore',
 ) {
   return runGenieTransition(element, dock, kind);
+}
+
+export async function animateWindowGeometry(
+  element: HTMLElement | null,
+  from: DOMRect,
+) {
+  if (
+    !element ||
+    prefersReducedWindowMotion() ||
+    typeof element.animate !== 'function'
+  ) {
+    return;
+  }
+
+  element.dataset.windowGeometryTransition = 'true';
+  let animation: Animation | undefined;
+  try {
+    element.getAnimations?.().forEach((activeAnimation) => activeAnimation.cancel());
+    const flip = calculateGeometryFlip(from, element.getBoundingClientRect());
+    animation = element.animate([
+      {
+        filter: 'saturate(0.92) brightness(0.98)',
+        opacity: 0.92,
+        transform: transform(flip.x, flip.y, flip.scaleX, flip.scaleY),
+        transformOrigin: '50% 50%',
+        offset: 0,
+      },
+      {
+        filter: 'saturate(1) brightness(1)',
+        opacity: 1,
+        transform: transform(0, 0, 1, 1),
+        transformOrigin: '50% 50%',
+        offset: 1,
+      },
+    ], {
+      duration: 420,
+      easing: 'cubic-bezier(0.18, 0.88, 0.24, 1)',
+      fill: 'both',
+    });
+    await animation.finished;
+  } catch {
+    // Geometry state is already committed; decorative interpolation may fail safely.
+  } finally {
+    animation?.cancel?.();
+    delete element.dataset.windowGeometryTransition;
+  }
 }

@@ -12,6 +12,7 @@ import { animateDockLaunch } from './dock-motion';
 import { TopBar } from './TopBar';
 import { WindowLayer } from './WindowLayer';
 import {
+  animateWindowGeometry,
   animateWindowFromDock,
   animateWindowToDock,
   prefersReducedWindowMotion,
@@ -190,6 +191,30 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     });
   }
 
+  function requestToggleMaximize(window: WindowInstance) {
+    invalidateWindowTransition(window.id);
+    const frame = windowFrame(window.id);
+    const from = frame?.parentElement?.getBoundingClientRect();
+    const action = {
+      type: 'toggleMaximize',
+      windowId: window.id,
+      viewport: desktopViewport(),
+    } as const;
+
+    if (!frame || !from || prefersReducedWindowMotion() || typeof frame.animate !== 'function') {
+      dispatch(action);
+      return;
+    }
+
+    const token = beginWindowTransition(window.id);
+    dispatch(action);
+    requestAnimationFrame(() => {
+      if (!isCurrentWindowTransition(window.id, token)) return;
+      void animateWindowGeometry(windowFrame(window.id), from)
+        .finally(() => finishWindowTransition(window.id, token));
+    });
+  }
+
   function handleDockAppClick(appId: AppId) {
     const window = windows.find((candidate) => candidate.appId === appId);
     if (window?.minimized) {
@@ -240,13 +265,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             if (focusedWindow) void requestWindowExit(focusedWindow, 'minimize');
           }}
           onToggleMaximizeFocused={() => {
-            if (focusedWindow) {
-              dispatch({
-                type: 'toggleMaximize',
-                windowId: focusedWindow.id,
-                viewport: desktopViewport(),
-              });
-            }
+            if (focusedWindow) requestToggleMaximize(focusedWindow);
           }}
           onCloseFocused={() => {
             if (focusedWindow) void requestWindowExit(focusedWindow, 'close');
@@ -260,6 +279,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             focusedWindowId={focusedWindowId}
             opaque={opaque}
             onMinimizeWindow={(window) => { void requestWindowExit(window, 'minimize'); }}
+            onToggleMaximizeWindow={requestToggleMaximize}
             onCloseWindow={(window) => { void requestWindowExit(window, 'close'); }}
           />
           <div className="desktop-note glass-surface" aria-label="Ahora mismo">

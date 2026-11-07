@@ -35,6 +35,7 @@ interface WindowLayerProps {
   focusedWindowId: string | null;
   opaque: boolean;
   onMinimizeWindow(window: WindowInstance): void;
+  onToggleMaximizeWindow(window: WindowInstance): void;
   onCloseWindow(window: WindowInstance): void;
 }
 
@@ -43,6 +44,7 @@ export function WindowLayer({
   focusedWindowId,
   opaque,
   onMinimizeWindow,
+  onToggleMaximizeWindow,
   onCloseWindow,
 }: WindowLayerProps) {
   const { dispatch, viewport } = useWindowStore();
@@ -59,7 +61,7 @@ export function WindowLayer({
         hidden={window.minimized}
         onFocus={() => dispatch({ type: 'focus', windowId: window.id })}
         onMinimize={() => onMinimizeWindow(window)}
-        onMaximize={() => dispatch({ type: 'toggleMaximize', windowId: window.id, viewport })}
+        onMaximize={() => onToggleMaximizeWindow(window)}
         onClose={() => onCloseWindow(window)}
         onGeometryChange={(geometry) =>
           dispatch({ type: 'setGeometry', windowId: window.id, geometry, viewport })

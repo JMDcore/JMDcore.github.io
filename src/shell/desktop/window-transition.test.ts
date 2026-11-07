@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  animateWindowGeometry,
   animateWindowFromDock,
   animateWindowToDock,
   buildGenieKeyframes,
   calculateDockVector,
+  calculateGeometryFlip,
   prefersReducedWindowMotion,
 } from './window-transition';
 
@@ -15,6 +17,18 @@ type AnimateElement = (
 ) => Animation;
 
 describe('Genie window transition geometry', () => {
+  it('calculates the inverse transform between two window rectangles', () => {
+    const from = new DOMRect(200, 100, 400, 300);
+    const to = new DOMRect(0, 0, 800, 600);
+
+    expect(calculateGeometryFlip(from, to)).toEqual({
+      x: 0,
+      y: -50,
+      scaleX: 0.5,
+      scaleY: 0.5,
+    });
+  });
+
   it('targets the current centre of the application icon', () => {
     expect(calculateDockVector(windowRect, dockRect)).toEqual({ x: 26, y: 476 });
   });
@@ -134,6 +148,28 @@ describe('Genie window transition runner', () => {
     expect(animate.mock.calls[0]?.[1]).toMatchObject({ duration: 520 });
     finish();
     await opening;
+  });
+
+  it('holds the geometry transition state until the FLIP animation settles', async () => {
+    const element = document.createElement('section');
+    const from = new DOMRect(200, 100, 400, 300);
+    element.getBoundingClientRect = vi.fn(() => new DOMRect(0, 0, 800, 600));
+    let finish!: () => void;
+    const finished = new Promise<void>((resolve) => { finish = resolve; });
+    const animate = vi.fn<AnimateElement>(() => ({ finished } as unknown as Animation));
+    Object.defineProperty(element, 'animate', { configurable: true, value: animate });
+
+    const transition = animateWindowGeometry(element, from);
+
+    expect(element).toHaveAttribute('data-window-geometry-transition', 'true');
+    expect(animate.mock.calls[0]?.[0]).toEqual([
+      expect.objectContaining({ transform: 'translate3d(0, -50px, 0) scale(0.5, 0.5)', offset: 0 }),
+      expect.objectContaining({ transform: 'translate3d(0, 0, 0) scale(1, 1)', offset: 1 }),
+    ]);
+    expect(animate.mock.calls[0]?.[1]).toMatchObject({ duration: 420, fill: 'both' });
+    finish();
+    await transition;
+    expect(element).not.toHaveAttribute('data-window-geometry-transition');
   });
 
   it('resolves immediately when animation is unavailable or the Dock target is missing', async () => {
