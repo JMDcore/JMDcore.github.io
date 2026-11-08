@@ -50,7 +50,6 @@ export function WindowLayer({
   const { dispatch, viewport } = useWindowStore();
 
   return windows
-    .sort((first, second) => first.zIndex - second.zIndex)
     .map((window) => (
       <WindowFrame
         key={window.id}

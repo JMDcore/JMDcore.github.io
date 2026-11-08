@@ -38,6 +38,22 @@ test('moves, minimizes and restores a real window', async ({ page }) => {
   await expect(profile).toBeVisible();
 });
 
+test('focusing an open window does not replay its arrival animation', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const monitor = page.getByRole('dialog', { name: 'Monitor del sistema' });
+  const arrivalAnimations = () => monitor.evaluate((element) => (
+    element.getAnimations().filter((animation) => (
+      animation instanceof CSSAnimation && animation.animationName === 'window-arrive'
+    )).length
+  ));
+
+  await expect.poll(arrivalAnimations).toBe(0);
+  await monitor.dispatchEvent('mousedown');
+
+  expect(await arrivalAnimations()).toBe(0);
+});
+
 test('Dock motion creates a continuous neighbour wave and settles cleanly', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
