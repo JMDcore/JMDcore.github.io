@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { APP_REGISTRY, type AppId } from '../../apps/registry';
 import { AppIcon } from '../../design-system/AppIcon';
 import type { WindowInstance } from '../../window-manager/types';
@@ -14,12 +14,22 @@ interface DockProps {
 
 export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionControl }: DockProps) {
   const dockRef = useRef<HTMLDivElement>(null);
+  const pointerFrameRef = useRef<number | null>(null);
+  const pointerXRef = useRef(0);
+
+  useEffect(() => () => {
+    if (pointerFrameRef.current !== null) cancelAnimationFrame(pointerFrameRef.current);
+  }, []);
 
   function dockButtons() {
     return [...(dockRef.current?.querySelectorAll<HTMLButtonElement>('.dock__app') ?? [])];
   }
 
   function settleDock() {
+    if (pointerFrameRef.current !== null) {
+      cancelAnimationFrame(pointerFrameRef.current);
+      pointerFrameRef.current = null;
+    }
     dockButtons().forEach((button) => {
       button.style.setProperty('--dock-scale', '1');
       button.style.setProperty('--dock-lift', '0px');
@@ -55,13 +65,23 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
     moveDockWave(rect.left + rect.width / 2);
   }
 
+  function scheduleDockWave(pointerX: number) {
+    pointerXRef.current = pointerX;
+    if (pointerFrameRef.current !== null) return;
+
+    pointerFrameRef.current = requestAnimationFrame(() => {
+      pointerFrameRef.current = null;
+      moveDockWave(pointerXRef.current);
+    });
+  }
+
   return (
     <div
       ref={dockRef}
       className="dock glass-surface"
       role="toolbar"
       aria-label="Aplicaciones"
-      onPointerMove={(event) => moveDockWave(event.clientX)}
+      onPointerMove={(event) => scheduleDockWave(event.clientX)}
       onPointerLeave={settleDock}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) settleDock();

@@ -98,6 +98,42 @@ describe('DesktopShell', () => {
     expect(apps[1]).toHaveStyle({ '--dock-scale': '1.21', '--dock-lift': '9px' });
   });
 
+  it('coalesces rapid Dock pointer moves into one layout pass per frame', () => {
+    const frames = new Map<number, FrameRequestCallback>();
+    let nextFrame = 1;
+    const requestFrame = vi.fn((callback: FrameRequestCallback) => {
+      const id = nextFrame++;
+      frames.set(id, callback);
+      return id;
+    });
+    vi.stubGlobal('requestAnimationFrame', requestFrame);
+    vi.stubGlobal('cancelAnimationFrame', vi.fn((id: number) => frames.delete(id)));
+
+    render(<DesktopShell />);
+    const dock = screen.getByRole('toolbar', { name: 'Aplicaciones' });
+    const apps = within(dock).getAllByRole('button');
+    const rectReaders = apps.map((app, index) => {
+      const reader = vi.fn(() => new DOMRect(index * 75, 0, 50, 50));
+      app.getBoundingClientRect = reader;
+      return reader;
+    });
+
+    fireEvent.pointerMove(dock, { clientX: 25 });
+    fireEvent.pointerMove(dock, { clientX: 50 });
+    fireEvent.pointerMove(dock, { clientX: 75 });
+    fireEvent.pointerMove(dock, { clientX: 100 });
+
+    expect(requestFrame).toHaveBeenCalledOnce();
+    rectReaders.forEach((reader) => expect(reader).not.toHaveBeenCalled());
+
+    const [frameId, frame] = [...frames.entries()][0]!;
+    frames.delete(frameId);
+    act(() => frame(16));
+
+    rectReaders.forEach((reader) => expect(reader).toHaveBeenCalledOnce());
+    expect(apps[1]).toHaveStyle({ '--dock-scale': '1.42', '--dock-lift': '18px' });
+  });
+
   it('provides accessible controls and keeps minimized apps available in the dock', () => {
     render(<DesktopShell />);
 
