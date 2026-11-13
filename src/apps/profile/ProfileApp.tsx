@@ -1,8 +1,17 @@
+import { useState } from 'react';
 import { BriefcaseBusiness, Code2, Mail } from 'lucide-react';
 import { portfolioContent } from '../../content/portfolio';
 
+type ProfileSectionId = 'profile-summary' | 'profile-focus' | 'profile-status';
+
 export function ProfileApp() {
   const { profile, contact } = portfolioContent;
+  const [activeSection, setActiveSection] = useState<ProfileSectionId>('profile-summary');
+
+  const showSection = (sectionId: ProfileSectionId) => {
+    setActiveSection(sectionId);
+    document.getElementById(sectionId)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <article className="os-app profile-app">
@@ -19,9 +28,30 @@ export function ProfileApp() {
           </div>
 
           <nav className="profile-app__navigation" aria-label="Secciones del perfil">
-            <a className="is-active" href="#profile-summary">Resumen</a>
-            <a href="#profile-focus">Áreas de enfoque</a>
-            <a href="#profile-status">Estado actual</a>
+            <button
+              className={activeSection === 'profile-summary' ? 'is-active' : undefined}
+              type="button"
+              aria-current={activeSection === 'profile-summary' ? 'location' : undefined}
+              onClick={() => showSection('profile-summary')}
+            >
+              Resumen
+            </button>
+            <button
+              className={activeSection === 'profile-focus' ? 'is-active' : undefined}
+              type="button"
+              aria-current={activeSection === 'profile-focus' ? 'location' : undefined}
+              onClick={() => showSection('profile-focus')}
+            >
+              Áreas de enfoque
+            </button>
+            <button
+              className={activeSection === 'profile-status' ? 'is-active' : undefined}
+              type="button"
+              aria-current={activeSection === 'profile-status' ? 'location' : undefined}
+              onClick={() => showSection('profile-status')}
+            >
+              Estado actual
+            </button>
           </nav>
 
           <div className="profile-app__sidebar-footer">

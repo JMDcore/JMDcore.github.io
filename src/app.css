@@ -1405,16 +1405,19 @@ textarea {
   margin-top: 1rem;
 }
 
-.profile-app__navigation a {
+.profile-app__navigation button {
+  border: 0;
   border-radius: 7px;
   padding: 0.48rem 0.6rem;
   color: #4e596b;
+  background: transparent;
   font-size: 0.69rem;
   font-weight: 560;
+  text-align: left;
 }
 
-.profile-app__navigation a:hover,
-.profile-app__navigation a.is-active {
+.profile-app__navigation button:hover,
+.profile-app__navigation button.is-active {
   color: #202a38;
   background: rgba(65, 78, 98, 0.09);
 }
@@ -1595,7 +1598,7 @@ textarea {
     padding-bottom: 0.2rem;
   }
 
-  .profile-app__navigation a {
+  .profile-app__navigation button {
     flex: 0 0 auto;
   }
 
@@ -2077,7 +2080,7 @@ textarea {
     padding-bottom: 0.2rem;
   }
 
-  .profile-app__navigation a {
+  .profile-app__navigation button {
     flex: 0 0 auto;
   }
 
