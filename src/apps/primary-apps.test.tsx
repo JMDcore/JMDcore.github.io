@@ -24,7 +24,9 @@ describe('primary portfolio apps', () => {
     expect(
       screen.queryByRole('navigation', { name: 'Secciones del perfil' }),
     ).not.toBeInTheDocument();
-    const professionalRecord = screen.getByRole('region', { name: 'Ficha profesional' });
+    const professionalRecord = screen.getByRole('region', {
+      name: 'Formación y especialización',
+    });
     const focusAreas = screen.getByRole('region', { name: 'Áreas de enfoque' });
     const currentStatus = screen.getByRole('region', { name: 'Estado actual' });
 

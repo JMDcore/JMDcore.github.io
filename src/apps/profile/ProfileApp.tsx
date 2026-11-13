@@ -137,8 +137,8 @@ export function ProfileApp() {
           >
             <div className="profile-app__section-heading">
               <div>
-                <p className="profile-app__eyebrow">Datos profesionales</p>
-                <h3 id="profile-record-heading">Ficha profesional</h3>
+                <p className="profile-app__eyebrow">Perfil actual</p>
+                <h3 id="profile-record-heading">Formación y especialización</h3>
               </div>
               <span>Actualidad</span>
             </div>
