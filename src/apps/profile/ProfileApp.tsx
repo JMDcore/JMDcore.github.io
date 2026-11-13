@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BriefcaseBusiness, Code2, Mail } from 'lucide-react';
+import profilePhoto from '../../assets/jose-miguel-diaz-profile.png';
 import { portfolioContent } from '../../content/portfolio';
 
 type ProfileSectionId = 'profile-summary' | 'profile-focus' | 'profile-status';
@@ -18,12 +19,17 @@ export function ProfileApp() {
       <div className="profile-app__layout">
         <aside className="profile-app__sidebar">
           <div className="profile-app__person">
-            <div className="profile-app__monogram" aria-hidden="true">
-              JM
+            <div className="profile-app__portrait">
+              <span aria-hidden="true">JM</span>
+              <img
+                src={profilePhoto}
+                alt={profile.name}
+                onError={(event) => { event.currentTarget.hidden = true; }}
+              />
             </div>
             <div>
               <h1>{profile.name}</h1>
-              <p>Perfil técnico</p>
+              <p>JMDCore · Perfil técnico</p>
             </div>
           </div>
 

@@ -14,6 +14,7 @@ describe('primary portfolio apps', () => {
   it('presents the native editorial profile with verified public links', () => {
     render(<ProfileApp />);
 
+    expect(screen.getByRole('img', { name: 'José Miguel Díaz' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
