@@ -4,16 +4,23 @@ export const portfolioContent: PortfolioContent = {
   locale: 'es',
   profile: {
     name: 'José Miguel Díaz',
-    role: 'Ingeniería informática',
-    headline: 'Investigar el problema. Construir el producto completo.',
+    role: 'Ingeniería Informática · IA aplicada · Automatización',
+    headline:
+      'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
     summary:
-      'Estudiante en la fase final del Grado en Ingeniería Informática en la Universidad de La Laguna, con foco en desarrollo de software, IA aplicada y automatización.',
+      'Perfil orientado al desarrollo de productos y herramientas que combinan software, inteligencia artificial y automatización. El objetivo: reducir trabajo manual, conectar sistemas y transformar procesos complejos en soluciones claras, funcionales y comprobables.',
     quote:
       'Entender qué merece la pena construir. Aprender lo necesario para construirlo bien.',
     currentStatus:
-      'Disponible para oportunidades junior, prácticas y colaboraciones relacionadas con producto, automatización, IA aplicada o desarrollo de software.',
+      'Fase final del Grado en Ingeniería Informática. Disponible para oportunidades junior, prácticas y colaboraciones relacionadas con desarrollo de software, IA aplicada y automatización.',
     university: 'Universidad de La Laguna',
-    focus: ['Software', 'IA aplicada', 'Automatización'],
+    focus: [
+      'IA aplicada al desarrollo de software',
+      'Automatización de procesos y tareas repetitivas',
+      'Desarrollo de productos digitales completos',
+      'Infraestructura, despliegue y herramientas self-hosted',
+      'Calidad, pruebas y mejora continua',
+    ],
   },
   projects: [
     {
