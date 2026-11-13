@@ -86,45 +86,6 @@ export function ProfileApp() {
             </div>
           </header>
 
-          <section
-            className="profile-app__record"
-            aria-labelledby="profile-record-heading"
-          >
-            <div className="profile-app__section-heading">
-              <div>
-                <p className="profile-app__eyebrow">Datos profesionales</p>
-                <h3 id="profile-record-heading">Ficha profesional</h3>
-              </div>
-              <span>Actualidad</span>
-            </div>
-            <dl className="profile-app__record-list">
-              <div>
-                <dt>
-                  <GraduationCap size={17} aria-hidden="true" /> Formación
-                </dt>
-                <dd>Fase final del Grado en Ingeniería Informática</dd>
-              </div>
-              <div>
-                <dt>
-                  <Landmark size={17} aria-hidden="true" /> Institución
-                </dt>
-                <dd>{profile.university}</dd>
-              </div>
-              <div>
-                <dt>
-                  <Sparkles size={17} aria-hidden="true" /> Especialización
-                </dt>
-                <dd>{profile.role}</dd>
-              </div>
-              <div>
-                <dt>
-                  <CheckCircle2 size={17} aria-hidden="true" /> Disponibilidad
-                </dt>
-                <dd>Oportunidades junior, prácticas y colaboraciones</dd>
-              </div>
-            </dl>
-          </section>
-
           <div className="profile-app__details">
             <section id="profile-focus" aria-labelledby="profile-focus-heading">
               <div className="profile-app__section-heading profile-app__section-heading--plain">
@@ -169,6 +130,45 @@ export function ProfileApp() {
               <blockquote>{profile.quote}</blockquote>
             </section>
           </div>
+
+          <section
+            className="profile-app__record"
+            aria-labelledby="profile-record-heading"
+          >
+            <div className="profile-app__section-heading">
+              <div>
+                <p className="profile-app__eyebrow">Datos profesionales</p>
+                <h3 id="profile-record-heading">Ficha profesional</h3>
+              </div>
+              <span>Actualidad</span>
+            </div>
+            <dl className="profile-app__record-list">
+              <div>
+                <dt>
+                  <GraduationCap size={17} aria-hidden="true" /> Formación
+                </dt>
+                <dd>Fase final del Grado en Ingeniería Informática</dd>
+              </div>
+              <div>
+                <dt>
+                  <Landmark size={17} aria-hidden="true" /> Institución
+                </dt>
+                <dd>{profile.university}</dd>
+              </div>
+              <div>
+                <dt>
+                  <Sparkles size={17} aria-hidden="true" /> Especialización
+                </dt>
+                <dd>{profile.role}</dd>
+              </div>
+              <div>
+                <dt>
+                  <CheckCircle2 size={17} aria-hidden="true" /> Disponibilidad
+                </dt>
+                <dd>Oportunidades junior, prácticas y colaboraciones</dd>
+              </div>
+            </dl>
+          </section>
         </main>
       </div>
     </article>

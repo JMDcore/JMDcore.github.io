@@ -24,7 +24,16 @@ describe('primary portfolio apps', () => {
     expect(
       screen.queryByRole('navigation', { name: 'Secciones del perfil' }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Ficha profesional' })).toBeInTheDocument();
+    const professionalRecord = screen.getByRole('region', { name: 'Ficha profesional' });
+    const focusAreas = screen.getByRole('region', { name: 'Áreas de enfoque' });
+    const currentStatus = screen.getByRole('region', { name: 'Estado actual' });
+
+    expect(focusAreas.compareDocumentPosition(professionalRecord)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(currentStatus.compareDocumentPosition(professionalRecord)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
     expect(screen.getByRole('list', { name: 'Áreas de especialización' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Contactar' })).toHaveAttribute(
       'href',
