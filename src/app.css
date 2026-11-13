@@ -1439,38 +1439,9 @@ textarea {
   box-shadow: 0 0 0 3px rgba(53, 167, 99, 0.11);
 }
 
-.profile-app__navigation {
-  display: grid;
-  gap: 0.18rem;
-  margin-top: 0.85rem;
-}
-
-.profile-app__navigation button {
-  display: flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 0.55rem;
-  border: 0;
-  border-radius: 8px;
-  padding: 0.42rem 0.55rem;
-  color: #4e596b;
-  background: transparent;
-  font-size: 0.69rem;
-  font-weight: 560;
-  text-align: left;
-}
-
-.profile-app__navigation button:hover,
-.profile-app__navigation button.is-active {
-  color: #202a38;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 1px 2px rgba(45, 57, 73, 0.06);
-}
-
 .profile-app__sidebar-footer {
-  margin-top: auto;
-  border-top: 1px solid rgba(50, 67, 91, 0.12);
-  padding: 1rem 0.35rem 0;
+  margin-top: 1rem;
+  padding: 0 0.35rem;
 }
 
 .profile-app__sidebar-footer > p {
@@ -1799,23 +1770,13 @@ textarea {
     flex-basis: 58px;
   }
 
-  .profile-app__navigation {
-    display: flex;
-    overflow-x: auto;
-    padding-bottom: 0.2rem;
-  }
-
-  .profile-app__navigation button {
-    flex: 0 0 auto;
-  }
-
   .profile-app__sidebar-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 1rem;
     margin-top: 0.8rem;
-    padding-top: 0.8rem;
+    padding-top: 0;
   }
 
   .profile-app__sidebar-footer > p {
@@ -2301,23 +2262,13 @@ textarea {
     flex-basis: 58px;
   }
 
-  .profile-app__navigation {
-    display: flex;
-    overflow-x: auto;
-    padding-bottom: 0.2rem;
-  }
-
-  .profile-app__navigation button {
-    flex: 0 0 auto;
-  }
-
   .profile-app__sidebar-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 1rem;
     margin-top: 0.8rem;
-    padding-top: 0.8rem;
+    padding-top: 0;
   }
 
   .profile-app__sidebar-footer > p {
@@ -2562,7 +2513,6 @@ button.mobile-widget { cursor: pointer; }
 @media (max-width: 767px) {
   .mobile-app-view .profile-app__layout { grid-template-columns: 1fr; }
   .mobile-app-view .profile-app__sidebar { border-right: 0; border-bottom: 1px solid rgb(50 67 91 / 0.13); padding: 18px 16px 14px; }
-  .mobile-app-view .profile-app__navigation { display: flex; overflow-x: auto; }
   .mobile-app-view .profile-app__sidebar-footer { grid-template-columns: 1fr; gap: 8px; }
   .mobile-app-view .profile-app__links { flex-wrap: wrap; }
   .mobile-app-view .profile-app__main { padding: 30px 20px 42px; }

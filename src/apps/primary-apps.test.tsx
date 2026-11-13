@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { AcademyApp } from './academy/AcademyApp';
@@ -22,8 +22,8 @@ describe('primary portfolio apps', () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('navigation', { name: 'Secciones del perfil' }),
-    ).toBeInTheDocument();
+      screen.queryByRole('navigation', { name: 'Secciones del perfil' }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Ficha profesional' })).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Áreas de especialización' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Contactar' })).toHaveAttribute(
@@ -54,17 +54,6 @@ describe('primary portfolio apps', () => {
     expect(screen.queryByText('3 proyectos')).not.toBeInTheDocument();
     expect(screen.queryByText('4 capacidades')).not.toBeInTheDocument();
     expect(screen.queryByText('1 credencial verificada')).not.toBeInTheDocument();
-  });
-
-  it('keeps sidebar navigation inside the active Profile route', () => {
-    window.history.replaceState(null, '', '#/app/profile');
-    render(<ProfileApp />);
-
-    const focusButton = screen.getByRole('button', { name: 'Áreas de enfoque' });
-    fireEvent.click(focusButton);
-
-    expect(window.location.hash).toBe('#/app/profile');
-    expect(focusButton).toHaveAttribute('aria-current', 'location');
   });
 
   it('opens the linked ClientFlow project detail', () => {

@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import {
-  Activity,
   ArrowUpRight,
   Boxes,
   BriefcaseBusiness,
@@ -8,29 +6,19 @@ import {
   Code2,
   GraduationCap,
   Landmark,
-  Layers3,
   Mail,
   ServerCog,
   ShieldCheck,
   Sparkles,
-  UserRound,
   Workflow,
 } from 'lucide-react';
 import profilePhoto from '../../assets/jose-miguel-diaz-profile.png';
 import { portfolioContent } from '../../content/portfolio';
 
-type ProfileSectionId = 'profile-summary' | 'profile-focus' | 'profile-status';
-
 const focusIcons = [Sparkles, Workflow, Boxes, ServerCog, ShieldCheck];
 
 export function ProfileApp() {
   const { profile, contact } = portfolioContent;
-  const [activeSection, setActiveSection] = useState<ProfileSectionId>('profile-summary');
-
-  const showSection = (sectionId: ProfileSectionId) => {
-    setActiveSection(sectionId);
-    document.getElementById(sectionId)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-  };
 
   return (
     <article className="os-app profile-app">
@@ -53,36 +41,6 @@ export function ProfileApp() {
               </span>
             </div>
           </div>
-
-          <nav className="profile-app__navigation" aria-label="Secciones del perfil">
-            <button
-              className={activeSection === 'profile-summary' ? 'is-active' : undefined}
-              type="button"
-              aria-current={activeSection === 'profile-summary' ? 'location' : undefined}
-              onClick={() => showSection('profile-summary')}
-            >
-              <UserRound size={15} aria-hidden="true" />
-              Resumen
-            </button>
-            <button
-              className={activeSection === 'profile-focus' ? 'is-active' : undefined}
-              type="button"
-              aria-current={activeSection === 'profile-focus' ? 'location' : undefined}
-              onClick={() => showSection('profile-focus')}
-            >
-              <Layers3 size={15} aria-hidden="true" />
-              Áreas de enfoque
-            </button>
-            <button
-              className={activeSection === 'profile-status' ? 'is-active' : undefined}
-              type="button"
-              aria-current={activeSection === 'profile-status' ? 'location' : undefined}
-              onClick={() => showSection('profile-status')}
-            >
-              <Activity size={15} aria-hidden="true" />
-              Estado actual
-            </button>
-          </nav>
 
           <div className="profile-app__sidebar-footer">
             <p>{profile.university}</p>
