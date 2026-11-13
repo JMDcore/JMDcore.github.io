@@ -37,6 +37,48 @@ test('keeps the editorial profile inside a narrow restored window', async ({ pag
   );
 });
 
+test('keeps the profile identity rail fixed while its content scrolls', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/profile');
+
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const sidebar = profile.locator('.profile-app__sidebar');
+  const scroller = profile.locator('.window-frame__content');
+  const before = await sidebar.boundingBox();
+  if (!before) throw new Error('Profile identity rail is not measurable');
+
+  const scrollTop = await scroller.evaluate((element) => {
+    element.scrollTo({ top: element.scrollHeight });
+    return element.scrollTop;
+  });
+  const after = await sidebar.boundingBox();
+  if (!after) throw new Error('Profile identity rail disappeared after scrolling');
+
+  expect(scrollTop).toBeGreaterThan(0);
+  expect(Math.abs(after.y - before.y)).toBeLessThan(1);
+});
+
+test('leaves readable space between the profile headline and introduction', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/profile');
+
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const headline = profile.getByRole('heading', {
+    name: 'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+  });
+  const gap = await headline.evaluate((element) => {
+    const summaryElement = element.parentElement?.querySelector('.profile-app__summary');
+    if (!summaryElement) throw new Error('Profile introduction is missing');
+    const summaryText = document.createRange();
+    summaryText.selectNodeContents(summaryElement);
+    const headlineBox = element.getBoundingClientRect();
+    const summaryBox = summaryText.getBoundingClientRect();
+    return summaryBox.top - headlineBox.bottom;
+  });
+
+  expect(gap).toBeGreaterThanOrEqual(24);
+});
+
 test('moves, minimizes and restores a real window', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
