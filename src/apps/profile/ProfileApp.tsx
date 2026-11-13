@@ -1,87 +1,76 @@
-import { BriefcaseBusiness, Code2, ExternalLink, Mail } from 'lucide-react';
+import { BriefcaseBusiness, Code2, Mail } from 'lucide-react';
 import { portfolioContent } from '../../content/portfolio';
 
 export function ProfileApp() {
-  const { profile, capabilities, contact } = portfolioContent;
+  const { profile, contact } = portfolioContent;
 
   return (
     <article className="os-app profile-app">
-      <header className="profile-app__hero" role="group">
-        <div>
-          <p className="app-eyebrow">PERFIL · JMDCORE</p>
-          <h1>{profile.name}</h1>
-          <p className="profile-app__headline">{profile.headline}</p>
-          <p className="profile-app__summary">{profile.summary}</p>
-          <div className="profile-preview__focus" aria-label="Áreas de interés">
-            {profile.focus.map((item) => <span key={item}>{item}</span>)}
+      <div className="profile-app__layout">
+        <aside className="profile-app__sidebar">
+          <div className="profile-app__person">
+            <div className="profile-app__monogram" aria-hidden="true">
+              JM
+            </div>
+            <div>
+              <h1>{profile.name}</h1>
+              <p>Perfil técnico</p>
+            </div>
           </div>
-          <div className="profile-app__evidence" aria-label="Evidencia del portfolio">
-            <strong>{portfolioContent.projects.length} proyectos</strong>
-            <strong>{capabilities.length} capacidades</strong>
-            <strong>
-              {portfolioContent.credentials.length}{' '}
-              {portfolioContent.credentials.length === 1
-                ? 'credencial verificada'
-                : 'credenciales verificadas'}
-            </strong>
-          </div>
-          <div className="profile-app__links" aria-label="Enlaces profesionales">
-            <a href={contact.github} target="_blank" rel="noreferrer">
-              <Code2 size={16} /> GitHub
-            </a>
-            <a href={contact.linkedin} target="_blank" rel="noreferrer">
-              <BriefcaseBusiness size={16} /> LinkedIn
-            </a>
-            <a href={`mailto:${contact.email}`}>
-              <Mail size={16} /> Contacto
-            </a>
-          </div>
-        </div>
-        <div className="profile-app__identity" aria-hidden="true">
-          <span>JM</span>
-          <small>JMDCore</small>
-        </div>
-      </header>
 
-      <section className="profile-app__section" aria-labelledby="profile-focus">
-        <div className="app-section-heading">
-          <p className="app-eyebrow">CAPACIDADES</p>
-          <h2 id="profile-focus">Ingeniería conectada a producto.</h2>
-        </div>
-        <div className="capability-grid">
-          {capabilities.map((capability) => (
-            <article key={capability.id}>
-              <h3>{capability.title}</h3>
-              <p>{capability.description}</p>
-              <div className="tag-list">
-                {capability.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
+          <nav className="profile-app__navigation" aria-label="Secciones del perfil">
+            <a className="is-active" href="#profile-summary">Resumen</a>
+            <a href="#profile-focus">Áreas de enfoque</a>
+            <a href="#profile-status">Estado actual</a>
+          </nav>
+
+          <div className="profile-app__sidebar-footer">
+            <p>{profile.university}</p>
+            <div className="profile-app__links" aria-label="Enlaces profesionales">
+              <a href={contact.github} target="_blank" rel="noreferrer">
+                <Code2 size={15} /> GitHub
+              </a>
+              <a href={contact.linkedin} target="_blank" rel="noreferrer">
+                <BriefcaseBusiness size={15} /> LinkedIn
+              </a>
+              <a href={`mailto:${contact.email}`}>
+                <Mail size={15} /> Correo
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <main className="profile-app__main" id="profile-summary">
+          <header className="profile-app__intro">
+            <p className="profile-app__role">{profile.role}</p>
+            <h2>{profile.headline}</h2>
+            <p className="profile-app__summary">{profile.summary}</p>
+          </header>
+
+          <div className="profile-app__details">
+            <section id="profile-focus" aria-labelledby="profile-focus-heading">
+              <p className="profile-app__label" id="profile-focus-heading">
+                Áreas de enfoque
+              </p>
+              <ul className="profile-app__focus-list">
+                {profile.focus.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+              </ul>
+            </section>
 
-      <section className="profile-app__section profile-app__education">
-        <div>
-          <p className="app-eyebrow">FORMACIÓN</p>
-          <h2>Grado en Ingeniería Informática</h2>
-          <p>{profile.university} · fase final de la carrera.</p>
-        </div>
-        <span className="status-pill">En curso</span>
-      </section>
-
-      <section className="profile-app__section profile-app__now">
-        <div>
-          <p className="app-eyebrow">AHORA</p>
-          <h2>Abierto a construir lo siguiente.</h2>
-          <p>{profile.currentStatus}</p>
-        </div>
-        <a href={`mailto:${contact.email}`}>
-          Hablemos <ExternalLink size={15} />
-        </a>
-      </section>
+            <section id="profile-status" aria-labelledby="profile-status-heading">
+              <p className="profile-app__label" id="profile-status-heading">
+                Estado actual
+              </p>
+              <p className="profile-app__status">{profile.currentStatus}</p>
+              <p className="profile-app__availability">
+                <span aria-hidden="true" /> Disponible
+              </p>
+            </section>
+          </div>
+        </main>
+      </div>
     </article>
   );
 }

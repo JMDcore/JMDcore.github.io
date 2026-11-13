@@ -11,21 +11,42 @@ describe('primary portfolio apps', () => {
     window.history.replaceState(null, '', '#/');
   });
 
-  it('presents the profile, focus, education and verified public links', () => {
+  it('presents the native editorial profile with verified public links', () => {
     render(<ProfileApp />);
 
     expect(screen.getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
-    expect(screen.getByText('Software')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'Grado en Ingeniería Informática' }),
+      screen.getByRole('heading', {
+        name: 'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+      }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('navigation', { name: 'Secciones del perfil' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('IA aplicada al desarrollo de software')).toBeInTheDocument();
+    expect(
+      screen.getByText('Automatización de procesos y tareas repetitivas'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Desarrollo de productos digitales completos')).toBeInTheDocument();
+    expect(
+      screen.getByText('Infraestructura, despliegue y herramientas self-hosted'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Calidad, pruebas y mejora continua')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/JMDcore',
     );
-    expect(screen.getByText('3 proyectos')).toBeInTheDocument();
-    expect(screen.getByText('4 capacidades')).toBeInTheDocument();
-    expect(screen.getByText('1 credencial verificada')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/jmdcore/',
+    );
+    expect(screen.getByRole('link', { name: 'Correo' })).toHaveAttribute(
+      'href',
+      'mailto:jmdcore.dev@gmail.com',
+    );
+    expect(screen.queryByText('3 proyectos')).not.toBeInTheDocument();
+    expect(screen.queryByText('4 capacidades')).not.toBeInTheDocument();
+    expect(screen.queryByText('1 credencial verificada')).not.toBeInTheDocument();
   });
 
   it('opens the linked ClientFlow project detail', () => {

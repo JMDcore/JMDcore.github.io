@@ -16,6 +16,27 @@ test('boots into a living desktop with Perfil visible', async ({ page }) => {
   await expect(page.getByRole('toolbar', { name: 'Aplicaciones' })).toBeVisible();
 });
 
+test('keeps the editorial profile inside a narrow restored window', async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem('jmdcore-os:boot-seen', 'true');
+    localStorage.setItem('jmdcore-os:window-geometry', JSON.stringify({
+      version: 2,
+      geometry: {
+        profile: { x: 12, y: 12, width: 480, height: 680 },
+      },
+    }));
+  });
+  await page.goto('/#/app/profile');
+
+  const profile = page.getByRole('dialog', { name: 'Perfil' }).locator('.profile-app');
+  await expect(profile.getByRole('heading', {
+    name: 'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+  })).toBeVisible();
+  expect(await profile.evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await profile.evaluate((element) => element.clientWidth),
+  );
+});
+
 test('moves, minimizes and restores a real window', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
