@@ -24,6 +24,12 @@ describe('primary portfolio apps', () => {
     expect(
       screen.getByRole('navigation', { name: 'Secciones del perfil' }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Ficha profesional' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Áreas de especialización' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contactar' })).toHaveAttribute(
+      'href',
+      'mailto:jmdcore.dev@gmail.com',
+    );
     expect(screen.getByText('IA aplicada al desarrollo de software')).toBeInTheDocument();
     expect(
       screen.getByText('Automatización de procesos y tareas repetitivas'),
