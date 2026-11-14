@@ -320,19 +320,7 @@ export function ProjectsApp() {
           </section>
         </div>
 
-        <section className="projects-app__evidence">
-          <div>
-            <p className="app-eyebrow">COMPROBABLE</p>
-            <h2>Evidencia técnica</h2>
-          </div>
-          <ul>
-            {selected.evidence.map((item) => (
-              <li key={item}><Check size={15} aria-hidden="true" />{item}</li>
-            ))}
-          </ul>
-        </section>
-
-        <footer className="projects-app__footer" aria-labelledby="project-technology-heading">
+        <section className="projects-app__footer" aria-labelledby="project-technology-heading">
           <div className="projects-app__technology-heading">
             <div>
               <p className="app-eyebrow">STACK VERIFICADO</p>
@@ -348,7 +336,19 @@ export function ProjectsApp() {
               </li>
             ))}
           </ul>
-        </footer>
+        </section>
+
+        <section className="projects-app__evidence" aria-labelledby="project-guarantees-heading">
+          <div>
+            <p className="app-eyebrow">VALIDACIÓN</p>
+            <h2 id="project-guarantees-heading">Garantías técnicas</h2>
+          </div>
+          <ul>
+            {selected.evidence.map((item) => (
+              <li key={item}><Check size={15} aria-hidden="true" />{item}</li>
+            ))}
+          </ul>
+        </section>
       </article>
     </div>
   );
