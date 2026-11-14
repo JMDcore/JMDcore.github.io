@@ -27,7 +27,7 @@ test('uses the adaptive home and full-screen app views', async ({ page }) => {
 
   await page.getByRole('navigation', { name: 'Todas las aplicaciones' }).getByRole('button', { name: 'Abrir Proyectos' }).click();
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'SpoofScope' })).toBeVisible();
 });
 
 test('keeps a direct project route across simulated rotation', async ({ page }) => {
@@ -50,7 +50,7 @@ test('guides a mobile visitor and leaves normal navigation available', async ({ 
   await expect(tour).toBeVisible();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
-  await expect(page).toHaveURL(/#\/projects\/clientflow$/);
+  await expect(page).toHaveURL(/#\/projects\/spoofscope$/);
 
   await tour.getByRole('button', { name: 'Cerrar visita' }).click();
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();

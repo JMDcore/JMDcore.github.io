@@ -32,9 +32,9 @@ export const TOUR_STEPS: TourStep[] = [
     eyebrow: '02 · PROYECTOS',
     title: 'Proyectos explicados como decisiones.',
     description:
-      'Cada caso presenta el problema, la solución y la arquitectura. Empezamos por ClientFlow, el proyecto con repositorio público.',
+      'Cada caso presenta el problema, el producto, su ingeniería y evidencia comprobable. Empezamos por SpoofScope, el proyecto principal.',
     appId: 'projects',
-    route: { kind: 'project', projectId: 'clientflow' },
+    route: { kind: 'project', projectId: 'spoofscope' },
   },
   {
     id: 'academy',

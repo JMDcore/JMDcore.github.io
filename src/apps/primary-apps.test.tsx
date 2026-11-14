@@ -79,9 +79,33 @@ describe('primary portfolio apps', () => {
     expect(screen.getByRole('heading', { name: 'ClientFlow' })).toBeInTheDocument();
     expect(screen.getByText(/CRM ligero para organizar clientes/)).toBeInTheDocument();
     expect(screen.getByText('MVP funcional')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Pipeline comercial de ClientFlow' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Evidencia técnica' })).toBeInTheDocument();
   });
 
-  it('presents every project as an honest case study without inventing links', () => {
+  it('opens SpoofScope as the principal verified project', () => {
+    window.history.replaceState(null, '', '#/app/projects');
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    expect(screen.getByText('Proyecto 01 de 04')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'SpoofScope' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Centro de operaciones defensivas de SpoofScope' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
+      'href',
+      'https://github.com/JMDcore/SpoofScope',
+    );
+  });
+
+  it('links every public project case study to its real repository', () => {
     window.history.replaceState(null, '', '#/projects/changelens');
 
     render(
@@ -90,10 +114,12 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 02 de 03')).toBeInTheDocument();
-    expect(screen.getByText('Arquitectura')).toBeInTheDocument();
-    expect(screen.getByText('Repositorio no publicado')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Repositorio/i })).not.toBeInTheDocument();
+    expect(screen.getByText('Proyecto 03 de 04')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ingeniería' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
+      'href',
+      'https://github.com/JMDcore/JMD-ChangeLens',
+    );
   });
 
   it('shows only real academic and verified credential records', () => {

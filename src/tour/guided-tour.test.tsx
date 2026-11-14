@@ -34,7 +34,7 @@ describe('GuidedTour', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
     expect(screen.getByRole('heading', { name: 'Proyectos explicados como decisiones.' })).toBeInTheDocument();
-    expect(window.location.hash).toBe('#/projects/clientflow');
+    expect(window.location.hash).toBe('#/projects/spoofscope');
     expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'projects')?.id)
       .toBe(useWindowStore.getState().focusedWindowId);
   });

@@ -57,7 +57,7 @@ describe('adaptive mobile home', () => {
 
     fireEvent.click(within(grid).getByRole('button', { name: 'Abrir Proyectos' }));
     expect(screen.getByRole('main', { name: 'Aplicación Proyectos' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'ClientFlow' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'SpoofScope' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Volver al inicio' }));
     expect(screen.getByRole('navigation', { name: 'Todas las aplicaciones' })).toBeInTheDocument();

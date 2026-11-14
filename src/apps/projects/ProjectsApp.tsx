@@ -1,4 +1,4 @@
-import { Code2, ExternalLink } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
 import { portfolioContent } from '../../content/portfolio';
 import { usePortfolioRoute } from '../../routing/PortfolioRouter';
 import { navigateToRoute } from '../../routing/portfolio-route';
@@ -16,8 +16,8 @@ export function ProjectsApp() {
   return (
     <div className="os-app projects-app">
       <aside className="projects-app__sidebar" aria-label="Lista de proyectos">
-        <p className="app-eyebrow">PROYECTOS</p>
-        <h2>Productos y experimentos.</h2>
+        <p className="app-eyebrow">PROYECTOS / {projectCount}</p>
+        <h2>Trabajo seleccionado.</h2>
         <div className="projects-app__list">
           {portfolioContent.projects.map((project, index) => (
             <button
@@ -29,8 +29,11 @@ export function ProjectsApp() {
                 navigateToRoute({ kind: 'project', projectId: project.id })
               }
             >
-              <span>0{index + 1}</span>
-              <span><strong>{project.name}</strong><small>{project.category}</small></span>
+              <span>{(index + 1).toString().padStart(2, '0')}</span>
+              <span>
+                <strong>{project.name}</strong>
+                <small>{project.category}</small>
+              </span>
             </button>
           ))}
         </div>
@@ -40,29 +43,65 @@ export function ProjectsApp() {
           <p>Proyecto {projectPosition} de {projectCount}</p>
           <div className="projects-app__status"><span />{selected.status}</div>
         </div>
-        <h1>{selected.name}</h1>
-        <p className="projects-app__summary">{selected.summary}</p>
-        <div className="projects-app__visual" data-project={selected.id} aria-hidden="true">
-          <div className="projects-app__visual-window"><span /><span /><span /></div>
-          <strong>{selected.name}</strong>
-          <small>{selected.category}</small>
-        </div>
-        <dl className="projects-app__specs">
-          <div><dt>Problema</dt><dd>{selected.problem}</dd></div>
-          <div><dt>Solución</dt><dd>{selected.solution}</dd></div>
-        </dl>
-        <footer className="projects-app__footer">
-          <div className="projects-app__architecture">
-            <strong>Arquitectura</strong>
-            <div className="tag-list">
-              {selected.stack.map((technology) => <span key={technology}>{technology}</span>)}
-            </div>
+        <div className="projects-app__heading">
+          <div>
+            <p className="app-eyebrow">{selected.category}</p>
+            <h1>{selected.name}</h1>
           </div>
-          {selected.repositoryUrl ? (
-            <a href={selected.repositoryUrl} target="_blank" rel="noreferrer">
-              <Code2 size={16} /> Repositorio <ExternalLink size={14} />
-            </a>
-          ) : <span className="projects-app__repository-status">Repositorio no publicado</span>}
+          <a
+            className="projects-app__repository-link"
+            href={selected.repositoryUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Abrir repositorio de ${selected.name}`}
+          >
+            Abrir repositorio <ExternalLink size={14} />
+          </a>
+        </div>
+        <p className="projects-app__summary">{selected.summary}</p>
+
+        <figure className="projects-app__preview">
+          <div className="projects-app__preview-bar" aria-hidden="true">
+            <span /><span /><span />
+            <small>Vista de producto</small>
+          </div>
+          <img src={selected.image} alt={selected.imageAlt} />
+          <figcaption>Interfaz real del proyecto · captura del repositorio</figcaption>
+        </figure>
+
+        <div className="projects-app__case-study">
+          <section>
+            <p className="projects-app__section-index">01</p>
+            <h2>Problema</h2>
+            <p>{selected.problem}</p>
+          </section>
+          <section>
+            <p className="projects-app__section-index">02</p>
+            <h2>Producto</h2>
+            <p>{selected.solution}</p>
+          </section>
+          <section>
+            <p className="projects-app__section-index">03</p>
+            <h2>Ingeniería</h2>
+            <p>{selected.engineering}</p>
+          </section>
+        </div>
+
+        <section className="projects-app__evidence">
+          <div>
+            <p className="app-eyebrow">COMPROBABLE</p>
+            <h2>Evidencia técnica</h2>
+          </div>
+          <ul>
+            {selected.evidence.map((item) => (
+              <li key={item}><Check size={15} aria-hidden="true" />{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <footer className="projects-app__footer">
+          <strong>Tecnología</strong>
+          <p>{selected.stack.join(' · ')}</p>
         </footer>
       </article>
     </div>

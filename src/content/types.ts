@@ -17,8 +17,12 @@ export interface Project {
   summary: string;
   problem: string;
   solution: string;
+  engineering: string;
+  evidence: string[];
+  image: string;
+  imageAlt: string;
   stack: string[];
-  repositoryUrl?: string;
+  repositoryUrl: string;
 }
 
 export interface Credential {

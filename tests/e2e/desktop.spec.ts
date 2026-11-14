@@ -385,7 +385,7 @@ test('guides a visitor through real desktop apps and returns control', async ({ 
 
   await tour.getByRole('button', { name: 'Siguiente' }).click();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
-  await expect(page).toHaveURL(/#\/projects\/clientflow$/);
+  await expect(page).toHaveURL(/#\/projects\/spoofscope$/);
   await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeAttached();
 
   await tour.getByRole('button', { name: 'Cerrar visita' }).click();

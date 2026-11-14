@@ -1,4 +1,8 @@
 import type { PortfolioContent } from './types';
+import changeLensImage from '../assets/projects/changelens-change-diff.png';
+import clientFlowImage from '../assets/projects/clientflow-pipeline.png';
+import hookShieldImage from '../assets/projects/hookshield-delivery-inspector.png';
+import spoofScopeImage from '../assets/projects/spoofscope-domain-workspace.png';
 
 export const portfolioContent: PortfolioContent = {
   locale: 'es',
@@ -24,6 +28,29 @@ export const portfolioContent: PortfolioContent = {
   },
   projects: [
     {
+      id: 'spoofscope',
+      name: 'SpoofScope',
+      category: 'Ciberseguridad · Inteligencia defensiva',
+      status: 'Open source · Self-hosted',
+      summary:
+        'Plataforma defensiva self-hosted para registrar la exposición pública de dominios, descubrir registros similares y conservar evidencia explicable para su revisión.',
+      problem:
+        'La superficie pública de un dominio cambia con el tiempo y las señales de suplantación suelen quedar repartidas entre DNS, TLS, páginas web y registros relacionados.',
+      solution:
+        'Monitorización de activos públicos, detección de typosquatting y señales de suplantación con snapshots inmutables e historial de cambios.',
+      engineering:
+        'React y TypeScript sobre Nginx, FastAPI, PostgreSQL, Redis/RQ y APScheduler, desplegados con Docker Compose.',
+      evidence: [
+        'Colección pasiva y acotada con controles SSRF',
+        'Puntuación explicable y snapshots inmutables',
+        'Pruebas unitarias, de integración, navegador y Docker E2E',
+      ],
+      image: spoofScopeImage,
+      imageAlt: 'Centro de operaciones defensivas de SpoofScope',
+      stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis/RQ', 'Playwright', 'Docker'],
+      repositoryUrl: 'https://github.com/JMDcore/SpoofScope',
+    },
+    {
       id: 'clientflow',
       name: 'ClientFlow',
       category: 'CRM · Producto web',
@@ -34,6 +61,15 @@ export const portfolioContent: PortfolioContent = {
         'Centralizar el seguimiento comercial de profesionales y pequeños negocios sin añadir la fricción de una suite empresarial.',
       solution:
         'Dashboard accionable, previsión ponderada, Kanban, búsqueda global, exportación CSV y una demo sin registro.',
+      engineering:
+        'Next.js 16 y React 19 con dominio tipado, estado Zustand y reglas de negocio desacopladas de la interfaz.',
+      evidence: [
+        'Demo local y restaurable sin registro',
+        'Kanban, búsqueda global y exportación CSV',
+        'Vitest, Playwright, integración continua y análisis CodeQL',
+      ],
+      image: clientFlowImage,
+      imageAlt: 'Pipeline comercial de ClientFlow',
       stack: ['Next.js', 'TypeScript', 'Zustand', 'Zod', 'Vitest', 'Playwright'],
       repositoryUrl: 'https://github.com/JMDcore/JMD-ClientFlow',
     },
@@ -48,7 +84,17 @@ export const portfolioContent: PortfolioContent = {
         'Revisar manualmente fuentes web hace difícil detectar cambios relevantes y conservar evidencia de lo ocurrido.',
       solution:
         'Monitores programados, extracción controlada, historial de cambios y una interfaz visual para revisar diferencias.',
+      engineering:
+        'Next.js y Fastify con PostgreSQL, Redis/BullMQ, almacenamiento S3 privado y workers Crawlee/Playwright aislados del API.',
+      evidence: [
+        'Extracción estática y con navegador en workers separados',
+        'Historial, diferencias de campos, capturas y exportaciones',
+        'Política de objetivos públicos, validación SSRF y webhooks firmados',
+      ],
+      image: changeLensImage,
+      imageAlt: 'Comparación de cambios detectados por ChangeLens',
       stack: ['Next.js', 'TypeScript', 'Crawlee', 'Playwright', 'PostgreSQL', 'Redis', 'BullMQ'],
+      repositoryUrl: 'https://github.com/JMDcore/JMD-ChangeLens',
     },
     {
       id: 'hookshield',
@@ -60,8 +106,18 @@ export const portfolioContent: PortfolioContent = {
       problem:
         'Depurar integraciones de webhooks es difícil cuando faltan visibilidad, verificación y un historial seguro de entregas.',
       solution:
-        'Inspección de entregas, verificación de firmas y almacenamiento protegido para analizar integraciones sin exponer secretos.',
-      stack: ['TypeScript', 'SQLite', 'HMAC', 'AES-GCM', 'Docker'],
+        'Verificación de firmas y frescura, protección frente a duplicados y replay, y auditoría de cada decisión de seguridad.',
+      engineering:
+        'Next.js y Fastify con SQLite, HMAC-SHA256, cifrado AES-256-GCM y un simulador determinista de proveedores.',
+      evidence: [
+        'Protocolos GitHub, Stripe y HMAC genérico',
+        'Rotación de secretos y evidencia append-only',
+        'Pruebas de firma, replay, límites, acceso y accesibilidad',
+      ],
+      image: hookShieldImage,
+      imageAlt: 'Inspector de entregas de HookShield',
+      stack: ['Next.js', 'Fastify', 'TypeScript', 'SQLite', 'HMAC', 'AES-GCM', 'Docker'],
+      repositoryUrl: 'https://github.com/JMDcore/JMD-HookShield',
     },
   ],
   credentials: [

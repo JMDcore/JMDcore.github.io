@@ -5,11 +5,12 @@ describe('portfolioContent', () => {
   it('keeps the verified Spanish portfolio identity and project catalog', () => {
     expect(portfolioContent.locale).toBe('es');
     expect(portfolioContent.projects.map(({ id }) => id)).toEqual([
+      'spoofscope',
       'clientflow',
       'changelens',
       'hookshield',
     ]);
-    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(3);
+    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(4);
     expect(portfolioContent.contact.email).toMatch(/@/);
   });
 
@@ -48,6 +49,11 @@ describe('portfolioContent', () => {
       project.summary,
       project.problem,
       project.solution,
+      project.engineering,
+      project.image,
+      project.imageAlt,
+      project.repositoryUrl,
+      ...project.evidence,
     ]);
     const credentialFields = portfolioContent.credentials.flatMap((credential) => [
       credential.id,
