@@ -34,10 +34,9 @@ export function ProjectsApp() {
               className={project.id === selected.id ? 'is-active' : ''}
               aria-pressed={project.id === selected.id}
               onMouseDown={(event) => event.stopPropagation()}
-              onClick={() => {
-                if (project.id === selected.id) {
-                  dispatch({ type: 'focus', windowId: 'window-projects' });
-                }
+              onClick={(event) => {
+                event.stopPropagation();
+                dispatch({ type: 'focus', windowId: 'window-projects' });
                 navigateToRoute({ kind: 'project', projectId: project.id });
               }}
             >

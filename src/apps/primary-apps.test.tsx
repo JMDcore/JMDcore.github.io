@@ -1,10 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { AcademyApp } from './academy/AcademyApp';
 import { ContactApp } from './contact/ContactApp';
 import { ProfileApp } from './profile/ProfileApp';
 import { ProjectsApp } from './projects/ProjectsApp';
+import { useWindowStore } from '../window-manager/store';
 
 describe('primary portfolio apps', () => {
   beforeEach(() => {
@@ -105,6 +106,17 @@ describe('primary portfolio apps', () => {
     expect(surroundingPointerHandler).not.toHaveBeenCalled();
     fireEvent.click(spoofScope);
     expect(window.location.hash).toBe('#/projects/spoofscope');
+  });
+
+  it('keeps the Projects window focused when selecting a different project', () => {
+    act(() => {
+      useWindowStore.getState().dispatch({ type: 'focus', windowId: 'window-profile' });
+    });
+    render(<ProjectsApp />);
+
+    fireEvent.click(screen.getByRole('button', { name: /ClientFlow/ }));
+
+    expect(useWindowStore.getState().focusedWindowId).toBe('window-projects');
   });
 
   it('opens SpoofScope as the principal verified project', () => {
