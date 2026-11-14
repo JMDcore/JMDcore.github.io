@@ -179,6 +179,25 @@ describe('primary portfolio apps', () => {
     ).toBeInTheDocument();
   });
 
+  it('places HookShield second in the project catalog', () => {
+    window.history.replaceState(null, '', '#/projects/hookshield');
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    const projectList = screen.getByRole('complementary', { name: 'Lista de proyectos' });
+    expect(within(projectList).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      expect.stringContaining('SpoofScope'),
+      expect.stringContaining('HookShield'),
+      expect.stringContaining('ClientFlow'),
+      expect.stringContaining('ChangeLens'),
+    ]);
+    expect(screen.getByText('Proyecto 02 de 04')).toBeInTheDocument();
+  });
+
   it('links every public project case study to its real repository', () => {
     window.history.replaceState(null, '', '#/projects/changelens');
 

@@ -57,6 +57,35 @@ export const portfolioContent: PortfolioContent = {
       repositoryUrl: 'https://github.com/JMDcore/SpoofScope',
     },
     {
+      id: 'hookshield',
+      name: 'HookShield',
+      category: 'Seguridad · Developer tooling',
+      status: 'Proyecto técnico',
+      summary:
+        'Herramienta para recibir, inspeccionar y proteger entregas de webhooks con controles de seguridad y trazabilidad.',
+      problem:
+        'Depurar integraciones de webhooks es difícil cuando faltan visibilidad, verificación y un historial seguro de entregas.',
+      solution:
+        'Verificación de firmas y frescura, protección frente a duplicados y replay, y auditoría de cada decisión de seguridad.',
+      engineering:
+        'Next.js y Fastify con SQLite, HMAC-SHA256, cifrado AES-256-GCM y un simulador determinista de proveedores.',
+      evidence: [
+        'Protocolos GitHub, Stripe y HMAC genérico',
+        'Rotación de secretos y evidencia append-only',
+        'Pruebas de firma, replay, límites, acceso y accesibilidad',
+      ],
+      image: hookShieldImage,
+      imageAlt: 'Inspector de entregas de HookShield',
+      identity: {
+        label: 'LÍMITE DE CONFIANZA',
+        description: 'Cada entrega se verifica antes de convertirse en una acción.',
+        frameLabel: 'ENTREGA / FIRMA VERIFICADA',
+        signals: ['HMAC', 'REPLAY', 'AUDITORÍA'],
+      },
+      stack: ['Next.js', 'Fastify', 'TypeScript', 'SQLite', 'HMAC', 'AES-GCM', 'Docker'],
+      repositoryUrl: 'https://github.com/JMDcore/JMD-HookShield',
+    },
+    {
       id: 'clientflow',
       name: 'ClientFlow',
       category: 'CRM · Producto web',
@@ -113,35 +142,6 @@ export const portfolioContent: PortfolioContent = {
       },
       stack: ['Next.js', 'TypeScript', 'Crawlee', 'Playwright', 'PostgreSQL', 'Redis', 'BullMQ'],
       repositoryUrl: 'https://github.com/JMDcore/JMD-ChangeLens',
-    },
-    {
-      id: 'hookshield',
-      name: 'HookShield',
-      category: 'Seguridad · Developer tooling',
-      status: 'Proyecto técnico',
-      summary:
-        'Herramienta para recibir, inspeccionar y proteger entregas de webhooks con controles de seguridad y trazabilidad.',
-      problem:
-        'Depurar integraciones de webhooks es difícil cuando faltan visibilidad, verificación y un historial seguro de entregas.',
-      solution:
-        'Verificación de firmas y frescura, protección frente a duplicados y replay, y auditoría de cada decisión de seguridad.',
-      engineering:
-        'Next.js y Fastify con SQLite, HMAC-SHA256, cifrado AES-256-GCM y un simulador determinista de proveedores.',
-      evidence: [
-        'Protocolos GitHub, Stripe y HMAC genérico',
-        'Rotación de secretos y evidencia append-only',
-        'Pruebas de firma, replay, límites, acceso y accesibilidad',
-      ],
-      image: hookShieldImage,
-      imageAlt: 'Inspector de entregas de HookShield',
-      identity: {
-        label: 'LÍMITE DE CONFIANZA',
-        description: 'Cada entrega se verifica antes de convertirse en una acción.',
-        frameLabel: 'ENTREGA / FIRMA VERIFICADA',
-        signals: ['HMAC', 'REPLAY', 'AUDITORÍA'],
-      },
-      stack: ['Next.js', 'Fastify', 'TypeScript', 'SQLite', 'HMAC', 'AES-GCM', 'Docker'],
-      repositoryUrl: 'https://github.com/JMDcore/JMD-HookShield',
     },
   ],
   credentials: [
