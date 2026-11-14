@@ -14,6 +14,8 @@ export function ProjectsApp() {
   const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
   const isPrincipalProject = selected.id === 'spoofscope';
   const isClientFlowProject = selected.id === 'clientflow';
+  const isHookShieldProject = selected.id === 'hookshield';
+  const isChangeLensProject = selected.id === 'changelens';
   const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
   const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
   const ProjectIcon = {
@@ -90,7 +92,15 @@ export function ProjectsApp() {
             <span className="projects-app__identity-mark">PROYECTO PRINCIPAL · 01</span>
           ) : isClientFlowProject ? (
             <span className="projects-app__identity-mark projects-app__identity-mark--clientflow">
-              PRODUCTO OPERATIVO · 02
+              PRODUCTO OPERATIVO · 03
+            </span>
+          ) : isHookShieldProject ? (
+            <span className="projects-app__identity-mark projects-app__identity-mark--hookshield">
+              SEGURIDAD DE ENTREGA · 02
+            </span>
+          ) : isChangeLensProject ? (
+            <span className="projects-app__identity-mark projects-app__identity-mark--changelens">
+              OBSERVABILIDAD WEB · 04
             </span>
           ) : (
             <ul aria-label={`Señales de ${selected.name}`}>
@@ -187,6 +197,96 @@ export function ProjectsApp() {
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <strong>{signal}</strong>
                   <small>{selected.evidence[index]}</small>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : isHookShieldProject ? (
+          <section
+            className="projects-app__hookshield-showcase"
+            aria-label="Presentación destacada de HookShield"
+          >
+            <header className="projects-app__hookshield-header">
+              <div>
+                <span aria-hidden="true"><ShieldCheck size={19} strokeWidth={1.7} /></span>
+                <div>
+                  <small>TRUST BOUNDARY / WEBHOOK DELIVERY</small>
+                  <strong>Entrega inspeccionada antes de ejecutar</strong>
+                </div>
+              </div>
+              <span className="projects-app__hookshield-verdict">
+                <i aria-hidden="true" /> Firma verificada
+              </span>
+            </header>
+
+            <div className="projects-app__hookshield-stage">
+              <figure className="projects-app__preview projects-app__preview--hookshield">
+                <div className="projects-app__preview-bar" aria-hidden="true">
+                  <span /><span /><span />
+                  <small>{selected.identity.frameLabel}</small>
+                </div>
+                <img src={selected.image} alt={selected.imageAlt} />
+                <figcaption>
+                  <span>Inspector real de entregas</span>
+                  <small>Decisión trazable</small>
+                </figcaption>
+              </figure>
+
+              <aside className="projects-app__hookshield-rail">
+                <p>RUTA DE CONFIANZA</p>
+                <ol aria-label="Capacidades destacadas de HookShield">
+                  {selected.identity.signals.map((signal, index) => (
+                    <li key={signal}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <div>
+                        <strong>{signal}</strong>
+                        <small>{selected.evidence[index]}</small>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </aside>
+            </div>
+          </section>
+        ) : isChangeLensProject ? (
+          <section
+            className="projects-app__changelens-showcase"
+            aria-label="Presentación destacada de ChangeLens"
+          >
+            <header className="projects-app__changelens-header">
+              <div>
+                <span aria-hidden="true"><Diff size={18} strokeWidth={1.7} /></span>
+                <div>
+                  <small>MONITOR / CAMBIO DETECTADO</small>
+                  <strong>Una lectura visual de lo que cambió</strong>
+                </div>
+              </div>
+              <span>CAPTURA · COMPARACIÓN · EVIDENCIA</span>
+            </header>
+
+            <figure className="projects-app__preview projects-app__preview--changelens">
+              <div className="projects-app__preview-bar" aria-hidden="true">
+                <span /><span /><span />
+                <small>{selected.identity.frameLabel}</small>
+              </div>
+              <img src={selected.image} alt={selected.imageAlt} />
+              <figcaption>
+                <span>Comparación real de una fuente monitorizada</span>
+                <small>Historial preservado</small>
+              </figcaption>
+            </figure>
+
+            <ol
+              className="projects-app__changelens-ledger"
+              aria-label="Capacidades destacadas de ChangeLens"
+            >
+              {selected.identity.signals.map((signal, index) => (
+                <li key={signal}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <strong>{signal}</strong>
+                    <small>{selected.evidence[index]}</small>
+                  </div>
                 </li>
               ))}
             </ol>

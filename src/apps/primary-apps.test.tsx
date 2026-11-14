@@ -179,6 +179,29 @@ describe('primary portfolio apps', () => {
     ).toBeInTheDocument();
   });
 
+  it.each([
+    ['hookshield', 'HookShield', 'Inspector de entregas de HookShield'],
+    ['changelens', 'ChangeLens', 'Comparación de cambios detectados por ChangeLens'],
+  ])('presents %s with a dedicated product showcase', (projectId, projectName, imageName) => {
+    window.history.replaceState(null, '', `#/projects/${projectId}`);
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    const showcase = screen.getByRole('region', {
+      name: `Presentación destacada de ${projectName}`,
+    });
+    expect(within(showcase).getByRole('img', { name: imageName })).toBeInTheDocument();
+    expect(
+      within(showcase).getByRole('list', {
+        name: `Capacidades destacadas de ${projectName}`,
+      }),
+    ).toBeInTheDocument();
+  });
+
   it('places HookShield second in the project catalog', () => {
     window.history.replaceState(null, '', '#/projects/hookshield');
 
@@ -207,7 +230,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 03 de 04')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 04 de 04')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Ingeniería' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
       'href',
