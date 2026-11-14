@@ -12,6 +12,7 @@ export function ProjectsApp() {
     portfolioContent.projects.find(({ id }) => id === selectedId) ??
     portfolioContent.projects[0];
   const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
+  const isPrincipalProject = selected.id === 'spoofscope';
   const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
   const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
   const ProjectIcon = {
@@ -84,19 +85,74 @@ export function ProjectsApp() {
               <p>{selected.identity.description}</p>
             </div>
           </div>
-          <ul aria-label={`Señales de ${selected.name}`}>
-            {selected.identity.signals.map((signal) => <li key={signal}>{signal}</li>)}
-          </ul>
+          {isPrincipalProject ? (
+            <span className="projects-app__identity-mark">PROYECTO PRINCIPAL · 01</span>
+          ) : (
+            <ul aria-label={`Señales de ${selected.name}`}>
+              {selected.identity.signals.map((signal) => <li key={signal}>{signal}</li>)}
+            </ul>
+          )}
         </section>
 
-        <figure className="projects-app__preview">
-          <div className="projects-app__preview-bar" aria-hidden="true">
-            <span /><span /><span />
-            <small>{selected.identity.frameLabel}</small>
-          </div>
-          <img src={selected.image} alt={selected.imageAlt} />
-          <figcaption>Interfaz real del proyecto · captura del repositorio</figcaption>
-        </figure>
+        {isPrincipalProject ? (
+          <section
+            className="projects-app__showcase"
+            aria-label="Presentación destacada de SpoofScope"
+          >
+            <header className="projects-app__showcase-header">
+              <div>
+                <span>PROYECTO PRINCIPAL</span>
+                <strong>Operaciones de inteligencia de dominio</strong>
+              </div>
+              <span className="projects-app__showcase-verification">
+                <i aria-hidden="true" /> Evidencia verificable
+              </span>
+            </header>
+
+            <div className="projects-app__showcase-stage">
+              <figure className="projects-app__preview projects-app__preview--featured">
+                <div className="projects-app__preview-bar" aria-hidden="true">
+                  <span /><span /><span />
+                  <small>{selected.identity.frameLabel}</small>
+                </div>
+                <img src={selected.image} alt={selected.imageAlt} />
+                <figcaption>
+                  <span>Interfaz real del proyecto</span>
+                  <small>Captura del repositorio</small>
+                </figcaption>
+              </figure>
+
+              <aside className="projects-app__showcase-rail" aria-label="Perfil defensivo">
+                <div className="projects-app__showcase-radar" aria-hidden="true">
+                  <Radar size={24} strokeWidth={1.5} />
+                </div>
+                <p>SUPERFICIE OBSERVADA</p>
+                <strong>Dominio, DNS y TLS</strong>
+                <ol aria-label="Capacidades destacadas de SpoofScope">
+                  {selected.identity.signals.map((signal, index) => (
+                    <li key={signal}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      {signal}
+                    </li>
+                  ))}
+                </ol>
+                <div className="projects-app__showcase-assurance">
+                  <ShieldCheck size={16} aria-hidden="true" />
+                  <span>{selected.evidence[0]}</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+        ) : (
+          <figure className="projects-app__preview">
+            <div className="projects-app__preview-bar" aria-hidden="true">
+              <span /><span /><span />
+              <small>{selected.identity.frameLabel}</small>
+            </div>
+            <img src={selected.image} alt={selected.imageAlt} />
+            <figcaption>Interfaz real del proyecto · captura del repositorio</figcaption>
+          </figure>
+        )}
 
         <div className="projects-app__case-study">
           <section>

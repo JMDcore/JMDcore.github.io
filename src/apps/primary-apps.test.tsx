@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { AcademyApp } from './academy/AcademyApp';
@@ -137,6 +137,26 @@ describe('primary portfolio apps', () => {
       'href',
       'https://github.com/JMDcore/SpoofScope',
     );
+  });
+
+  it('presents SpoofScope with a dedicated product showcase', () => {
+    window.history.replaceState(null, '', '#/projects/spoofscope');
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    const showcase = screen.getByRole('region', {
+      name: 'Presentación destacada de SpoofScope',
+    });
+    expect(
+      within(showcase).getByRole('img', { name: 'Centro de operaciones defensivas de SpoofScope' }),
+    ).toBeInTheDocument();
+    expect(
+      within(showcase).getByRole('list', { name: 'Capacidades destacadas de SpoofScope' }),
+    ).toBeInTheDocument();
   });
 
   it('links every public project case study to its real repository', () => {
