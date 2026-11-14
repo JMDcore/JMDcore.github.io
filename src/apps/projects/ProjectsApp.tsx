@@ -338,10 +338,10 @@ export function ProjectsApp() {
           </ul>
         </section>
 
-        <section className="projects-app__evidence" aria-labelledby="project-guarantees-heading">
+        <section className="projects-app__evidence" aria-labelledby="project-implementation-heading">
           <div>
-            <p className="app-eyebrow">VALIDACIÓN</p>
-            <h2 id="project-guarantees-heading">Garantías técnicas</h2>
+            <p className="app-eyebrow">IMPLEMENTACIÓN</p>
+            <h2 id="project-implementation-heading">Características comprobadas</h2>
           </div>
           <ul>
             {selected.evidence.map((item) => (

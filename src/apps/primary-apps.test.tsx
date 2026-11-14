@@ -84,8 +84,10 @@ describe('primary portfolio apps', () => {
       screen.getByRole('img', { name: 'Pipeline comercial de ClientFlow' }),
     ).toBeInTheDocument();
     const technologyHeading = screen.getByRole('heading', { name: 'Tecnologías utilizadas' });
-    const guaranteesHeading = screen.getByRole('heading', { name: 'Garantías técnicas' });
-    expect(technologyHeading.compareDocumentPosition(guaranteesHeading)).toBe(
+    const implementationHeading = screen.getByRole('heading', {
+      name: 'Características comprobadas',
+    });
+    expect(technologyHeading.compareDocumentPosition(implementationHeading)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
     expect(screen.getByRole('list', { name: 'Tecnologías de ClientFlow' })).toBeInTheDocument();
