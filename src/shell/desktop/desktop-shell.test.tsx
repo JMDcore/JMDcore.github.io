@@ -77,6 +77,27 @@ describe('DesktopShell', () => {
     expect(screen.getByRole('dialog', { name: 'Proyectos' })).toBeInTheDocument();
   });
 
+  it('turns the desktop note into a working CV request widget', () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    render(<DesktopShell />);
+
+    const widget = screen.getByRole('region', { name: 'Contacto y CV' });
+    expect(within(widget).getByText('Construyendo productos y terminando el grado.')).toBeInTheDocument();
+    const email = within(widget).getByRole('textbox', { name: 'Correo para recibir el CV' });
+    const request = within(widget).getByRole('button', { name: 'Solicitar CV' });
+
+    expect(request).toBeDisabled();
+    fireEvent.change(email, { target: { value: 'visitor@example.com' } });
+    expect(request).toBeEnabled();
+    fireEvent.click(request);
+
+    expect(open).toHaveBeenCalledWith(
+      expect.stringContaining('mailto:jmdcore.dev@gmail.com?subject=Solicitud%20de%20CV%20t%C3%A9cnico'),
+      '_self',
+    );
+    expect(open.mock.calls[0]?.[0]).toContain('visitor%40example.com');
+  });
+
   it('moves a continuous Dock wave with pointer and keyboard, then settles at rest', () => {
     render(<DesktopShell />);
     const dock = screen.getByRole('toolbar', { name: 'Aplicaciones' });

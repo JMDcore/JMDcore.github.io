@@ -52,6 +52,14 @@ test('native project explorer has no detectable axe violations', async ({ page }
   }
 });
 
+test('desktop CV request widget has no detectable axe violations', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+
+  await expect(page.getByRole('region', { name: 'Contacto y CV' })).toBeVisible();
+  await expectNoAxeViolations(page, '.desktop-contact-widget');
+});
+
 test('keyboard navigation opens and closes Spotlight without trapping focus', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');

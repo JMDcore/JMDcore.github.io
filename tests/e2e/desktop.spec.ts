@@ -402,6 +402,23 @@ test('keeps the project title visually separated from its summary', async ({ pag
   expect(layout.lineHeight).toBeGreaterThanOrEqual(layout.fontSize);
 });
 
+test('scrolls project details while keeping the vertical project rail fixed', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/projects/spoofscope');
+  await page.getByRole('button', { name: 'Maximizar Proyectos' }).click();
+
+  const projectWindow = page.getByRole('dialog', { name: 'Proyectos' });
+  await expect(projectWindow).not.toHaveAttribute('data-window-geometry-transition');
+  const sidebar = projectWindow.locator('.projects-app__sidebar');
+  const detail = projectWindow.locator('.projects-app__detail');
+  const initialSidebarTop = await sidebar.evaluate((element) => element.getBoundingClientRect().top);
+
+  await detail.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+
+  expect(await detail.evaluate((element) => element.scrollTop)).toBeGreaterThan(100);
+  expect(await sidebar.evaluate((element) => element.getBoundingClientRect().top)).toBe(initialSidebarTop);
+});
+
 test('guides a visitor through real desktop apps and returns control', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');

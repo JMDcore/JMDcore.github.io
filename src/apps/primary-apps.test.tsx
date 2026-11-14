@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PortfolioRouter } from '../routing/PortfolioRouter';
 import { AcademyApp } from './academy/AcademyApp';
 import { ContactApp } from './contact/ContactApp';
@@ -83,6 +83,28 @@ describe('primary portfolio apps', () => {
       screen.getByRole('img', { name: 'Pipeline comercial de ClientFlow' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Evidencia técnica' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tecnologías utilizadas' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Tecnologías de ClientFlow' })).toBeInTheDocument();
+  });
+
+  it('isolates project selection from the surrounding window pointer handler', () => {
+    window.history.replaceState(null, '', '#/projects/clientflow');
+    const surroundingPointerHandler = vi.fn();
+
+    render(
+      <div onMouseDown={surroundingPointerHandler}>
+        <PortfolioRouter>
+          <ProjectsApp />
+        </PortfolioRouter>
+      </div>,
+    );
+
+    const spoofScope = screen.getByRole('button', { name: /SpoofScope/ });
+    fireEvent.mouseDown(spoofScope);
+
+    expect(surroundingPointerHandler).not.toHaveBeenCalled();
+    fireEvent.click(spoofScope);
+    expect(window.location.hash).toBe('#/projects/spoofscope');
   });
 
   it('opens SpoofScope as the principal verified project', () => {

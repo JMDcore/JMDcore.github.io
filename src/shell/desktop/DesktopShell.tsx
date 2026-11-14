@@ -8,6 +8,7 @@ import { MissionControl } from '../mission-control/MissionControl';
 import { Spotlight } from '../spotlight/Spotlight';
 import { buildSearchIndex } from '../spotlight/search';
 import { Dock } from './Dock';
+import { DesktopContactWidget } from './DesktopContactWidget';
 import { animateDockLaunch } from './dock-motion';
 import { TopBar } from './TopBar';
 import { WindowLayer } from './WindowLayer';
@@ -282,10 +283,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
             onToggleMaximizeWindow={requestToggleMaximize}
             onCloseWindow={(window) => { void requestWindowExit(window, 'close'); }}
           />
-          <div className="desktop-note glass-surface" aria-label="Ahora mismo">
-            <span>AHORA MISMO</span>
-            <strong>Construyendo productos y terminando el grado.</strong>
-          </div>
+          <DesktopContactWidget />
         </div>
         <Dock
           windows={windows}

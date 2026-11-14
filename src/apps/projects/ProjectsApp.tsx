@@ -2,9 +2,11 @@ import { Check, Columns3, Diff, ExternalLink, Radar, ShieldCheck } from 'lucide-
 import { portfolioContent } from '../../content/portfolio';
 import { usePortfolioRoute } from '../../routing/PortfolioRouter';
 import { navigateToRoute } from '../../routing/portfolio-route';
+import { useWindowStore } from '../../window-manager/store';
 
 export function ProjectsApp() {
   const route = usePortfolioRoute();
+  const dispatch = useWindowStore((state) => state.dispatch);
   const selectedId = route.kind === 'project' ? route.projectId : portfolioContent.projects[0].id;
   const selected =
     portfolioContent.projects.find(({ id }) => id === selectedId) ??
@@ -31,9 +33,13 @@ export function ProjectsApp() {
               key={project.id}
               className={project.id === selected.id ? 'is-active' : ''}
               aria-pressed={project.id === selected.id}
-              onClick={() =>
-                navigateToRoute({ kind: 'project', projectId: project.id })
-              }
+              onMouseDown={(event) => event.stopPropagation()}
+              onClick={() => {
+                if (project.id === selected.id) {
+                  dispatch({ type: 'focus', windowId: 'window-projects' });
+                }
+                navigateToRoute({ kind: 'project', projectId: project.id });
+              }}
             >
               <span>{(index + 1).toString().padStart(2, '0')}</span>
               <span>
@@ -123,9 +129,22 @@ export function ProjectsApp() {
           </ul>
         </section>
 
-        <footer className="projects-app__footer">
-          <strong>Tecnología</strong>
-          <p>{selected.stack.join(' · ')}</p>
+        <footer className="projects-app__footer" aria-labelledby="project-technology-heading">
+          <div className="projects-app__technology-heading">
+            <div>
+              <p className="app-eyebrow">STACK VERIFICADO</p>
+              <h2 id="project-technology-heading">Tecnologías utilizadas</h2>
+            </div>
+            <span>{selected.stack.length.toString().padStart(2, '0')} componentes</span>
+          </div>
+          <ul aria-label={`Tecnologías de ${selected.name}`}>
+            {selected.stack.map((technology, index) => (
+              <li key={technology}>
+                <span>{(index + 1).toString().padStart(2, '0')}</span>
+                <strong>{technology}</strong>
+              </li>
+            ))}
+          </ul>
         </footer>
       </article>
     </div>
