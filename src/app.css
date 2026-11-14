@@ -3151,59 +3151,78 @@ button.mobile-widget { cursor: pointer; }
   z-index: 0;
   right: 3.5%;
   bottom: 10.5%;
-  width: min(330px, 27vw);
+  width: min(304px, 25vw);
+  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.64);
-  border-radius: 18px;
-  padding: 16px;
+  border-radius: 14px;
   color: #23354a;
   background: rgba(239, 246, 252, 0.72);
-  box-shadow: 0 20px 55px rgba(43, 57, 97, 0.16), inset 0 1px rgba(255, 255, 255, 0.72);
+  box-shadow: 0 16px 42px rgba(43, 57, 97, 0.14), inset 0 1px rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(24px) saturate(135%);
+  transition: width 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease;
 }
 
-.desktop-contact-widget__status {
+.desktop-contact-widget.is-collapsed {
+  width: 174px;
+  box-shadow: 0 10px 28px rgba(43, 57, 97, 0.12), inset 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.desktop-contact-widget__chrome {
   display: flex;
+  min-height: 38px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.65rem;
+  padding: 0 9px 0 12px;
+  border-bottom: 1px solid rgba(48, 70, 96, 0.1);
+  background: rgba(255, 255, 255, 0.2);
 }
 
-.desktop-contact-widget__status span,
-.desktop-contact-widget__status small {
-  color: #63778e;
-  font-size: 0.61rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+.desktop-contact-widget.is-collapsed .desktop-contact-widget__chrome {
+  border-bottom-color: transparent;
 }
 
-.desktop-contact-widget__status small {
+.desktop-contact-widget__chrome > span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: #2e744c;
+  gap: 7px;
+  color: #3f536b;
+  font-size: 0.64rem;
+  font-weight: 760;
+  letter-spacing: 0.015em;
 }
 
-.desktop-contact-widget__status small::before {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #36c76b;
-  box-shadow: 0 0 7px rgba(54, 199, 107, 0.62);
-  content: '';
+.desktop-contact-widget__chrome > span svg {
+  color: #4f779d;
 }
 
-.desktop-contact-widget > strong {
-  display: block;
-  max-width: 17rem;
-  color: #26384d;
-  font-size: 0.82rem;
-  line-height: 1.35;
+.desktop-contact-widget__chrome button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  padding: 0;
+  color: #687c91;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+}
+
+.desktop-contact-widget__chrome button:hover {
+  color: #294d70;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.desktop-contact-widget__chrome button svg {
+  transition: transform 180ms ease;
+}
+
+.desktop-contact-widget.is-collapsed .desktop-contact-widget__chrome button svg {
+  transform: rotate(180deg);
 }
 
 .desktop-contact-widget__cv {
-  border-top: 1px solid rgba(48, 70, 96, 0.12);
-  margin-top: 0.9rem;
-  padding-top: 0.8rem;
+  padding: 11px 13px 13px;
 }
 
 .desktop-contact-widget__cv code {

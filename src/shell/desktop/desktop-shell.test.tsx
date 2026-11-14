@@ -82,7 +82,6 @@ describe('DesktopShell', () => {
     render(<DesktopShell />);
 
     const widget = screen.getByRole('region', { name: 'Contacto y CV' });
-    expect(within(widget).getByText('Construyendo productos y terminando el grado.')).toBeInTheDocument();
     const email = within(widget).getByRole('textbox', { name: 'Correo para recibir el CV' });
     const request = within(widget).getByRole('button', { name: 'Solicitar CV' });
 
@@ -96,6 +95,25 @@ describe('DesktopShell', () => {
       '_self',
     );
     expect(open.mock.calls[0]?.[0]).toContain('visitor%40example.com');
+  });
+
+  it('keeps the CV mini window compact and collapsible', () => {
+    render(<DesktopShell />);
+
+    const widget = screen.getByRole('region', { name: 'Contacto y CV' });
+    expect(within(widget).queryByText('Construyendo productos y terminando el grado.')).not.toBeInTheDocument();
+
+    const collapse = within(widget).getByRole('button', { name: 'Contraer solicitud de CV' });
+    expect(collapse).toHaveAttribute('aria-expanded', 'true');
+    expect(within(widget).getByRole('textbox', { name: 'Correo para recibir el CV' })).toBeInTheDocument();
+
+    fireEvent.click(collapse);
+
+    expect(within(widget).queryByRole('textbox', { name: 'Correo para recibir el CV' })).not.toBeInTheDocument();
+    expect(within(widget).getByRole('button', { name: 'Expandir solicitud de CV' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('moves a continuous Dock wave with pointer and keyboard, then settles at rest', () => {
