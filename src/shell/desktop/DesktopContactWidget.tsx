@@ -44,9 +44,8 @@ export function DesktopContactWidget() {
 
       {!collapsed ? (
         <div className="desktop-contact-widget__cv" id="desktop-cv-panel">
-          <code>jmdcore:~$ cv --mail</code>
           <h2>Recibir el CV por correo</h2>
-          <p>Prepara una solicitud con la dirección en la que quieres recibirlo.</p>
+          <p>Indica el correo donde quieres recibirlo.</p>
           <form onSubmit={requestCv}>
             <label htmlFor="desktop-cv-email">Correo para recibir el CV</label>
             <div className="desktop-contact-widget__field">
