@@ -6,9 +6,9 @@ describe('portfolioContent', () => {
     expect(portfolioContent.locale).toBe('es');
     expect(portfolioContent.projects.map(({ id }) => id)).toEqual([
       'spoofscope',
+      'hookshield',
       'clientflow',
       'changelens',
-      'hookshield',
     ]);
     expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(4);
     expect(portfolioContent.contact.email).toMatch(/@/);
