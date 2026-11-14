@@ -53,6 +53,10 @@ describe('portfolioContent', () => {
       project.image,
       project.imageAlt,
       project.repositoryUrl,
+      project.identity.label,
+      project.identity.description,
+      project.identity.frameLabel,
+      ...project.identity.signals,
       ...project.evidence,
     ]);
     const credentialFields = portfolioContent.credentials.flatMap((credential) => [

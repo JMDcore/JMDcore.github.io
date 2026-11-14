@@ -1,4 +1,4 @@
-import { Check, ExternalLink } from 'lucide-react';
+import { Check, Columns3, Diff, ExternalLink, Radar, ShieldCheck } from 'lucide-react';
 import { portfolioContent } from '../../content/portfolio';
 import { usePortfolioRoute } from '../../routing/PortfolioRouter';
 import { navigateToRoute } from '../../routing/portfolio-route';
@@ -12,9 +12,15 @@ export function ProjectsApp() {
   const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
   const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
   const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
+  const ProjectIcon = {
+    spoofscope: Radar,
+    clientflow: Columns3,
+    changelens: Diff,
+    hookshield: ShieldCheck,
+  }[selected.id] ?? Radar;
 
   return (
-    <div className="os-app projects-app">
+    <div className="os-app projects-app" data-project={selected.id}>
       <aside className="projects-app__sidebar" aria-label="Lista de proyectos">
         <p className="app-eyebrow">PROYECTOS / {projectCount}</p>
         <h2>Trabajo seleccionado.</h2>
@@ -60,10 +66,28 @@ export function ProjectsApp() {
         </div>
         <p className="projects-app__summary">{selected.summary}</p>
 
+        <section
+          className="projects-app__identity"
+          aria-label={`Identidad de ${selected.name}`}
+        >
+          <div className="projects-app__identity-intro">
+            <span className="projects-app__identity-icon" aria-hidden="true">
+              <ProjectIcon size={22} strokeWidth={1.7} />
+            </span>
+            <div>
+              <strong>{selected.identity.label}</strong>
+              <p>{selected.identity.description}</p>
+            </div>
+          </div>
+          <ul aria-label={`Señales de ${selected.name}`}>
+            {selected.identity.signals.map((signal) => <li key={signal}>{signal}</li>)}
+          </ul>
+        </section>
+
         <figure className="projects-app__preview">
           <div className="projects-app__preview-bar" aria-hidden="true">
             <span /><span /><span />
-            <small>Vista de producto</small>
+            <small>{selected.identity.frameLabel}</small>
           </div>
           <img src={selected.image} alt={selected.imageAlt} />
           <figcaption>Interfaz real del proyecto · captura del repositorio</figcaption>

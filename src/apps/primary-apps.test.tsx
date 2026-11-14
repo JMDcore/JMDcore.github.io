@@ -122,6 +122,24 @@ describe('primary portfolio apps', () => {
     );
   });
 
+  it.each([
+    ['spoofscope', 'SpoofScope', 'INTELIGENCIA DE DOMINIO'],
+    ['clientflow', 'ClientFlow', 'OPERACIONES COMERCIALES'],
+    ['changelens', 'ChangeLens', 'OBSERVACIÓN DE CAMBIOS'],
+    ['hookshield', 'HookShield', 'LÍMITE DE CONFIANZA'],
+  ])('gives %s a product-specific visual identity', (projectId, projectName, identity) => {
+    window.history.replaceState(null, '', `#/projects/${projectId}`);
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: projectName })).toBeInTheDocument();
+    expect(screen.getByText(identity)).toBeInTheDocument();
+  });
+
   it('shows only real academic and verified credential records', () => {
     render(<AcademyApp />);
 

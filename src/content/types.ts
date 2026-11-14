@@ -21,6 +21,12 @@ export interface Project {
   evidence: string[];
   image: string;
   imageAlt: string;
+  identity: {
+    label: string;
+    description: string;
+    frameLabel: string;
+    signals: string[];
+  };
   stack: string[];
   repositoryUrl: string;
 }

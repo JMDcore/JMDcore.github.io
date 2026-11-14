@@ -45,10 +45,11 @@ test('adaptive mobile home has a valid accessible page structure', async ({ page
 
 test('native project explorer has no detectable axe violations', async ({ page }) => {
   await skipBoot(page);
-  await page.goto('/#/projects/spoofscope');
-
-  await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
-  await expectNoAxeViolations(page, '[data-window-id="window-projects"]');
+  for (const projectId of ['spoofscope', 'clientflow', 'changelens', 'hookshield']) {
+    await page.goto(`/#/projects/${projectId}`);
+    await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
+    await expectNoAxeViolations(page, '[data-window-id="window-projects"]');
+  }
 });
 
 test('keyboard navigation opens and closes Spotlight without trapping focus', async ({ page }) => {

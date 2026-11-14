@@ -374,6 +374,34 @@ test('opens ClientFlow directly from a shareable route', async ({ page }) => {
   await expect(page).toHaveURL(/#\/projects\/clientflow$/);
 });
 
+test('keeps the project title visually separated from its summary', async ({ page }) => {
+  await skipBoot(page);
+  await page.setViewportSize({ width: 1235, height: 556 });
+  await page.goto('/#/projects/spoofscope');
+
+  const projectWindow = page.getByRole('dialog', { name: 'Proyectos' });
+  const title = projectWindow.getByRole('heading', { name: 'SpoofScope' });
+  const summary = projectWindow.locator('.projects-app__summary');
+
+  const layout = await page.evaluate(({ titleElement, summaryElement }) => {
+    const titleBounds = titleElement.getBoundingClientRect();
+    const summaryBounds = summaryElement.getBoundingClientRect();
+    const titleStyle = getComputedStyle(titleElement);
+
+    return {
+      gap: summaryBounds.top - titleBounds.bottom,
+      lineHeight: Number.parseFloat(titleStyle.lineHeight),
+      fontSize: Number.parseFloat(titleStyle.fontSize),
+    };
+  }, {
+    titleElement: await title.elementHandle(),
+    summaryElement: await summary.elementHandle(),
+  });
+
+  expect(layout.gap).toBeGreaterThanOrEqual(12);
+  expect(layout.lineHeight).toBeGreaterThanOrEqual(layout.fontSize);
+});
+
 test('guides a visitor through real desktop apps and returns control', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
