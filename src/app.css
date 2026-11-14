@@ -2361,6 +2361,10 @@ textarea {
   white-space: nowrap;
 }
 
+.projects-app__identity-mark--clientflow {
+  color: #2f6feb;
+}
+
 .projects-app[data-project='clientflow'] .projects-app__identity {
   border-top: 1px solid #cddbf8;
   border-bottom: 1px solid #cddbf8;
@@ -2678,6 +2682,177 @@ textarea {
 .projects-app__showcase-assurance svg {
   flex: 0 0 auto;
   color: #8fcf24;
+}
+
+.projects-app__clientflow-showcase {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #cad9f6;
+  border-radius: 16px;
+  margin-top: 1.65rem;
+  padding: 14px;
+  background:
+    radial-gradient(circle at 92% 5%, rgba(47, 111, 235, 0.14), transparent 28%),
+    linear-gradient(150deg, #f8fbff 0%, #edf4ff 100%);
+  box-shadow: 0 22px 52px rgba(46, 84, 145, 0.14), 0 3px 9px rgba(46, 84, 145, 0.07);
+}
+
+.projects-app__clientflow-showcase::before {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(47, 111, 235, 0.1);
+  border-radius: 50%;
+  top: -125px;
+  right: -42px;
+  box-shadow: 0 0 0 28px rgba(47, 111, 235, 0.025);
+  content: '';
+  pointer-events: none;
+}
+
+.projects-app__clientflow-header {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1px 1px 13px;
+}
+
+.projects-app__clientflow-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.projects-app__clientflow-title > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: #2f6feb;
+  box-shadow: 0 7px 16px rgba(47, 111, 235, 0.2);
+}
+
+.projects-app__clientflow-title > div {
+  display: grid;
+  gap: 2px;
+}
+
+.projects-app__clientflow-title small {
+  color: #6e83a7;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.projects-app__clientflow-title strong {
+  color: #213657;
+  font-size: 0.74rem;
+  font-weight: 720;
+}
+
+.projects-app__clientflow-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #45658f;
+  font-size: 0.5rem;
+  font-weight: 780;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.projects-app__clientflow-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2f6feb;
+  box-shadow: 0 0 8px rgba(47, 111, 235, 0.48);
+}
+
+.projects-app__preview--clientflow {
+  position: relative;
+  z-index: 1;
+  border: 1px solid #b9cae8;
+  border-top-width: 1px;
+  border-radius: 11px;
+  margin: 0;
+  background: #dfe8f4;
+  box-shadow: 0 15px 32px rgba(38, 70, 120, 0.14);
+}
+
+.projects-app__preview--clientflow .projects-app__preview-bar {
+  height: 29px;
+  border-bottom-color: #d7dfeb;
+  background: #f8fafc;
+}
+
+.projects-app__preview--clientflow img {
+  aspect-ratio: 16 / 8.7;
+}
+
+.projects-app__preview--clientflow figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #536987;
+  background: #f7f9fc;
+}
+
+.projects-app__preview--clientflow figcaption small {
+  color: #8392a7;
+  font-size: 0.5rem;
+}
+
+.projects-app__clientflow-flow {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0;
+  border: 1px solid rgba(47, 111, 235, 0.15);
+  border-radius: 11px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.62);
+  list-style: none;
+}
+
+.projects-app__clientflow-flow li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 2px 6px;
+  min-width: 0;
+  padding: 11px 12px;
+}
+
+.projects-app__clientflow-flow li + li {
+  border-left: 1px solid rgba(47, 111, 235, 0.13);
+}
+
+.projects-app__clientflow-flow li > span {
+  grid-row: 1 / span 2;
+  color: #2f6feb;
+  font: 740 0.52rem/1.2 'SFMono-Regular', Consolas, monospace;
+}
+
+.projects-app__clientflow-flow li > strong {
+  color: #294d86;
+  font-size: 0.54rem;
+  font-weight: 820;
+  letter-spacing: 0.08em;
+}
+
+.projects-app__clientflow-flow li > small {
+  overflow: hidden;
+  color: #74849a;
+  font-size: 0.49rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
 }
 
 .projects-app__case-study {
@@ -3313,8 +3488,13 @@ button.mobile-widget { cursor: pointer; }
   .mobile-app-view .projects-app__showcase-header { align-items: flex-start; flex-direction: column; }
   .mobile-app-view .projects-app__showcase-header > div { align-items: flex-start; flex-direction: column; gap: 4px; }
   .mobile-app-view .projects-app__showcase-stage { grid-template-columns: 1fr; }
+  .mobile-app-view .projects-app__clientflow-showcase { padding: 10px; }
+  .mobile-app-view .projects-app__clientflow-header { align-items: flex-start; flex-direction: column; }
+  .mobile-app-view .projects-app__clientflow-flow { grid-template-columns: 1fr; }
+  .mobile-app-view .projects-app__clientflow-flow li + li { border-top: 1px solid rgba(47, 111, 235, 0.13); border-left: 0; }
   .mobile-app-view .projects-app__preview { margin-top: 22px; border-radius: 10px; }
   .mobile-app-view .projects-app__preview--featured { margin-top: 0; }
+  .mobile-app-view .projects-app__preview--clientflow { margin-top: 0; }
   .mobile-app-view .projects-app__preview img { aspect-ratio: 4 / 3; }
   .mobile-app-view .projects-app__case-study { grid-template-columns: 1fr; gap: 24px; }
   .mobile-app-view .projects-app__evidence { grid-template-columns: 1fr; gap: 18px; }

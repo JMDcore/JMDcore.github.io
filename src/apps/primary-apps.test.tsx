@@ -159,6 +159,26 @@ describe('primary portfolio apps', () => {
     ).toBeInTheDocument();
   });
 
+  it('presents ClientFlow with a dedicated product showcase', () => {
+    window.history.replaceState(null, '', '#/projects/clientflow');
+
+    render(
+      <PortfolioRouter>
+        <ProjectsApp />
+      </PortfolioRouter>,
+    );
+
+    const showcase = screen.getByRole('region', {
+      name: 'Presentación destacada de ClientFlow',
+    });
+    expect(
+      within(showcase).getByRole('img', { name: 'Pipeline comercial de ClientFlow' }),
+    ).toBeInTheDocument();
+    expect(
+      within(showcase).getByRole('list', { name: 'Capacidades destacadas de ClientFlow' }),
+    ).toBeInTheDocument();
+  });
+
   it('links every public project case study to its real repository', () => {
     window.history.replaceState(null, '', '#/projects/changelens');
 

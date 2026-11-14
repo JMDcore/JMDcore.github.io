@@ -13,6 +13,7 @@ export function ProjectsApp() {
     portfolioContent.projects[0];
   const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
   const isPrincipalProject = selected.id === 'spoofscope';
+  const isClientFlowProject = selected.id === 'clientflow';
   const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
   const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
   const ProjectIcon = {
@@ -87,6 +88,10 @@ export function ProjectsApp() {
           </div>
           {isPrincipalProject ? (
             <span className="projects-app__identity-mark">PROYECTO PRINCIPAL · 01</span>
+          ) : isClientFlowProject ? (
+            <span className="projects-app__identity-mark projects-app__identity-mark--clientflow">
+              PRODUCTO OPERATIVO · 02
+            </span>
           ) : (
             <ul aria-label={`Señales de ${selected.name}`}>
               {selected.identity.signals.map((signal) => <li key={signal}>{signal}</li>)}
@@ -142,6 +147,49 @@ export function ProjectsApp() {
                 </div>
               </aside>
             </div>
+          </section>
+        ) : isClientFlowProject ? (
+          <section
+            className="projects-app__clientflow-showcase"
+            aria-label="Presentación destacada de ClientFlow"
+          >
+            <header className="projects-app__clientflow-header">
+              <div className="projects-app__clientflow-title">
+                <span aria-hidden="true"><Columns3 size={18} strokeWidth={1.6} /></span>
+                <div>
+                  <small>PRODUCTO WEB</small>
+                  <strong>Pipeline comercial operativo</strong>
+                </div>
+              </div>
+              <span className="projects-app__clientflow-status">
+                <i aria-hidden="true" /> Demo local
+              </span>
+            </header>
+
+            <figure className="projects-app__preview projects-app__preview--clientflow">
+              <div className="projects-app__preview-bar" aria-hidden="true">
+                <span /><span /><span />
+                <small>{selected.identity.frameLabel}</small>
+              </div>
+              <img src={selected.image} alt={selected.imageAlt} />
+              <figcaption>
+                <span>Interfaz real del producto</span>
+                <small>Demo local restaurable</small>
+              </figcaption>
+            </figure>
+
+            <ol
+              className="projects-app__clientflow-flow"
+              aria-label="Capacidades destacadas de ClientFlow"
+            >
+              {selected.identity.signals.map((signal, index) => (
+                <li key={signal}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{signal}</strong>
+                  <small>{selected.evidence[index]}</small>
+                </li>
+              ))}
+            </ol>
           </section>
         ) : (
           <figure className="projects-app__preview">
