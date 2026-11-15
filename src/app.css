@@ -4325,6 +4325,16 @@ textarea {
   outline-offset: 2px;
 }
 
+html[data-motion='reduced'] .timeline-app li {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-app li {
+    animation: none;
+  }
+}
+
 @keyframes trajectory-rise {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }

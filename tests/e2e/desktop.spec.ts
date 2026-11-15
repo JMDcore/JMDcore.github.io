@@ -57,6 +57,9 @@ test('lays out the verified trajectory on both sides of its activity rail', asyn
   expect(await timeline.locator('.timeline-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await timeline.locator('.timeline-app').evaluate((element) => element.clientWidth),
   );
+
+  await page.evaluate(() => { document.documentElement.dataset.motion = 'reduced'; });
+  await expect(timeline.locator('.timeline-app__log li').first()).toHaveCSS('animation-name', 'none');
 });
 
 test('keeps the editorial profile inside a narrow restored window', async ({ page }) => {
