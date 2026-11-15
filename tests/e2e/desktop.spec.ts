@@ -40,6 +40,25 @@ test('presents the verified credential as a centered Cover Flow object', async (
   );
 });
 
+test('lays out the verified trajectory on both sides of its activity rail', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/timeline');
+
+  const timeline = page.getByRole('dialog', { name: 'Timeline' });
+  await page.getByRole('button', { name: 'Maximizar Timeline' }).click();
+  await expect(timeline).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+
+  const entries = timeline.locator('.timeline-app__entry');
+  await expect(entries).toHaveCount(6);
+  const [first, second] = await Promise.all([entries.nth(0).boundingBox(), entries.nth(1).boundingBox()]);
+  if (!first || !second) throw new Error('Trajectory cards are not measurable');
+
+  expect(first.x).toBeGreaterThan(second.x + 120);
+  expect(await timeline.locator('.timeline-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await timeline.locator('.timeline-app').evaluate((element) => element.clientWidth),
+  );
+});
+
 test('keeps the editorial profile inside a narrow restored window', async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem('jmdcore-os:boot-seen', 'true');

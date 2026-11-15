@@ -49,6 +49,23 @@ test('keeps the credential library focused and contained on mobile', async ({ pa
   );
 });
 
+test('collapses the verified trajectory into a contained mobile activity stream', async ({ page }) => {
+  await page.goto('/#/app/timeline');
+
+  const timeline = page.getByRole('main', { name: 'Aplicación Timeline' });
+  const summaryItems = timeline.getByRole('region', { name: 'Resumen de trayectoria' }).locator(':scope > div');
+  await expect(timeline.getByRole('listitem')).toHaveCount(6);
+  await expect(timeline.getByRole('button', { name: 'Explorar SpoofScope' })).toBeVisible();
+
+  const boxes = await Promise.all([0, 1, 2].map((index) => summaryItems.nth(index).boundingBox()));
+  if (boxes.some((box) => !box)) throw new Error('Trajectory summary is not measurable');
+
+  expect(Math.max(...boxes.map((box) => box!.y)) - Math.min(...boxes.map((box) => box!.y))).toBeLessThan(3);
+  expect(await timeline.locator('.timeline-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await timeline.locator('.timeline-app').evaluate((element) => element.clientWidth),
+  );
+});
+
 test('keeps a direct project route across simulated rotation', async ({ page }) => {
   await page.goto('/#/projects/clientflow');
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();

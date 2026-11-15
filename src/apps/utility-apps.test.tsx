@@ -77,7 +77,39 @@ describe('portfolio utility applications', () => {
     const entries = screen.getAllByRole('listitem');
 
     expect(within(entries[0]).getByText('Grado en Ingeniería Informática')).toBeInTheDocument();
-    expect(within(entries[1]).getByText('Introducción a la IA generativa')).toBeInTheDocument();
+    expect(within(entries[1]).getByText('SpoofScope · proyecto principal')).toBeInTheDocument();
+    expect(within(entries[2]).getByText('HookShield · seguridad de webhooks')).toBeInTheDocument();
+    expect(within(entries[3]).getByText('ChangeLens · observabilidad web')).toBeInTheDocument();
+    expect(within(entries[4]).getByText('ClientFlow · producto web')).toBeInTheDocument();
+    expect(within(entries[5]).getByText('Introducción a la IA generativa')).toBeInTheDocument();
+  });
+
+  it('Timeline derives its verified summary and exposes evidence-backed actions', () => {
+    render(<TimelineApp />);
+    const summary = screen.getByRole('region', { name: 'Resumen de trayectoria' });
+
+    expect(within(summary).getByText('06')).toBeInTheDocument();
+    expect(within(summary).getByText('Hitos verificados')).toBeInTheDocument();
+    expect(within(summary).getByText('04')).toBeInTheDocument();
+    expect(within(summary).getByText('Proyectos técnicos')).toBeInTheDocument();
+    expect(within(summary).getByText('01')).toBeInTheDocument();
+    expect(within(summary).getByText('Credencial pública')).toBeInTheDocument();
+    expect(screen.getAllByText('Repositorio público · GitHub')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: 'Verificar credencial' })).toHaveAttribute(
+      'href',
+      portfolioContent.credentials[0].verificationUrl,
+    );
+  });
+
+  it('Timeline opens a project milestone inside the existing Projects application', () => {
+    act(() => useWindowStore.getState().dispatch({ type: 'close', windowId: 'window-projects' }));
+    window.history.replaceState(null, '', '#/app/timeline');
+    render(<TimelineApp />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Explorar SpoofScope' }));
+
+    expect(window.location.hash).toBe('#/projects/spoofscope');
+    expect(useWindowStore.getState().windows.some(({ appId }) => appId === 'projects')).toBe(true);
   });
 
   it('Monitor labels runtime information as local session data', () => {

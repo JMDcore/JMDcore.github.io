@@ -185,7 +185,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'hookshield',
       date: '15 jul 2026',
-      sortOrder: 2026071503,
+      sortOrder: 20260715.3,
       title: 'HookShield · seguridad de webhooks',
       description:
         'Verificación de firmas, protección frente a replay y trazabilidad para entregas de webhooks.',
@@ -196,7 +196,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'clientflow',
       date: '15 jul 2026',
-      sortOrder: 2026071501,
+      sortOrder: 20260715.1,
       title: 'ClientFlow · producto web',
       description:
         'CRM ligero para convertir clientes, oportunidades y próximas acciones en un flujo de trabajo claro.',
@@ -207,7 +207,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'changelens',
       date: '15 jul 2026',
-      sortOrder: 2026071502,
+      sortOrder: 20260715.2,
       title: 'ChangeLens · observabilidad web',
       description:
         'Extracción programada, historial y comparación visual para explicar cambios en fuentes web.',
