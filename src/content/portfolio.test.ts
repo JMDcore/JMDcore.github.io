@@ -41,6 +41,21 @@ describe('portfolioContent', () => {
     ]);
   });
 
+  it('publishes the real Google Skills credential with its official presentation data', () => {
+    expect(portfolioContent.credentials).toHaveLength(1);
+    expect(portfolioContent.credentials[0]).toMatchObject({
+      id: 'google-generative-ai-intro',
+      description:
+        'Fundamentos de inteligencia artificial generativa, modelos y aplicaciones prácticas.',
+      completedAt: '14 jul 2026',
+      imageAlt: 'Distintivo de Introducción a la IA generativa de Google Skills',
+    });
+    expect(portfolioContent.credentials[0].image).toMatch(
+      /google-generative-ai-intro\.png$/,
+    );
+    expect(portfolioContent.credentials[0].verificationUrl).toContain('skills.google');
+  });
+
   it('contains no blank required fields in public records', () => {
     const projectFields = portfolioContent.projects.flatMap((project) => [
       project.id,
@@ -65,6 +80,10 @@ describe('portfolioContent', () => {
       credential.issuer,
       credential.area,
       credential.status,
+      credential.description,
+      credential.completedAt,
+      credential.image,
+      credential.imageAlt,
       credential.verificationUrl,
     ]);
     const timelineFields = portfolioContent.timeline.flatMap((entry) => [

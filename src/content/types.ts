@@ -37,6 +37,10 @@ export interface Credential {
   issuer: string;
   area: string;
   status: string;
+  description: string;
+  completedAt: string;
+  image: string;
+  imageAlt: string;
   verificationUrl: string;
 }
 
