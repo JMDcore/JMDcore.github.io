@@ -16,6 +16,30 @@ test('boots into a living desktop with Perfil visible', async ({ page }) => {
   await expect(page.getByRole('toolbar', { name: 'Aplicaciones' })).toBeVisible();
 });
 
+test('presents the verified credential as a centered Cover Flow object', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/academy');
+
+  const academy = page.getByRole('dialog', { name: 'Academy' });
+  await page.getByRole('button', { name: 'Maximizar Academy' }).click();
+  await expect(academy).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+
+  const cover = academy.locator('.credential-cover[data-selected="true"]');
+  const badge = academy.getByRole('link', { name: /Verificar Introducción a la IA generativa/ });
+  await expect(cover).toBeVisible();
+  await expect(badge).toBeVisible();
+
+  const [coverBox, badgeBox] = await Promise.all([cover.boundingBox(), badge.boundingBox()]);
+  if (!coverBox || !badgeBox) throw new Error('Credential cover is not measurable');
+
+  expect(badgeBox.width).toBeGreaterThanOrEqual(100);
+  expect(badgeBox.width).toBeLessThanOrEqual(124);
+  expect(Math.abs((badgeBox.x + badgeBox.width / 2) - (coverBox.x + coverBox.width / 2))).toBeLessThan(3);
+  expect(await academy.locator('.academy-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await academy.locator('.academy-app').evaluate((element) => element.clientWidth),
+  );
+});
+
 test('keeps the editorial profile inside a narrow restored window', async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem('jmdcore-os:boot-seen', 'true');

@@ -30,6 +30,25 @@ test('uses the adaptive home and full-screen app views', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'SpoofScope' })).toBeVisible();
 });
 
+test('keeps the credential library focused and contained on mobile', async ({ page }) => {
+  await page.goto('/#/app/academy');
+
+  const academy = page.getByRole('main', { name: 'Aplicación Academy' });
+  const badge = academy.getByRole('link', { name: /Verificar Introducción a la IA generativa/ });
+  await expect(academy.getByRole('region', { name: 'Colección de credenciales' })).toBeVisible();
+  await expect(badge).toBeVisible();
+  await expect(academy.getByRole('link', { name: 'Abrir verificación' })).toBeVisible();
+
+  const badgeBox = await badge.boundingBox();
+  if (!badgeBox) throw new Error('Credential badge is not measurable');
+
+  expect(badgeBox.width).toBeGreaterThanOrEqual(94);
+  expect(badgeBox.width).toBeLessThanOrEqual(116);
+  expect(await academy.locator('.academy-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await academy.locator('.academy-app').evaluate((element) => element.clientWidth),
+  );
+});
+
 test('keeps a direct project route across simulated rotation', async ({ page }) => {
   await page.goto('/#/projects/clientflow');
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();
