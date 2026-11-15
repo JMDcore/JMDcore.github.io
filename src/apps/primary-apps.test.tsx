@@ -266,11 +266,48 @@ describe('primary portfolio apps', () => {
 
     expect(screen.getByRole('heading', { name: 'Grado en Ingeniería Informática' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Introducción a la IA generativa' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver credencial' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Abrir verificación' })).toHaveAttribute(
       'href',
       expect.stringContaining('skills.google'),
     );
     expect(screen.queryByText(/próximamente/i)).not.toBeInTheDocument();
+  });
+
+  it('uses the official credential badge as a verification link', () => {
+    render(<AcademyApp />);
+
+    const badge = screen.getByRole('img', {
+      name: 'Distintivo de Introducción a la IA generativa de Google Skills',
+    });
+    expect(badge.closest('a')).toHaveAccessibleName(
+      'Verificar Introducción a la IA generativa',
+    );
+    expect(badge.closest('a')).toHaveAttribute('href', expect.stringContaining('skills.google'));
+  });
+
+  it('shows the selected credential as compact editorial detail', () => {
+    render(<AcademyApp />);
+
+    const detail = screen.getByRole('group', {
+      name: 'Detalle de la credencial seleccionada',
+    });
+    expect(
+      within(detail).getByText(
+        'Fundamentos de inteligencia artificial generativa, modelos y aplicaciones prácticas.',
+      ),
+    ).toBeInTheDocument();
+    expect(within(detail).getByText('14 jul 2026')).toBeInTheDocument();
+    expect(within(detail).getByText('Google Skills')).toBeInTheDocument();
+  });
+
+  it('presents one credential without redundant carousel navigation', () => {
+    render(<AcademyApp />);
+
+    expect(
+      screen.getByRole('region', { name: 'Colección de credenciales' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Credencial anterior' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Credencial siguiente' })).not.toBeInTheDocument();
   });
 
   it('uses direct secure contact links without a backend form', () => {
