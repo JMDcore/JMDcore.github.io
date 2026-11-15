@@ -50,7 +50,10 @@ export interface TimelineEntry {
   sortOrder: number;
   title: string;
   description: string;
+  evidence: string;
   kind: 'education' | 'project' | 'credential';
+  projectId?: string;
+  verificationUrl?: string;
 }
 
 export interface ContactLinks {

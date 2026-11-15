@@ -56,6 +56,21 @@ describe('portfolioContent', () => {
     expect(portfolioContent.credentials[0].verificationUrl).toContain('skills.google');
   });
 
+  it('connects every real project and credential to one verified trajectory milestone', () => {
+    const projectEntries = portfolioContent.timeline.filter(({ kind }) => kind === 'project');
+    const projectIds = portfolioContent.projects.map(({ id }) => id);
+
+    expect(projectEntries.map(({ projectId }) => projectId)).toEqual(projectIds);
+    expect(new Set(projectEntries.map(({ projectId }) => projectId)).size).toBe(projectIds.length);
+    expect(projectEntries.every(({ evidence }) => evidence.length > 0)).toBe(true);
+
+    const credential = portfolioContent.credentials[0];
+    expect(portfolioContent.timeline.find(({ id }) => id === credential.id)).toMatchObject({
+      kind: 'credential',
+      verificationUrl: credential.verificationUrl,
+    });
+  });
+
   it('contains no blank required fields in public records', () => {
     const projectFields = portfolioContent.projects.flatMap((project) => [
       project.id,
@@ -91,6 +106,7 @@ describe('portfolioContent', () => {
       entry.date,
       entry.title,
       entry.description,
+      entry.evidence,
     ]);
 
     expect([...projectFields, ...credentialFields, ...timelineFields]).not.toContain('');
