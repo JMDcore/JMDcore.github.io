@@ -66,6 +66,19 @@ test('collapses the verified trajectory into a contained mobile activity stream'
   );
 });
 
+test('reflows the CV document into a readable mobile layout', async ({ page }) => {
+  await page.goto('/#/app/cv');
+
+  const cv = page.getByRole('main', { name: 'Aplicación CV' });
+  const document = cv.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
+  await expect(document).toBeVisible();
+  await expect(document.getByRole('heading', { name: 'Proyectos seleccionados' })).toBeVisible();
+  await expect(document.locator('.cv-sheet__body')).toHaveCSS('display', 'grid');
+  expect(await cv.locator('.cv-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await cv.locator('.cv-app').evaluate((element) => element.clientWidth),
+  );
+});
+
 test('keeps a direct project route across simulated rotation', async ({ page }) => {
   await page.goto('/#/projects/clientflow');
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();

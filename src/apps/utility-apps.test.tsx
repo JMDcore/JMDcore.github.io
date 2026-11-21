@@ -119,11 +119,28 @@ describe('portfolio utility applications', () => {
     expect(screen.getByText(/No representa telemetría del servidor/)).toBeInTheDocument();
   });
 
-  it('CV keeps download disabled until a verified resource exists', () => {
+  it('CV renders the agreed one-page document without unverified sections', () => {
     render(<CvApp />);
+    const document = screen.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
 
     expect(screen.getByRole('button', { name: 'Descargar CV' })).toBeDisabled();
-    expect(screen.getByText(/todavía no está publicado/i)).toBeInTheDocument();
+    expect(within(document).getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
+    expect(within(document).getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
+    expect(within(document).getByRole('heading', { name: 'Proyectos seleccionados' })).toBeInTheDocument();
+    const projectList = document.querySelector<HTMLElement>('.cv-sheet__project-list');
+    expect(projectList).not.toBeNull();
+    expect(within(projectList!).getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent)).toEqual([
+      'SpoofScope',
+      'HookShield',
+      'ClientFlow',
+      'ChangeLens',
+    ]);
+    expect(within(document).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      portfolioContent.cv.contact.github,
+    );
+    expect(within(document).queryByText(/experiencia laboral/i)).not.toBeInTheDocument();
+    expect(within(document).queryByText(/idiomas/i)).not.toBeInTheDocument();
   });
 
   it('Settings controls visual preferences and can restore the living desktop', () => {

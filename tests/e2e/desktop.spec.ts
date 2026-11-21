@@ -62,6 +62,26 @@ test('lays out the verified trajectory on both sides of its activity rail', asyn
   await expect(timeline.locator('.timeline-app__log li').first()).toHaveCSS('animation-name', 'none');
 });
 
+test('presents the CV as a readable one-page document inside its viewer', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/#/app/cv');
+
+  const cvWindow = page.getByRole('dialog', { name: 'CV' });
+  await page.getByRole('button', { name: 'Maximizar CV' }).click();
+  await expect(cvWindow).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+
+  const document = cvWindow.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
+  await expect(document).toBeVisible();
+  const box = await document.boundingBox();
+  if (!box) throw new Error('CV document is not measurable');
+
+  expect(box.width).toBeGreaterThanOrEqual(700);
+  expect(box.height / box.width).toBeGreaterThan(1.2);
+  expect(await cvWindow.locator('.cv-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await cvWindow.locator('.cv-app').evaluate((element) => element.clientWidth),
+  );
+});
+
 test('keeps the editorial profile inside a narrow restored window', async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem('jmdcore-os:boot-seen', 'true');
