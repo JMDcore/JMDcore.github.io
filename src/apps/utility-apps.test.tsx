@@ -123,7 +123,10 @@ describe('portfolio utility applications', () => {
     render(<CvApp />);
     const document = screen.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
 
-    expect(screen.getByRole('button', { name: 'Descargar CV' })).toBeDisabled();
+    expect(screen.getByRole('link', { name: 'Descargar CV' })).toHaveAttribute(
+      'href',
+      '/cv/jose-miguel-diaz-cv.pdf',
+    );
     expect(within(document).getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
     expect(within(document).getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
     expect(within(document).getByRole('heading', { name: 'Proyectos seleccionados' })).toBeInTheDocument();

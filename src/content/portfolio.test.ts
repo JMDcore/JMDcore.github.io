@@ -14,11 +14,12 @@ describe('portfolioContent', () => {
     expect(portfolioContent.contact.email).toMatch(/@/);
   });
 
-  it('defines the agreed one-page CV without unverified sections before PDF generation', () => {
+  it('publishes the agreed one-page CV at its stable PDF URL', () => {
     const cv = portfolioContent.cv as unknown as Record<string, unknown>;
 
     expect(cv).toMatchObject({
-      available: false,
+      available: true,
+      downloadUrl: '/cv/jose-miguel-diaz-cv.pdf',
       title: 'Desarrollo de software · IA aplicada · Automatización',
       location: 'Tenerife, Islas Canarias',
     });
