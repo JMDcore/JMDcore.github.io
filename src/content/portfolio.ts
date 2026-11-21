@@ -4,6 +4,7 @@ import clientFlowImage from '../assets/projects/clientflow-pipeline.png';
 import googleGenerativeAiBadge from '../assets/credentials/google-generative-ai-intro.png';
 import hookShieldImage from '../assets/projects/hookshield-delivery-inspector.png';
 import spoofScopeImage from '../assets/projects/spoofscope-domain-workspace.png';
+import cvContent from './cv.json';
 
 export const portfolioContent: PortfolioContent = {
   locale: 'es',
@@ -262,7 +263,5 @@ export const portfolioContent: PortfolioContent = {
     github: 'https://github.com/JMDcore',
     linkedin: 'https://www.linkedin.com/in/jmdcore/',
   },
-  cv: {
-    available: false,
-  },
+  cv: cvContent,
 };

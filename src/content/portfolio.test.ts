@@ -14,9 +14,22 @@ describe('portfolioContent', () => {
     expect(portfolioContent.contact.email).toMatch(/@/);
   });
 
-  it('does not advertise a CV download before the real file exists', () => {
-    expect(portfolioContent.cv.available).toBe(false);
-    expect(portfolioContent.cv.downloadUrl).toBeUndefined();
+  it('defines the agreed one-page CV without unverified sections before PDF generation', () => {
+    const cv = portfolioContent.cv as unknown as Record<string, unknown>;
+
+    expect(cv).toMatchObject({
+      available: false,
+      title: 'Desarrollo de software · IA aplicada · Automatización',
+      location: 'Tenerife, Islas Canarias',
+    });
+    expect(cv).not.toHaveProperty('experience');
+    expect(cv).not.toHaveProperty('languages');
+    expect((cv.projects as Array<{ name: string }>).map(({ name }) => name)).toEqual([
+      'SpoofScope',
+      'HookShield',
+      'ClientFlow',
+      'ChangeLens',
+    ]);
   });
 
   it('publishes the approved native-editorial profile narrative', () => {

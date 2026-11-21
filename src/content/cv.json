@@ -1,0 +1,75 @@
+{
+  "available": false,
+  "downloadUrl": "/cv/jose-miguel-diaz-cv.pdf",
+  "name": "José Miguel Díaz",
+  "title": "Desarrollo de software · IA aplicada · Automatización",
+  "location": "Tenerife, Islas Canarias",
+  "summary": "Desarrollo de productos y herramientas que combinan software, inteligencia artificial aplicada y automatización, con atención a la seguridad, las pruebas y el despliegue reproducible.",
+  "contact": {
+    "email": "jmdcore.dev@gmail.com",
+    "github": "https://github.com/JMDcore",
+    "linkedin": "https://www.linkedin.com/in/jmdcore/"
+  },
+  "projects": [
+    {
+      "id": "spoofscope",
+      "name": "SpoofScope",
+      "label": "Proyecto principal · Inteligencia defensiva",
+      "summary": "Plataforma self-hosted para observar la exposición pública de dominios, detectar señales de suplantación y conservar evidencia explicable.",
+      "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL", "Redis", "Docker"],
+      "url": "https://github.com/JMDcore/SpoofScope",
+      "featured": true
+    },
+    {
+      "id": "hookshield",
+      "name": "HookShield",
+      "label": "Seguridad · Developer tooling",
+      "summary": "Inspección segura de webhooks con verificación de firmas, protección frente a replay y trazabilidad de decisiones.",
+      "stack": ["Next.js", "Fastify", "TypeScript", "SQLite", "HMAC", "AES-GCM"],
+      "url": "https://github.com/JMDcore/JMD-HookShield",
+      "featured": true
+    },
+    {
+      "id": "clientflow",
+      "name": "ClientFlow",
+      "label": "CRM · Producto web",
+      "summary": "CRM ligero con pipeline, previsión ponderada, búsqueda global y demo local restaurable.",
+      "stack": ["Next.js", "TypeScript", "Zustand", "Zod", "Vitest"],
+      "url": "https://github.com/JMDcore/JMD-ClientFlow",
+      "featured": false
+    },
+    {
+      "id": "changelens",
+      "name": "ChangeLens",
+      "label": "Automatización · Observabilidad",
+      "summary": "Monitorización programada y comparación visual para detectar y explicar cambios en fuentes web.",
+      "stack": ["Next.js", "Crawlee", "Playwright", "PostgreSQL", "Redis", "BullMQ"],
+      "url": "https://github.com/JMDcore/JMD-ChangeLens",
+      "featured": false
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "Producto e interfaces",
+      "items": ["TypeScript", "React", "Next.js", "Zustand", "Zod"]
+    },
+    {
+      "title": "Backend y automatización",
+      "items": ["Python", "FastAPI", "Fastify", "Redis/BullMQ", "Crawlee"]
+    },
+    {
+      "title": "Infraestructura, seguridad y calidad",
+      "items": ["Docker", "PostgreSQL", "Playwright", "Vitest", "HMAC", "GitHub Actions"]
+    }
+  ],
+  "education": {
+    "title": "Grado en Ingeniería Informática",
+    "institution": "Universidad de La Laguna",
+    "status": "Fase final"
+  },
+  "credential": {
+    "title": "Introducción a la IA generativa",
+    "issuer": "Google Skills",
+    "url": "https://www.skills.google/public_profiles/7896d425-4780-4117-afa5-4f4d4fb59654/badges/25527144"
+  }
+}

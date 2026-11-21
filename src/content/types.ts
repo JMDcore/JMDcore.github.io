@@ -62,9 +62,41 @@ export interface ContactLinks {
   linkedin: string;
 }
 
-export interface OptionalCv {
+export interface CvProjectHighlight {
+  id: string;
+  name: string;
+  label: string;
+  summary: string;
+  stack: string[];
+  url: string;
+  featured: boolean;
+}
+
+export interface CvSkillGroup {
+  title: string;
+  items: string[];
+}
+
+export interface CvContent {
   available: boolean;
-  downloadUrl?: string;
+  downloadUrl: string;
+  name: string;
+  title: string;
+  location: string;
+  summary: string;
+  contact: ContactLinks;
+  projects: CvProjectHighlight[];
+  skillGroups: CvSkillGroup[];
+  education: {
+    title: string;
+    institution: string;
+    status: string;
+  };
+  credential: {
+    title: string;
+    issuer: string;
+    url: string;
+  };
 }
 
 export interface Capability {
@@ -82,5 +114,5 @@ export interface PortfolioContent {
   timeline: TimelineEntry[];
   capabilities: Capability[];
   contact: ContactLinks;
-  cv: OptionalCv;
+  cv: CvContent;
 }
