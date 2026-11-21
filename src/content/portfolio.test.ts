@@ -14,15 +14,15 @@ describe('portfolioContent', () => {
     expect(portfolioContent.contact.email).toMatch(/@/);
   });
 
-  it('publishes the agreed one-page CV at its stable PDF URL', () => {
+  it('defines the agreed web profile without document download state', () => {
     const cv = portfolioContent.cv as unknown as Record<string, unknown>;
 
     expect(cv).toMatchObject({
-      available: true,
-      downloadUrl: '/cv/jose-miguel-diaz-cv.pdf',
       title: 'Desarrollo de software · IA aplicada · Automatización',
       location: 'Tenerife, Islas Canarias',
     });
+    expect(cv).not.toHaveProperty('available');
+    expect(cv).not.toHaveProperty('downloadUrl');
     expect(cv).not.toHaveProperty('experience');
     expect(cv).not.toHaveProperty('languages');
     expect((cv.projects as Array<{ name: string }>).map(({ name }) => name)).toEqual([

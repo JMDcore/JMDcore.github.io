@@ -62,7 +62,7 @@ test('lays out the verified trajectory on both sides of its activity rail', asyn
   await expect(timeline.locator('.timeline-app__log li').first()).toHaveCSS('animation-name', 'none');
 });
 
-test('presents the CV as a readable one-page document inside its viewer', async ({ page }) => {
+test('presents the CV as a native professional web experience', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/#/app/cv');
 
@@ -70,15 +70,20 @@ test('presents the CV as a readable one-page document inside its viewer', async 
   await page.getByRole('button', { name: 'Maximizar CV' }).click();
   await expect(cvWindow).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
 
-  const document = cvWindow.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
-  await expect(document).toBeVisible();
-  const box = await document.boundingBox();
-  if (!box) throw new Error('CV document is not measurable');
+  const profile = cvWindow.getByRole('article', { name: 'Perfil profesional de José Miguel Díaz' });
+  await expect(profile).toBeVisible();
+  await expect(profile.getByRole('heading', { name: 'Proyectos destacados' })).toBeVisible();
+  await expect(profile.getByRole('heading', { name: 'Especialización' })).toBeVisible();
+  await expect(profile.getByText(/PDF|Descargar CV/i)).toHaveCount(0);
 
-  expect(box.width).toBeGreaterThanOrEqual(700);
-  expect(box.height / box.width).toBeGreaterThan(1.2);
-  expect(await cvWindow.locator('.cv-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
-    await cvWindow.locator('.cv-app').evaluate((element) => element.clientWidth),
+  const [projects, context] = await Promise.all([
+    profile.locator('.cv-web__projects').boundingBox(),
+    profile.locator('.cv-web__context').boundingBox(),
+  ]);
+  if (!projects || !context) throw new Error('CV web composition is not measurable');
+  expect(projects.x).toBeLessThan(context.x);
+  expect(await cvWindow.locator('.cv-web').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await cvWindow.locator('.cv-web').evaluate((element) => element.clientWidth),
   );
 });
 

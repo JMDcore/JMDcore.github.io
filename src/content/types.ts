@@ -78,8 +78,6 @@ export interface CvSkillGroup {
 }
 
 export interface CvContent {
-  available: boolean;
-  downloadUrl: string;
   name: string;
   title: string;
   location: string;

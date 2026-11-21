@@ -119,18 +119,16 @@ describe('portfolio utility applications', () => {
     expect(screen.getByText(/No representa telemetría del servidor/)).toBeInTheDocument();
   });
 
-  it('CV renders the agreed one-page document without unverified sections', () => {
+  it('CV renders a native professional profile without document or PDF chrome', () => {
     render(<CvApp />);
-    const document = screen.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
+    const profile = screen.getByRole('article', { name: 'Perfil profesional de José Miguel Díaz' });
 
-    expect(screen.getByRole('link', { name: 'Descargar CV' })).toHaveAttribute(
-      'href',
-      '/cv/jose-miguel-diaz-cv.pdf',
-    );
-    expect(within(document).getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
-    expect(within(document).getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
-    expect(within(document).getByRole('heading', { name: 'Proyectos seleccionados' })).toBeInTheDocument();
-    const projectList = document.querySelector<HTMLElement>('.cv-sheet__project-list');
+    expect(within(profile).queryByRole('document')).not.toBeInTheDocument();
+    expect(within(profile).queryByText(/PDF|Descargar CV/i)).not.toBeInTheDocument();
+    expect(within(profile).getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
+    expect(within(profile).getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
+    expect(within(profile).getByRole('heading', { name: 'Proyectos destacados' })).toBeInTheDocument();
+    const projectList = profile.querySelector<HTMLElement>('.cv-web__project-list');
     expect(projectList).not.toBeNull();
     expect(within(projectList!).getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent)).toEqual([
       'SpoofScope',
@@ -138,12 +136,14 @@ describe('portfolio utility applications', () => {
       'ClientFlow',
       'ChangeLens',
     ]);
-    expect(within(document).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    expect(within(profile).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       portfolioContent.cv.contact.github,
     );
-    expect(within(document).queryByText(/experiencia laboral/i)).not.toBeInTheDocument();
-    expect(within(document).queryByText(/idiomas/i)).not.toBeInTheDocument();
+    expect(within(profile).getByRole('heading', { name: 'Especialización' })).toBeInTheDocument();
+    expect(within(profile).getByRole('heading', { name: 'Formación actual' })).toBeInTheDocument();
+    expect(within(profile).queryByText(/experiencia laboral/i)).not.toBeInTheDocument();
+    expect(within(profile).queryByText(/idiomas/i)).not.toBeInTheDocument();
   });
 
   it('Settings controls visual preferences and can restore the living desktop', () => {

@@ -66,16 +66,17 @@ test('collapses the verified trajectory into a contained mobile activity stream'
   );
 });
 
-test('reflows the CV document into a readable mobile layout', async ({ page }) => {
+test('reflows the professional CV experience into a readable mobile layout', async ({ page }) => {
   await page.goto('/#/app/cv');
 
   const cv = page.getByRole('main', { name: 'Aplicación CV' });
-  const document = cv.getByRole('document', { name: 'Currículum de José Miguel Díaz' });
-  await expect(document).toBeVisible();
-  await expect(document.getByRole('heading', { name: 'Proyectos seleccionados' })).toBeVisible();
-  await expect(document.locator('.cv-sheet__body')).toHaveCSS('display', 'grid');
-  expect(await cv.locator('.cv-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
-    await cv.locator('.cv-app').evaluate((element) => element.clientWidth),
+  const profile = cv.getByRole('article', { name: 'Perfil profesional de José Miguel Díaz' });
+  await expect(profile).toBeVisible();
+  await expect(profile.getByRole('heading', { name: 'Proyectos destacados' })).toBeVisible();
+  await expect(profile.getByRole('navigation', { name: 'Contacto profesional' })).toBeVisible();
+  await expect(profile.locator('.cv-web__content')).toHaveCSS('display', 'grid');
+  expect(await cv.locator('.cv-web').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await cv.locator('.cv-web').evaluate((element) => element.clientWidth),
   );
 });
 
