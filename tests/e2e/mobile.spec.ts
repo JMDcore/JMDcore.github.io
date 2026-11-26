@@ -13,10 +13,24 @@ test.beforeEach(async ({ page }) => {
 test('uses the adaptive home and full-screen app views', async ({ page }) => {
   await page.goto('/');
 
+  await expect(page.getByRole('img', { name: 'Fotografía de José Miguel Díaz' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'José Miguel Díaz' })).toBeVisible();
+  await expect(page.getByText('Tenerife, Islas Canarias')).toBeVisible();
   await expect(
     page.getByRole('button', { name: /IA aplicada, automatización y software/ }),
   ).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Estado del sistema' })).toBeVisible();
+  const profileSpotlight = page.getByRole('button', { name: /IA aplicada, automatización y software/ });
+  const systemStatus = page.getByRole('region', { name: 'Estado del sistema' });
+  await expect(systemStatus).toBeVisible();
+  const profileBox = await profileSpotlight.boundingBox();
+  const systemBox = await systemStatus.boundingBox();
+  expect(profileBox).not.toBeNull();
+  expect(systemBox).not.toBeNull();
+  expect(profileBox!.height).toBeGreaterThan(systemBox!.height + 60);
+  expect(systemBox!.height).toBeLessThanOrEqual(82);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  );
   const grid = page.getByRole('navigation', { name: 'Todas las aplicaciones' });
   await expect(grid.getByRole('button')).toHaveCount(10);
 

@@ -1,8 +1,9 @@
 import {
   Activity,
-  ChevronRight,
   Compass,
+  MapPin,
 } from 'lucide-react';
+import profilePhoto from '../../assets/jose-miguel-diaz-profile.png';
 import { APP_REGISTRY, type AppId } from '../../apps/registry';
 import { portfolioContent } from '../../content/portfolio';
 import { AppIcon } from '../../design-system/AppIcon';
@@ -31,8 +32,16 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
   return (
     <main className="mobile-home" aria-label="Inicio JMDCore OS">
       <header className="mobile-home__header">
-        <div><span>JMDCore OS</span><h1>Hola, soy José Miguel.</h1></div>
-        <span className="mobile-home__avatar" aria-hidden="true">JM</span>
+        <img
+          className="mobile-home__portrait"
+          src={profilePhoto}
+          alt="Fotografía de José Miguel Díaz"
+        />
+        <div>
+          <span>JMDCore OS</span>
+          <h1>{portfolioContent.profile.name}</h1>
+          <p>{portfolioContent.profile.role}</p>
+        </div>
       </header>
 
       <button
@@ -42,7 +51,6 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
       >
         <span className="mobile-tour-cta__icon"><Compass size={20} aria-hidden="true" /></span>
         <span><strong>Descubrir JMDCore</strong><small>Una visita guiada por el escritorio</small></span>
-        <ChevronRight size={18} aria-hidden="true" />
       </button>
 
       <section className="mobile-widgets" aria-label="Resumen">
@@ -51,13 +59,16 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
           type="button"
           onClick={() => onOpen('profile')}
         >
-          <span className="app-eyebrow">PERFIL</span>
+          <span className="app-eyebrow">PERFIL PROFESIONAL</span>
           <strong>{portfolioContent.profile.headline}</strong>
-          <small>{portfolioContent.profile.focus.join(' · ')}</small>
+          <span className="mobile-widget__meta">
+            <small><MapPin size={14} aria-hidden="true" /> {portfolioContent.cv.location}</small>
+            <small>Ver perfil</small>
+          </span>
         </button>
         <section className="mobile-widget mobile-widget--system" aria-label="Estado del sistema">
-          <span className="app-eyebrow">SISTEMA</span>
-          <strong><Activity size={17} aria-hidden="true" /> 100% operativo</strong>
+          <span className="mobile-widget__status-icon"><Activity size={18} aria-hidden="true" /></span>
+          <strong>100% operativo</strong>
           <small>Experiencia local · sin telemetría</small>
         </section>
       </section>

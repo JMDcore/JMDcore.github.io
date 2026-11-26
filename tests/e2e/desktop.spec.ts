@@ -16,6 +16,37 @@ test('boots into a living desktop with Perfil visible', async ({ page }) => {
   await expect(page.getByRole('toolbar', { name: 'Aplicaciones' })).toBeVisible();
 });
 
+test('stages the initial windows as a deliberate editorial composition', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+
+  const profile = page.getByRole('dialog', { name: 'Perfil' });
+  const projects = page.getByRole('dialog', { name: 'Proyectos' });
+  const monitor = page.getByRole('dialog', { name: 'Monitor del sistema' });
+  const contact = page.getByRole('region', { name: 'Contacto y CV' });
+  await page.waitForTimeout(650);
+  const [profileBox, projectsBox, monitorBox, contactBox] = await Promise.all([
+    profile.boundingBox(),
+    projects.boundingBox(),
+    monitor.boundingBox(),
+    contact.boundingBox(),
+  ]);
+  if (!profileBox || !projectsBox || !monitorBox || !contactBox) {
+    throw new Error('Initial desktop composition is not measurable');
+  }
+
+  expect(profileBox.width).toBeGreaterThanOrEqual(880);
+  expect(profileBox.width).toBeLessThanOrEqual(920);
+  expect(projectsBox.x).toBeGreaterThan(profileBox.x + 470);
+  expect(projectsBox.width).toBeGreaterThanOrEqual(820);
+  expect(monitorBox.x).toBeGreaterThan(profileBox.x + 940);
+  expect(monitorBox.width).toBeLessThanOrEqual(380);
+  expect(contactBox.x).toBeGreaterThan(projectsBox.x + 470);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  );
+});
+
 test('presents the verified credential as a centered Cover Flow object', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/#/app/academy');
@@ -395,8 +426,10 @@ test('uses the desktop menus to control the active workspace', async ({ page }) 
   await page.goto('/');
 
   const profile = page.getByRole('dialog', { name: 'Perfil' });
+  await page.waitForTimeout(650);
   const profileBox = await profile.boundingBox();
-  expect(profileBox?.width).toBeGreaterThan(930);
+  expect(profileBox?.width).toBeGreaterThanOrEqual(880);
+  expect(profileBox?.width).toBeLessThanOrEqual(920);
   expect(profileBox?.height).toBeGreaterThan(620);
 
   await page.getByRole('button', { name: 'Ventana' }).click();

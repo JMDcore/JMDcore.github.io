@@ -44,10 +44,17 @@ describe('window manager', () => {
 
     const profile = initial.windows.find(({ appId }) => appId === 'profile')?.geometry;
     const projects = initial.windows.find(({ appId }) => appId === 'projects')?.geometry;
-    expect(profile?.width).toBeGreaterThanOrEqual(936);
-    expect(profile?.height).toBeGreaterThanOrEqual(630);
-    expect(projects?.width).toBeGreaterThanOrEqual(900);
+    const monitor = initial.windows.find(({ appId }) => appId === 'monitor')?.geometry;
+    expect(profile?.x).toBeGreaterThanOrEqual(48);
+    expect(profile?.width).toBeGreaterThanOrEqual(880);
+    expect(profile?.width).toBeLessThanOrEqual(920);
+    expect(profile?.height).toBeGreaterThanOrEqual(690);
+    expect(projects?.x).toBeGreaterThanOrEqual(540);
+    expect(projects?.width).toBeGreaterThanOrEqual(820);
     expect(projects?.height).toBeGreaterThanOrEqual(620);
+    expect(monitor?.x).toBeGreaterThanOrEqual(1020);
+    expect(monitor?.width).toBeLessThanOrEqual(380);
+    expect(monitor?.height).toBeLessThanOrEqual(300);
     expect(projects?.x).not.toBe(profile?.x);
     expect(projects?.y).not.toBe(profile?.y);
 
