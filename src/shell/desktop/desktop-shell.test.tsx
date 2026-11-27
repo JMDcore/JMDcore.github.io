@@ -73,8 +73,9 @@ describe('DesktopShell', () => {
     expect(screen.getByRole('toolbar', { name: 'Barra de menú' })).toBeInTheDocument();
     expect(screen.getByRole('toolbar', { name: 'Aplicaciones' })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
-    expect(screen.getByRole('dialog', { name: 'Monitor del sistema' })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Proyectos' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Academy' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Monitor del sistema' })).not.toBeInTheDocument();
   });
 
   it('turns the desktop note into a working CV request widget', () => {

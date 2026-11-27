@@ -33,41 +33,38 @@ const viewport = { width: 1440, height: 900 };
 describe('window manager', () => {
   beforeEach(() => window.localStorage.clear());
   it('starts with the approved living desktop composition', () => {
-    const initial = createInitialDesktopState(viewport);
+    const initial = createInitialDesktopState({ width: 1920, height: 861 });
 
     expect(initial.windows.map(({ appId }) => appId)).toEqual([
       'profile',
-      'monitor',
       'projects',
+      'academy',
     ]);
     expect(initial.focusedWindowId).toBe('window-profile');
+    expect(initial.windows.map(({ appId, zIndex }) => [appId, zIndex])).toEqual([
+      ['profile', 3],
+      ['projects', 2],
+      ['academy', 1],
+    ]);
 
-    const profile = initial.windows.find(({ appId }) => appId === 'profile')?.geometry;
-    const projects = initial.windows.find(({ appId }) => appId === 'projects')?.geometry;
-    const monitor = initial.windows.find(({ appId }) => appId === 'monitor')?.geometry;
-    expect(profile?.x).toBeGreaterThanOrEqual(48);
-    expect(profile?.width).toBeGreaterThanOrEqual(880);
-    expect(profile?.width).toBeLessThanOrEqual(920);
-    expect(profile?.height).toBeGreaterThanOrEqual(690);
-    expect(projects?.x).toBeGreaterThanOrEqual(540);
-    expect(projects?.width).toBeGreaterThanOrEqual(820);
-    expect(projects?.height).toBeGreaterThanOrEqual(620);
-    expect(monitor?.x).toBeGreaterThanOrEqual(1020);
-    expect(monitor?.width).toBeLessThanOrEqual(380);
-    expect(monitor?.height).toBeLessThanOrEqual(300);
-    expect(projects?.x).not.toBe(profile?.x);
-    expect(projects?.y).not.toBe(profile?.y);
-
-    const overlapWidth = Math.min(
-      (profile?.x ?? 0) + (profile?.width ?? 0),
-      (projects?.x ?? 0) + (projects?.width ?? 0),
-    ) - Math.max(profile?.x ?? 0, projects?.x ?? 0);
-    const overlapHeight = Math.min(
-      (profile?.y ?? 0) + (profile?.height ?? 0),
-      (projects?.y ?? 0) + (projects?.height ?? 0),
-    ) - Math.max(profile?.y ?? 0, projects?.y ?? 0);
-    expect(overlapWidth).toBeGreaterThan(300);
-    expect(overlapHeight).toBeGreaterThan(300);
+    expect(initial.windows.find(({ appId }) => appId === 'profile')?.geometry).toEqual({
+      x: 42,
+      y: 22,
+      width: 981,
+      height: 710,
+    });
+    expect(initial.windows.find(({ appId }) => appId === 'projects')?.geometry).toEqual({
+      x: 593,
+      y: 152,
+      width: 850,
+      height: 648,
+    });
+    expect(initial.windows.find(({ appId }) => appId === 'academy')?.geometry).toEqual({
+      x: 764,
+      y: 65,
+      width: 1025,
+      height: 547,
+    });
   });
 
   it('opens one window per app and focuses the last requested app', () => {
@@ -126,8 +123,8 @@ describe('window manager', () => {
 
   it('keeps ids and z-indices unique during rapid overlapping actions', () => {
     const state = [
-      { type: 'open', appId: 'academy' } as const,
-      { type: 'open', appId: 'academy' } as const,
+      { type: 'open', appId: 'monitor' } as const,
+      { type: 'open', appId: 'monitor' } as const,
       { type: 'focus', windowId: 'window-monitor' } as const,
       { type: 'minimize', windowId: 'window-monitor' } as const,
       { type: 'restore', windowId: 'window-monitor' } as const,

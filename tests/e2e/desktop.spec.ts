@@ -13,35 +13,34 @@ test('boots into a living desktop with Perfil visible', async ({ page }) => {
   await expect(page.getByText('Iniciando JMDCore OS')).toBeHidden();
   await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Academy' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Monitor del sistema' })).toHaveCount(0);
   await expect(page.getByRole('toolbar', { name: 'Aplicaciones' })).toBeVisible();
 });
 
 test('stages the initial windows as a deliberate editorial composition', async ({ page }) => {
   await skipBoot(page);
+  await page.setViewportSize({ width: 1920, height: 861 });
   await page.goto('/');
 
   const profile = page.getByRole('dialog', { name: 'Perfil' });
   const projects = page.getByRole('dialog', { name: 'Proyectos' });
-  const monitor = page.getByRole('dialog', { name: 'Monitor del sistema' });
-  const contact = page.getByRole('region', { name: 'Contacto y CV' });
+  const academy = page.getByRole('dialog', { name: 'Academy' });
   await page.waitForTimeout(650);
-  const [profileBox, projectsBox, monitorBox, contactBox] = await Promise.all([
-    profile.boundingBox(),
-    projects.boundingBox(),
-    monitor.boundingBox(),
-    contact.boundingBox(),
+  const [profileBox, projectsBox, academyBox] = await Promise.all([
+    profile.evaluate((element) => element.parentElement?.getBoundingClientRect().toJSON()),
+    projects.evaluate((element) => element.parentElement?.getBoundingClientRect().toJSON()),
+    academy.evaluate((element) => element.parentElement?.getBoundingClientRect().toJSON()),
   ]);
-  if (!profileBox || !projectsBox || !monitorBox || !contactBox) {
+  if (!profileBox || !projectsBox || !academyBox) {
     throw new Error('Initial desktop composition is not measurable');
   }
 
-  expect(profileBox.width).toBeGreaterThanOrEqual(880);
-  expect(profileBox.width).toBeLessThanOrEqual(920);
-  expect(projectsBox.x).toBeGreaterThan(profileBox.x + 470);
-  expect(projectsBox.width).toBeGreaterThanOrEqual(820);
-  expect(monitorBox.x).toBeGreaterThan(profileBox.x + 940);
-  expect(monitorBox.width).toBeLessThanOrEqual(380);
-  expect(contactBox.x).toBeGreaterThan(projectsBox.x + 470);
+  expect(profileBox).toMatchObject({ x: 42, y: 52, width: 981, height: 710 });
+  expect(projectsBox).toMatchObject({ x: 593, y: 182, width: 850, height: 648 });
+  expect(academyBox).toMatchObject({ x: 764, y: 95, width: 1025, height: 547 });
+  await expect(profile).toHaveClass(/window-frame--active/);
+  await expect(page.getByRole('dialog', { name: 'Monitor del sistema' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
   );
@@ -206,15 +205,15 @@ test('moves, minimizes and restores a real window', async ({ page }) => {
 test('focusing an open window does not replay its arrival animation', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
-  const monitor = page.getByRole('dialog', { name: 'Monitor del sistema' });
-  const arrivalAnimations = () => monitor.evaluate((element) => (
+  const academy = page.getByRole('dialog', { name: 'Academy' });
+  const arrivalAnimations = () => academy.evaluate((element) => (
     element.getAnimations().filter((animation) => (
       animation instanceof CSSAnimation && animation.animationName === 'window-arrive'
     )).length
   ));
 
   await expect.poll(arrivalAnimations).toBe(0);
-  await monitor.dispatchEvent('mousedown');
+  await academy.dispatchEvent('mousedown');
 
   expect(await arrivalAnimations()).toBe(0);
 });
@@ -428,9 +427,9 @@ test('uses the desktop menus to control the active workspace', async ({ page }) 
   const profile = page.getByRole('dialog', { name: 'Perfil' });
   await page.waitForTimeout(650);
   const profileBox = await profile.boundingBox();
-  expect(profileBox?.width).toBeGreaterThanOrEqual(880);
-  expect(profileBox?.width).toBeLessThanOrEqual(920);
-  expect(profileBox?.height).toBeGreaterThan(620);
+  expect(profileBox?.width).toBeGreaterThanOrEqual(730);
+  expect(profileBox?.width).toBeLessThanOrEqual(742);
+  expect(profileBox?.height).toBeGreaterThan(730);
 
   await page.getByRole('button', { name: 'Ventana' }).click();
   await page.getByRole('menu', { name: 'Ventana' }).getByRole('menuitem', { name: 'Minimizar Perfil' }).click();

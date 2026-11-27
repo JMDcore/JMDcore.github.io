@@ -161,8 +161,8 @@ describe('portfolio utility applications', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Restaurar escritorio' }));
     expect(useWindowStore.getState().windows.map(({ appId }) => appId)).toEqual([
       'profile',
-      'monitor',
       'projects',
+      'academy',
     ]);
   });
 

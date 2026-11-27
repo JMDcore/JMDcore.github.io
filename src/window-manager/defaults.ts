@@ -2,6 +2,20 @@ import { APP_REGISTRY, type AppId } from '../apps/registry';
 import { clampGeometry } from './geometry';
 import type { DesktopState, Viewport, WindowGeometry, WindowInstance } from './types';
 
+const capturedViewport: Viewport = { width: 1920, height: 861 };
+
+function scaleCapturedGeometry(
+  viewport: Viewport,
+  geometry: WindowGeometry,
+): WindowGeometry {
+  return {
+    x: Math.round(geometry.x * viewport.width / capturedViewport.width),
+    y: Math.round(geometry.y * viewport.height / capturedViewport.height),
+    width: Math.round(geometry.width * viewport.width / capturedViewport.width),
+    height: Math.round(geometry.height * viewport.height / capturedViewport.height),
+  };
+}
+
 const initialApps: Array<{
   appId: AppId;
   zIndex: number;
@@ -10,31 +24,31 @@ const initialApps: Array<{
   {
     appId: 'profile',
     zIndex: 3,
-    place: (viewport) => ({
-      x: Math.round(viewport.width * 0.04),
-      y: Math.round(viewport.height * 0.048),
-      width: Math.min(910, Math.round(viewport.width * 0.635)),
-      height: Math.min(710, Math.round(viewport.height * 0.8)),
-    }),
-  },
-  {
-    appId: 'monitor',
-    zIndex: 1,
-    place: (viewport) => ({
-      x: viewport.width - 398,
-      y: Math.round(viewport.height * 0.047),
-      width: 360,
-      height: 280,
+    place: (viewport) => scaleCapturedGeometry(viewport, {
+      x: 42,
+      y: 22,
+      width: 981,
+      height: 710,
     }),
   },
   {
     appId: 'projects',
     zIndex: 2,
-    place: (viewport) => ({
-      x: viewport.width - Math.min(850, Math.round(viewport.width * 0.59)) - 36,
-      y: Math.round(viewport.height * 0.2),
-      width: Math.min(850, Math.round(viewport.width * 0.59)),
-      height: Math.min(650, Math.round(viewport.height * 0.73)),
+    place: (viewport) => scaleCapturedGeometry(viewport, {
+      x: 593,
+      y: 152,
+      width: 850,
+      height: 648,
+    }),
+  },
+  {
+    appId: 'academy',
+    zIndex: 1,
+    place: (viewport) => scaleCapturedGeometry(viewport, {
+      x: 764,
+      y: 65,
+      width: 1025,
+      height: 547,
     }),
   },
 ];
