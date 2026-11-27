@@ -279,19 +279,25 @@ describe('DesktopShell', () => {
 
     const office = screen.getByRole('region', { name: 'Oficina de agentes de IA' });
     expect(screen.getByRole('dialog', { name: 'Agent Studio' })).toBeVisible();
-    expect(within(office).getAllByRole('button', { name: /Ver actividad de/ })).toHaveLength(7);
+    expect(within(office).getByRole('region', { name: 'Oficina tridimensional de agentes' })).toHaveAttribute('data-renderer', 'fallback');
+    expect(within(office).getAllByRole('button', { name: /Seleccionar/ })).toHaveLength(7);
     expect(within(office).getByText('Construir producto')).toBeInTheDocument();
 
     fireEvent.click(within(office).getByRole('button', { name: 'Auditar seguridad' }));
     expect(office).toHaveAttribute('data-mission', 'security');
     expect(within(office).getByText('Auditoría defensiva')).toBeInTheDocument();
 
-    fireEvent.click(within(office).getByRole('button', { name: 'Ver actividad de Codex' }));
+    fireEvent.click(within(office).getByRole('button', { name: 'Seleccionar Codex' }));
     expect(within(office).getByRole('region', { name: 'Actividad de Codex' })).toBeInTheDocument();
 
     const pause = within(office).getByRole('button', { name: 'Pausar simulación' });
     fireEvent.click(pause);
     expect(within(office).getByRole('button', { name: 'Reanudar simulación' })).toBeInTheDocument();
+
+    fireEvent.click(within(office).getByRole('button', { name: 'Ir a Corrección' }));
+    expect(office).toHaveAttribute('data-phase', '3');
+    fireEvent.click(within(office).getByRole('button', { name: 'Reiniciar simulación' }));
+    expect(office).toHaveAttribute('data-phase', '0');
   });
 
   it('focuses an already open app without replaying its launch', () => {

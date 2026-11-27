@@ -1,20 +1,27 @@
 # Third-party notices
 
-## Pixel Office character sprites
+## Agent Hive
 
-The character sprite sheets in `src/assets/agent-office/agent-*.png` are derived
-from [Pixel Office](https://github.com/fedevgonzalez/pixel-office), itself based
-on [Pixel Agents](https://github.com/pablodelucca/pixel-agents).
+Agent Studio embeds and adapts [Agent Hive](https://github.com/beeknoee/agent-hive).
 
-Copyright (c) 2025 Pablo De Lucca — Pixel Agents  
-Copyright (c) 2026 Federico Gonzalez — Pixel Office
+MIT License
+Copyright (c) 2026 Beeknoee (https://beeknoee.com)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-of the Software, and to permit persons to whom the Software is furnished to do
-so, subject to the following conditions:
+## Three.js
+
+Agent Hive renders its WebGL scene with [Three.js](https://threejs.org/).
+
+The MIT License
+Copyright © 2010-2024 three.js authors
+
+## MIT license text
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.

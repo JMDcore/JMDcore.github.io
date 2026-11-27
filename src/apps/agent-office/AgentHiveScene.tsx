@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
-import { AgentHive } from 'agent-hive/react';
+import { useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties } from 'react';
 import type { Agent, AgentHiveApi } from 'agent-hive';
+import type { AgentHiveProps } from 'agent-hive/react';
 import { AGENT_HIVE_LAYOUT, AGENT_PROFILES, type AgentId, type HiveAgentSnapshot } from './agentOfficeSimulation';
 
 interface AgentHiveSceneProps {
@@ -34,6 +34,16 @@ export function AgentHiveScene({ agents, selectedAgentId, paused, onSelect, onRe
   const apiRef = useRef<AgentHiveApi | null>(null);
   const webGLAvailable = supportsWebGL2();
   const hiveAgents = useMemo(() => agents.map((agent) => ({ ...agent })) as Agent[], [agents]);
+  const [HiveComponent, setHiveComponent] = useState<ComponentType<AgentHiveProps> | null>(null);
+
+  useEffect(() => {
+    if (!webGLAvailable) return undefined;
+    let active = true;
+    void import('agent-hive/react').then(({ AgentHive }) => {
+      if (active) setHiveComponent(() => AgentHive);
+    });
+    return () => { active = false; };
+  }, [webGLAvailable]);
 
   useEffect(() => {
     const api = apiRef.current;
@@ -60,8 +70,8 @@ export function AgentHiveScene({ agents, selectedAgentId, paused, onSelect, onRe
       aria-label="Oficina tridimensional de agentes"
       data-renderer={webGLAvailable ? 'webgl' : 'fallback'}
     >
-      {webGLAvailable ? (
-        <AgentHive
+      {webGLAvailable && HiveComponent ? (
+        <HiveComponent
           agents={hiveAgents}
           layout={AGENT_HIVE_LAYOUT}
           language="en"
@@ -104,6 +114,8 @@ export function AgentHiveScene({ agents, selectedAgentId, paused, onSelect, onRe
           className="agent-hive-scene__canvas"
           style={{ height: '100%' }}
         />
+      ) : webGLAvailable ? (
+        <div className="agent-hive-scene__loading" role="status">Preparando oficina 3D…</div>
       ) : (
         <div className="agent-hive-scene__fallback" role="status">
           <strong>La oficina 3D necesita WebGL 2</strong>
