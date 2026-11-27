@@ -272,6 +272,28 @@ describe('DesktopShell', () => {
     expect(contactDock).not.toHaveAttribute('data-dock-launching');
   });
 
+  it('opens the interactive AI office and lets visitors direct its workflow', () => {
+    render(<DesktopShell />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Agent Studio' }));
+
+    const office = screen.getByRole('region', { name: 'Oficina de agentes de IA' });
+    expect(screen.getByRole('dialog', { name: 'Agent Studio' })).toBeVisible();
+    expect(within(office).getAllByRole('button', { name: /Ver actividad de/ })).toHaveLength(7);
+    expect(within(office).getByText('Construir producto')).toBeInTheDocument();
+
+    fireEvent.click(within(office).getByRole('button', { name: 'Auditar seguridad' }));
+    expect(office).toHaveAttribute('data-mission', 'security');
+    expect(within(office).getByText('Auditoría defensiva')).toBeInTheDocument();
+
+    fireEvent.click(within(office).getByRole('button', { name: 'Ver actividad de Codex' }));
+    expect(within(office).getByRole('region', { name: 'Actividad de Codex' })).toBeInTheDocument();
+
+    const pause = within(office).getByRole('button', { name: 'Pausar simulación' });
+    fireEvent.click(pause);
+    expect(within(office).getByRole('button', { name: 'Reanudar simulación' })).toBeInTheDocument();
+  });
+
   it('focuses an already open app without replaying its launch', () => {
     const { animate } = installControlledAnimations();
     render(<DesktopShell />);

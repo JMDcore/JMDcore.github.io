@@ -5,6 +5,7 @@ import { AppIcon, type AppIconId } from './AppIcon';
 const icons: AppIconId[] = [
   'profile',
   'projects',
+  'agent-office',
   'academy',
   'terminal',
   'monitor',

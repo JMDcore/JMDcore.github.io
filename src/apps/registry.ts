@@ -1,6 +1,7 @@
 export type AppId =
   | 'profile'
   | 'projects'
+  | 'agent-office'
   | 'academy'
   | 'terminal'
   | 'monitor'
@@ -36,13 +37,21 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     minSize: { width: 500, height: 420 },
     mobilePriority: 2,
   },
+  'agent-office': {
+    id: 'agent-office',
+    label: 'Agent Studio',
+    icon: 'bot',
+    defaultSize: { width: 1060, height: 720 },
+    minSize: { width: 680, height: 500 },
+    mobilePriority: 3,
+  },
   academy: {
     id: 'academy',
     label: 'Academy',
     icon: 'graduation-cap',
     defaultSize: { width: 820, height: 620 },
     minSize: { width: 460, height: 380 },
-    mobilePriority: 4,
+    mobilePriority: 5,
   },
   terminal: {
     id: 'terminal',
@@ -50,7 +59,7 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     icon: 'square-terminal',
     defaultSize: { width: 780, height: 500 },
     minSize: { width: 440, height: 300 },
-    mobilePriority: 3,
+    mobilePriority: 4,
   },
   monitor: {
     id: 'monitor',
