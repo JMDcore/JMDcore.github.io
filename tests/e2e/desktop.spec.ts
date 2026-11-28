@@ -511,7 +511,8 @@ test('scrolls project details while keeping the vertical project rail fixed', as
   await page.getByRole('button', { name: 'Maximizar Proyectos' }).click();
 
   const projectWindow = page.getByRole('dialog', { name: 'Proyectos' });
-  await expect(projectWindow).not.toHaveAttribute('data-window-geometry-transition');
+  await expect(projectWindow).toHaveAttribute('data-window-geometry-transition', 'true');
+  await expect(projectWindow).not.toHaveAttribute('data-window-geometry-transition', 'true');
   const sidebar = projectWindow.locator('.projects-app__sidebar');
   const detail = projectWindow.locator('.projects-app__detail');
   const initialSidebarTop = await sidebar.evaluate((element) => element.getBoundingClientRect().top);

@@ -58,7 +58,7 @@ export function ProfileApp() {
           </div>
         </aside>
 
-        <main className="profile-app__main" id="profile-summary">
+        <div className="profile-app__main" id="profile-summary">
           <header className="profile-app__intro">
             <div className="profile-app__intro-meta">
               <p className="profile-app__role">Perfil profesional · JMDCore</p>
@@ -169,7 +169,7 @@ export function ProfileApp() {
               </div>
             </dl>
           </section>
-        </main>
+        </div>
       </div>
     </article>
   );
