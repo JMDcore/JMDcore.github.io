@@ -136,6 +136,11 @@ test('keeps the profile identity rail fixed while its content scrolls', async ({
   const profile = page.getByRole('dialog', { name: 'Perfil' });
   const sidebar = profile.locator('.profile-app__sidebar');
   const scroller = profile.locator('.window-frame__content');
+  await expect.poll(() => profile.evaluate((element) => (
+    element.getAnimations().filter((animation) => (
+      animation instanceof CSSAnimation && animation.animationName === 'window-arrive'
+    )).length
+  ))).toBe(0);
   const before = await sidebar.boundingBox();
   if (!before) throw new Error('Profile identity rail is not measurable');
 
@@ -316,8 +321,16 @@ test('Mission Control keeps every open app reachable in a short viewport', async
   await skipBoot(page);
   await page.goto('/');
 
-  for (const appId of ['terminal', 'finder', 'contact']) {
+  const dockApps = [
+    ['terminal', 'Terminal'],
+    ['finder', 'Finder'],
+    ['contact', 'Contacto'],
+  ] as const;
+  for (const [appId, label] of dockApps) {
     await page.locator(`[data-dock-app="${appId}"]`).click();
+    const dialog = page.getByRole('dialog', { name: label });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).not.toHaveAttribute('data-window-transition', 'open', { timeout: 2_000 });
   }
   await page.keyboard.press('Control+K');
   await page.getByRole('searchbox', { name: 'Buscar en el portfolio' }).fill('Ajustes');

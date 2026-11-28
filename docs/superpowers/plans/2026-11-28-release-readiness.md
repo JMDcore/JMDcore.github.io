@@ -111,10 +111,10 @@
 **Interfaces:**
 - Produces: `npm run verify:release` and a Pages workflow that deploys `dist/` only after validation.
 
-- [ ] Add a release verification script covering unit tests, build, and E2E.
-- [ ] Add the workflow with Pages permissions, concurrency, build/test artifact upload, and deploy job restricted to `main`/manual dispatch.
-- [ ] Document the manual Pages source, custom-domain, HTTPS, LinkedIn Post Inspector, and rollback checks.
-- [ ] Validate workflow syntax/configuration locally where possible and commit.
+- [x] Add a release verification script covering unit tests, build, and E2E.
+- [x] Add the workflow with Pages permissions, concurrency, build/test artifact upload, and deploy job restricted to `main`/manual dispatch.
+- [x] Document the manual Pages source, custom-domain, HTTPS, LinkedIn Post Inspector, and rollback checks.
+- [x] Validate workflow syntax/configuration locally where possible and commit.
 
 ### Task 6: Complete the release candidate verification
 
