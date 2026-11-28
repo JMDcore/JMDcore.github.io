@@ -77,6 +77,11 @@ describe('DesktopShell', () => {
     expect(screen.getByRole('dialog', { name: 'Academy' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Monitor del sistema' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Abrir Agent Studio' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Abrir Monitor del sistema' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Abrir Finder' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Abrir Timeline' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Abrir CV' })).not.toBeInTheDocument();
+    expect(within(screen.getByRole('toolbar', { name: 'Aplicaciones' })).getAllByRole('button')).toHaveLength(7);
   });
 
   it('turns the desktop note into a working CV request widget', () => {

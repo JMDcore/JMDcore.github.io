@@ -123,16 +123,16 @@ describe('window manager', () => {
 
   it('keeps ids and z-indices unique during rapid overlapping actions', () => {
     const state = [
-      { type: 'open', appId: 'monitor' } as const,
-      { type: 'open', appId: 'monitor' } as const,
-      { type: 'focus', windowId: 'window-monitor' } as const,
-      { type: 'minimize', windowId: 'window-monitor' } as const,
-      { type: 'restore', windowId: 'window-monitor' } as const,
+      { type: 'open', appId: 'contact' } as const,
+      { type: 'open', appId: 'contact' } as const,
+      { type: 'focus', windowId: 'window-contact' } as const,
+      { type: 'minimize', windowId: 'window-contact' } as const,
+      { type: 'restore', windowId: 'window-contact' } as const,
     ].reduce(reduceWindowState, createInitialDesktopState(viewport));
 
     expect(new Set(state.windows.map(({ id }) => id)).size).toBe(state.windows.length);
     expect(new Set(state.windows.map(({ zIndex }) => zIndex)).size).toBe(state.windows.length);
-    expect(state.focusedWindowId).toBe('window-monitor');
+    expect(state.focusedWindowId).toBe('window-contact');
   });
 
   it('opens new applications inside the active viewport', () => {

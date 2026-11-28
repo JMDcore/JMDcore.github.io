@@ -1,15 +1,11 @@
 import { ChevronLeft } from 'lucide-react';
 import { AcademyApp } from '../../apps/academy/AcademyApp';
 import { ContactApp } from '../../apps/contact/ContactApp';
-import { CvApp } from '../../apps/cv/CvApp';
-import { FinderApp } from '../../apps/finder/FinderApp';
-import { SystemMonitorApp } from '../../apps/monitor/SystemMonitorApp';
 import { ProfileApp } from '../../apps/profile/ProfileApp';
 import { ProjectsApp } from '../../apps/projects/ProjectsApp';
 import { APP_REGISTRY, type AppId } from '../../apps/registry';
 import { SettingsApp } from '../../apps/settings/SettingsApp';
 import { TerminalApp } from '../../apps/terminal/TerminalApp';
-import { TimelineApp } from '../../apps/timeline/TimelineApp';
 import { AppErrorBoundary } from '../../apps/AppErrorBoundary';
 
 function MobileAppContent({ appId }: { appId: AppId }) {
@@ -18,10 +14,6 @@ function MobileAppContent({ appId }: { appId: AppId }) {
     case 'projects': return <ProjectsApp />;
     case 'academy': return <AcademyApp />;
     case 'terminal': return <TerminalApp />;
-    case 'monitor': return <SystemMonitorApp />;
-    case 'finder': return <FinderApp />;
-    case 'timeline': return <TimelineApp />;
-    case 'cv': return <CvApp />;
     case 'contact': return <ContactApp />;
     case 'settings': return <SettingsApp />;
   }

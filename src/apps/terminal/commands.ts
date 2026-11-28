@@ -31,7 +31,7 @@ const commands: Record<string, StaticCommand> = {
     ],
   }),
   ls: () => ({
-    lines: ['profile/', 'projects/', 'academy/', 'timeline/', 'contact/', 'cv/'],
+    lines: ['profile/', 'projects/', 'academy/', 'terminal/', 'contact/', 'settings/'],
   }),
   projects: () => ({
     lines: portfolioContent.projects.map(

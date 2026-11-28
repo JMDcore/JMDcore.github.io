@@ -1,13 +1,9 @@
 import { AcademyApp } from '../../apps/academy/AcademyApp';
 import { ContactApp } from '../../apps/contact/ContactApp';
-import { CvApp } from '../../apps/cv/CvApp';
-import { FinderApp } from '../../apps/finder/FinderApp';
-import { SystemMonitorApp } from '../../apps/monitor/SystemMonitorApp';
 import { ProfileApp } from '../../apps/profile/ProfileApp';
 import { ProjectsApp } from '../../apps/projects/ProjectsApp';
 import { SettingsApp } from '../../apps/settings/SettingsApp';
 import { TerminalApp } from '../../apps/terminal/TerminalApp';
-import { TimelineApp } from '../../apps/timeline/TimelineApp';
 import { AppErrorBoundary } from '../../apps/AppErrorBoundary';
 import { APP_REGISTRY } from '../../apps/registry';
 import { useWindowStore } from '../../window-manager/store';
@@ -22,10 +18,6 @@ function AppContent({ appId }: { appId: AppId }) {
     case 'academy': return <AcademyApp />;
     case 'contact': return <ContactApp />;
     case 'terminal': return <TerminalApp />;
-    case 'finder': return <FinderApp />;
-    case 'timeline': return <TimelineApp />;
-    case 'monitor': return <SystemMonitorApp />;
-    case 'cv': return <CvApp />;
     case 'settings': return <SettingsApp />;
   }
 }

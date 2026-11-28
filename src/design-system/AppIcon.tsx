@@ -14,10 +14,6 @@ const palettes: Record<AppIconId, [string, string, string]> = {
   projects: ['#c7afff', '#7659db', '#75c8ff'],
   academy: ['#ffd4a7', '#e8787d', '#b681e8'],
   terminal: ['#426e68', '#122b2b', '#70e3bc'],
-  monitor: ['#a2f5da', '#2b9da1', '#5fb9eb'],
-  finder: ['#a6e9ff', '#4d91e4', '#97bcff'],
-  timeline: ['#ffc5dd', '#ba6fc0', '#7d83e3'],
-  cv: ['#ffd998', '#e78066', '#d39bd5'],
   contact: ['#9deee0', '#318eaa', '#80a9ec'],
   settings: ['#dce7ef', '#73899f', '#a7b6ce'],
   mission: ['#f2f9ff', '#9db8da', '#c6aee8'],
@@ -60,38 +56,6 @@ function Glyph({ iconId, accentId }: { iconId: AppIconId; accentId: string }) {
         <path d="m22 27 6 5-6 5M33 38h10" {...common} strokeWidth="3.2" />
         <circle cx="20" cy="21" r="1.5" fill="#ff9a91" />
         <circle cx="25" cy="21" r="1.5" fill="#ffe18b" />
-      </>
-    ),
-    monitor: (
-      <>
-        <path d="M12 36h9l4-12 7 22 6-17 4 7h10" {...common} strokeWidth="3.4" />
-        <circle cx="32" cy="32" r="19" fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="2" />
-      </>
-    ),
-    finder: (
-      <>
-        <path d="M14 18h15l4 5h17v25H14Z" fill="rgb(255 255 255 / 0.82)" stroke="white" strokeWidth="2.4" />
-        <path d="M33 23v25" stroke={`url(#${accentId})`} strokeWidth="2" />
-        <circle cx="25" cy="32" r="1.8" fill="#4b79bc" />
-        <circle cx="41" cy="32" r="1.8" fill="#4b79bc" />
-        <path d="M24 40c4.5 4 11.5 4 16 0" fill="none" stroke="#4b79bc" strokeLinecap="round" strokeWidth="2.3" />
-      </>
-    ),
-    timeline: (
-      <>
-        <path d="M15 42c8-1 7-19 17-19 9 0 8 17 17 17" {...common} strokeWidth="3" />
-        <circle cx="15" cy="42" r="4" fill="white" />
-        <circle cx="32" cy="23" r="4" fill="white" />
-        <circle cx="49" cy="40" r="4" fill="white" />
-        <path d="M17 17h13" stroke="rgb(255 255 255 / 0.55)" strokeLinecap="round" strokeWidth="2" />
-      </>
-    ),
-    cv: (
-      <>
-        <path d="M19 13h18l9 9v29H19Z" fill="rgb(255 255 255 / 0.86)" stroke="white" strokeWidth="2.4" />
-        <path d="M37 13v10h9" fill="none" stroke={`url(#${accentId})`} strokeWidth="2.3" />
-        <circle cx="28" cy="29" r="4" fill={`url(#${accentId})`} />
-        <path d="M23 38c2-4 8-4 10 0M24 44h15" fill="none" stroke={`url(#${accentId})`} strokeLinecap="round" strokeWidth="2.2" />
       </>
     ),
     contact: (

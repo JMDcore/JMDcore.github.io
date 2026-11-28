@@ -3,10 +3,6 @@ export type AppId =
   | 'projects'
   | 'academy'
   | 'terminal'
-  | 'monitor'
-  | 'finder'
-  | 'timeline'
-  | 'cv'
   | 'contact'
   | 'settings';
 
@@ -51,38 +47,6 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     defaultSize: { width: 780, height: 500 },
     minSize: { width: 440, height: 300 },
     mobilePriority: 4,
-  },
-  monitor: {
-    id: 'monitor',
-    label: 'Monitor del sistema',
-    icon: 'activity',
-    defaultSize: { width: 430, height: 340 },
-    minSize: { width: 360, height: 280 },
-    mobilePriority: 6,
-  },
-  finder: {
-    id: 'finder',
-    label: 'Finder',
-    icon: 'folder',
-    defaultSize: { width: 860, height: 600 },
-    minSize: { width: 460, height: 360 },
-    mobilePriority: 5,
-  },
-  timeline: {
-    id: 'timeline',
-    label: 'Timeline',
-    icon: 'milestone',
-    defaultSize: { width: 760, height: 600 },
-    minSize: { width: 440, height: 360 },
-    mobilePriority: 7,
-  },
-  cv: {
-    id: 'cv',
-    label: 'CV',
-    icon: 'file-user',
-    defaultSize: { width: 780, height: 640 },
-    minSize: { width: 460, height: 380 },
-    mobilePriority: 8,
   },
   contact: {
     id: 'contact',
