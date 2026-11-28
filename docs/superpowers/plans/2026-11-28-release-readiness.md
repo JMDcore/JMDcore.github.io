@@ -72,11 +72,11 @@
 **Interfaces:**
 - Produces: `academyCredentials: Credential[]` imported by `portfolioContent.credentials`.
 
-- [ ] Add validation tests for unique IDs, HTTPS verification URLs, human-readable dates, descriptions, image alt text, and asset URLs.
-- [ ] Run the test and confirm the catalog does not yet exist.
-- [ ] Extract the real Google credential into `academyCredentials` without changing rendered content.
-- [ ] Document the two-step badge addition workflow and run the focused tests.
-- [ ] Commit the catalog and guide.
+- [x] Add validation tests for unique IDs, HTTPS verification URLs, human-readable dates, descriptions, image alt text, and asset URLs.
+- [x] Run the test and confirm the catalog does not yet exist.
+- [x] Extract the real Google credential into `academyCredentials` without changing rendered content.
+- [x] Document the two-step badge addition workflow and run the focused tests.
+- [x] Commit the catalog and guide.
 
 ### Task 4: Add production social and search identity
 
