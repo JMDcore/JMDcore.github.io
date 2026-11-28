@@ -12,7 +12,6 @@ interface AppIconProps {
 const palettes: Record<AppIconId, [string, string, string]> = {
   profile: ['#b9e8ff', '#628bd7', '#d9b8ff'],
   projects: ['#c7afff', '#7659db', '#75c8ff'],
-  'agent-office': ['#d8fff0', '#367f75', '#8c7af0'],
   academy: ['#ffd4a7', '#e8787d', '#b681e8'],
   terminal: ['#426e68', '#122b2b', '#70e3bc'],
   monitor: ['#a2f5da', '#2b9da1', '#5fb9eb'],
@@ -46,16 +45,6 @@ function Glyph({ iconId, accentId }: { iconId: AppIconId; accentId: string }) {
         <rect x="16" y="17" width="25" height="19" rx="5" fill="rgb(255 255 255 / 0.33)" stroke="white" strokeWidth="2.5" />
         <rect x="23" y="26" width="25" height="20" rx="5" fill="rgb(255 255 255 / 0.72)" stroke="white" strokeWidth="2.5" />
         <path d="M29 33h13M29 39h8" {...common} strokeWidth="2.5" />
-      </>
-    ),
-    'agent-office': (
-      <>
-        <rect x="13" y="16" width="38" height="31" rx="9" fill="rgb(8 35 38 / 0.24)" stroke="rgb(255 255 255 / 0.76)" strokeWidth="2.2" />
-        <circle cx="25" cy="29" r="3" fill="white" />
-        <circle cx="39" cy="29" r="3" fill="white" />
-        <path d="M24 39h16M32 16V10M28 10h8" {...common} strokeWidth="2.8" />
-        <path d="M18 48v5M46 48v5" {...common} strokeWidth="2.5" />
-        <circle cx="49" cy="17" r="4" fill={`url(#${accentId})`} stroke="white" strokeWidth="1.5" />
       </>
     ),
     academy: (

@@ -32,6 +32,7 @@ describe('portfolio routes', () => {
       projectId: 'clientflow',
     });
     expect(parsePortfolioHash('#/projects/unknown')).toEqual({ kind: 'home' });
+    expect(parsePortfolioHash('#/app/agent-office')).toEqual({ kind: 'home' });
     expect(parsePortfolioHash('#/app/constructor')).toEqual({ kind: 'home' });
     expect(parsePortfolioHash('#/app/__proto__')).toEqual({ kind: 'home' });
   });

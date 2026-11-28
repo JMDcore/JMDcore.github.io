@@ -1,6 +1,5 @@
 import { ChevronLeft } from 'lucide-react';
 import { AcademyApp } from '../../apps/academy/AcademyApp';
-import { AgentOfficeApp } from '../../apps/agent-office/AgentOfficeApp';
 import { ContactApp } from '../../apps/contact/ContactApp';
 import { CvApp } from '../../apps/cv/CvApp';
 import { FinderApp } from '../../apps/finder/FinderApp';
@@ -17,7 +16,6 @@ function MobileAppContent({ appId }: { appId: AppId }) {
   switch (appId) {
     case 'profile': return <ProfileApp />;
     case 'projects': return <ProjectsApp />;
-    case 'agent-office': return <AgentOfficeApp />;
     case 'academy': return <AcademyApp />;
     case 'terminal': return <TerminalApp />;
     case 'monitor': return <SystemMonitorApp />;

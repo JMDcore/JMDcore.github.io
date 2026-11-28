@@ -1,7 +1,6 @@
 export type AppId =
   | 'profile'
   | 'projects'
-  | 'agent-office'
   | 'academy'
   | 'terminal'
   | 'monitor'
@@ -36,14 +35,6 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     defaultSize: { width: 940, height: 660 },
     minSize: { width: 500, height: 420 },
     mobilePriority: 2,
-  },
-  'agent-office': {
-    id: 'agent-office',
-    label: 'Agent Studio',
-    icon: 'bot',
-    defaultSize: { width: 1060, height: 720 },
-    minSize: { width: 680, height: 500 },
-    mobilePriority: 3,
   },
   academy: {
     id: 'academy',
