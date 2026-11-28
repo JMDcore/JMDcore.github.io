@@ -78,7 +78,7 @@ test('opens the current portfolio destinations from Finder', async ({ page }) =>
   const destinations = finder.getByRole('tree', { name: 'Contenido virtual' }).getByRole('treeitem');
   await expect(destinations).toHaveCount(5);
   await expect(finder.getByRole('treeitem', { name: /Proyectos · 4 proyectos verificados/ })).toBeVisible();
-  await expect(finder.getByRole('treeitem', { name: /Academy · 1 credencial verificada/ })).toBeVisible();
+  await expect(finder.getByRole('treeitem', { name: /Academy · \d+ credencial(?:es)? verificada(?:s)?/ })).toBeVisible();
 
   await finder.getByRole('treeitem', { name: /Contacto · Canales profesionales/ }).click();
   await expect(page).toHaveURL(/#\/app\/contact$/);

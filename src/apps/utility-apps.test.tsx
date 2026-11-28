@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { portfolioContent } from '../content/portfolio';
 import { useWindowStore } from '../window-manager/store';
+import { formatCredentialCount } from './finder/FinderApp';
 import { SettingsApp } from './settings/SettingsApp';
 import {
   executeTerminalCommand,
@@ -100,5 +101,13 @@ describe('portfolio utility applications', () => {
 
     expect(screen.getByRole('checkbox', { name: 'Reducir movimiento' })).toBeChecked();
     expect(document.documentElement.dataset.motion).toBe('reduced');
+  });
+});
+
+describe('Finder credential summary', () => {
+  it('uses singular and plural labels as the Academy catalog grows', () => {
+    expect(formatCredentialCount(1)).toBe('1 credencial verificada');
+    expect(formatCredentialCount(2)).toBe('2 credenciales verificadas');
+    expect(formatCredentialCount(12)).toBe('12 credenciales verificadas');
   });
 });

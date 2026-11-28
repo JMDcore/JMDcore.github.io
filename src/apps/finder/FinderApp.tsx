@@ -3,6 +3,12 @@ import { portfolioContent } from '../../content/portfolio';
 import { navigateToRoute, type PortfolioRoute } from '../../routing/portfolio-route';
 import { useWindowStore } from '../../window-manager/store';
 
+export function formatCredentialCount(count: number) {
+  return count === 1
+    ? '1 credencial verificada'
+    : `${count} credenciales verificadas`;
+}
+
 const nodes: Array<{
   label: string;
   detail: string;
@@ -11,7 +17,7 @@ const nodes: Array<{
 }> = [
   { label: 'Perfil', detail: 'Identidad y capacidades', route: { kind: 'app', appId: 'profile' }, icon: UserRound },
   { label: 'Proyectos', detail: `${portfolioContent.projects.length} proyectos verificados`, route: { kind: 'app', appId: 'projects' }, icon: Blocks },
-  { label: 'Academy', detail: `${portfolioContent.credentials.length} credencial verificada`, route: { kind: 'app', appId: 'academy' }, icon: GraduationCap },
+  { label: 'Academy', detail: formatCredentialCount(portfolioContent.credentials.length), route: { kind: 'app', appId: 'academy' }, icon: GraduationCap },
   { label: 'Terminal', detail: 'Exploración por comandos', route: { kind: 'app', appId: 'terminal' }, icon: SquareTerminal },
   { label: 'Contacto', detail: 'Canales profesionales', route: { kind: 'app', appId: 'contact' }, icon: Send },
 ];
