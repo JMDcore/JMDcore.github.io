@@ -34,7 +34,7 @@ describe('portfolio routes', () => {
     expect(parsePortfolioHash('#/projects/unknown')).toEqual({ kind: 'home' });
     expect(parsePortfolioHash('#/app/agent-office')).toEqual({ kind: 'home' });
     expect(parsePortfolioHash('#/app/monitor')).toEqual({ kind: 'home' });
-    expect(parsePortfolioHash('#/app/finder')).toEqual({ kind: 'home' });
+    expect(parsePortfolioHash('#/app/finder')).toEqual({ kind: 'app', appId: 'finder' });
     expect(parsePortfolioHash('#/app/timeline')).toEqual({ kind: 'home' });
     expect(parsePortfolioHash('#/app/cv')).toEqual({ kind: 'home' });
     expect(parsePortfolioHash('#/app/constructor')).toEqual({ kind: 'home' });

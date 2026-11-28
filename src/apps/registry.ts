@@ -1,6 +1,7 @@
 export type AppId =
   | 'profile'
   | 'projects'
+  | 'finder'
   | 'academy'
   | 'terminal'
   | 'contact'
@@ -31,6 +32,14 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     defaultSize: { width: 940, height: 660 },
     minSize: { width: 500, height: 420 },
     mobilePriority: 2,
+  },
+  finder: {
+    id: 'finder',
+    label: 'Finder',
+    icon: 'folder',
+    defaultSize: { width: 860, height: 600 },
+    minSize: { width: 460, height: 360 },
+    mobilePriority: 3,
   },
   academy: {
     id: 'academy',

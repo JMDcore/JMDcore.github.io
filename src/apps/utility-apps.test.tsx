@@ -44,7 +44,7 @@ describe('safe terminal commands', () => {
     const context = commandContext();
     const directories = executeTerminalCommand('ls', context).lines.join(' ');
 
-    expect(directories).toBe('profile/ projects/ academy/ terminal/ contact/ settings/');
+    expect(directories).toBe('profile/ projects/ finder/ academy/ terminal/ contact/ settings/');
     expect(executeTerminalCommand('open monitor', context).lines.join(' ')).toContain('Comando no reconocido');
     expect(context.openApp).not.toHaveBeenCalled();
     expect(context.navigate).not.toHaveBeenCalled();

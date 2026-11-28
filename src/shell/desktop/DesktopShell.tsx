@@ -77,6 +77,11 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     setMissionControlOpen(true);
   }, []);
 
+  const openSpotlight = useCallback(() => {
+    setMissionControlOpen(false);
+    setSpotlightOpen(true);
+  }, []);
+
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === 'k') {
@@ -252,10 +257,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
         <TopBar
           focusedWindow={focusedWindow}
           onStartTour={(trigger) => onStartTour?.(trigger)}
-          onOpenSpotlight={() => {
-            setMissionControlOpen(false);
-            setSpotlightOpen(true);
-          }}
+          onOpenSpotlight={openSpotlight}
           onOpenMissionControl={openMissionControl}
           onResetDesktop={() => {
             invalidateAllWindowTransitions();
@@ -289,6 +291,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
           windows={windows}
           focusedWindowId={focusedWindowId}
           onAppClick={handleDockAppClick}
+          onOpenSpotlight={openSpotlight}
           onOpenMissionControl={openMissionControl}
         />
       </div>

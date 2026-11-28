@@ -9,10 +9,19 @@ interface DockProps {
   windows: WindowInstance[];
   focusedWindowId: string | null;
   onAppClick(appId: AppId): void;
+  onOpenSpotlight(): void;
   onOpenMissionControl(trigger: HTMLButtonElement): void;
 }
 
-export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionControl }: DockProps) {
+const DOCK_APP_IDS: AppId[] = ['finder', 'profile', 'projects', 'academy', 'terminal', 'contact'];
+
+export function Dock({
+  windows,
+  focusedWindowId,
+  onAppClick,
+  onOpenSpotlight,
+  onOpenMissionControl,
+}: DockProps) {
   const dockRef = useRef<HTMLDivElement>(null);
   const pointerFrameRef = useRef<number | null>(null);
   const pointerXRef = useRef(0);
@@ -87,7 +96,7 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
         if (!event.currentTarget.contains(event.relatedTarget)) settleDock();
       }}
     >
-      {(Object.keys(APP_REGISTRY) as AppId[]).map((appId) => {
+      {DOCK_APP_IDS.map((appId) => {
         const definition = APP_REGISTRY[appId];
         const window = windows.find((candidate) => candidate.appId === appId);
         const active = window?.id === focusedWindowId && !window.minimized;
@@ -113,6 +122,18 @@ export function Dock({ windows, focusedWindowId, onAppClick, onOpenMissionContro
         );
       })}
       <span className="dock__separator" aria-hidden="true" />
+      <button
+        className="dock__app dock__app--spotlight"
+        type="button"
+        aria-label="Abrir Spotlight"
+        title="Spotlight · Ctrl/⌘ K"
+        onClick={onOpenSpotlight}
+        onFocus={(event) => focusDockApp(event.currentTarget)}
+      >
+        <span className="dock__icon-motion" aria-hidden="true">
+          <AppIcon iconId="spotlight" />
+        </span>
+      </button>
       <button
         className="dock__app dock__app--mission"
         type="button"

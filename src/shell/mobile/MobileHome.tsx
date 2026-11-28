@@ -74,7 +74,7 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
       </section>
 
       <section className="mobile-home__apps">
-        <div className="mobile-section-title"><strong>Aplicaciones</strong><span>11 instaladas</span></div>
+        <div className="mobile-section-title"><strong>Aplicaciones</strong><span>{orderedApps.length} instaladas</span></div>
         <nav className="mobile-app-grid" aria-label="Todas las aplicaciones">
           {orderedApps.map((appId) => <AppButton key={appId} appId={appId} onOpen={onOpen} />)}
         </nav>

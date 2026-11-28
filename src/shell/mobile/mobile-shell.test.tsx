@@ -40,7 +40,7 @@ describe('adaptive mobile home', () => {
     act(() => useWindowStore.getState().resetDesktop({ width: 1440, height: 870 }));
   });
 
-  it('renders profile and system widgets, six apps and a priority dock', () => {
+  it('renders profile and system widgets, seven apps and a priority dock', () => {
     render(<PortfolioRouter><MobileShell /></PortfolioRouter>);
 
     expect(screen.getByRole('img', { name: 'Fotografía de José Miguel Díaz' })).toBeInTheDocument();
@@ -51,7 +51,8 @@ describe('adaptive mobile home', () => {
       screen.getByRole('button', { name: /IA aplicada, automatización y software/ }),
     ).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Estado del sistema' })).toBeInTheDocument();
-    expect(within(screen.getByRole('navigation', { name: 'Todas las aplicaciones' })).getAllByRole('button')).toHaveLength(6);
+    expect(screen.getByText('7 instaladas')).toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'Todas las aplicaciones' })).getAllByRole('button')).toHaveLength(7);
     expect(within(screen.getByRole('toolbar', { name: 'Aplicaciones prioritarias' })).getAllByRole('button')).toHaveLength(4);
   });
 

@@ -1,7 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import type { AppId } from '../apps/registry';
 
-export type AppIconId = AppId | 'mission';
+export type AppIconId = AppId | 'spotlight' | 'mission';
 
 interface AppIconProps {
   iconId: AppIconId;
@@ -12,10 +12,12 @@ interface AppIconProps {
 const palettes: Record<AppIconId, [string, string, string]> = {
   profile: ['#b9e8ff', '#628bd7', '#d9b8ff'],
   projects: ['#c7afff', '#7659db', '#75c8ff'],
+  finder: ['#a6e9ff', '#4d91e4', '#97bcff'],
   academy: ['#ffd4a7', '#e8787d', '#b681e8'],
   terminal: ['#426e68', '#122b2b', '#70e3bc'],
   contact: ['#9deee0', '#318eaa', '#80a9ec'],
   settings: ['#dce7ef', '#73899f', '#a7b6ce'],
+  spotlight: ['#c8eeff', '#4478d4', '#9e8af2'],
   mission: ['#f2f9ff', '#9db8da', '#c6aee8'],
 };
 
@@ -41,6 +43,15 @@ function Glyph({ iconId, accentId }: { iconId: AppIconId; accentId: string }) {
         <rect x="16" y="17" width="25" height="19" rx="5" fill="rgb(255 255 255 / 0.33)" stroke="white" strokeWidth="2.5" />
         <rect x="23" y="26" width="25" height="20" rx="5" fill="rgb(255 255 255 / 0.72)" stroke="white" strokeWidth="2.5" />
         <path d="M29 33h13M29 39h8" {...common} strokeWidth="2.5" />
+      </>
+    ),
+    finder: (
+      <>
+        <path d="M14 18h15l4 5h17v25H14Z" fill="rgb(255 255 255 / 0.82)" stroke="white" strokeWidth="2.4" />
+        <path d="M33 23v25" stroke={`url(#${accentId})`} strokeWidth="2" />
+        <circle cx="25" cy="32" r="1.8" fill="#4b79bc" />
+        <circle cx="41" cy="32" r="1.8" fill="#4b79bc" />
+        <path d="M24 40c4.5 4 11.5 4 16 0" fill="none" stroke="#4b79bc" strokeLinecap="round" strokeWidth="2.3" />
       </>
     ),
     academy: (
@@ -69,6 +80,13 @@ function Glyph({ iconId, accentId }: { iconId: AppIconId; accentId: string }) {
         <circle cx="32" cy="32" r="15" fill="rgb(255 255 255 / 0.25)" stroke="white" strokeWidth="3" />
         <circle cx="32" cy="32" r="6" fill="white" />
         <path d="M32 11v6M32 47v6M11 32h6M47 32h6M17 17l4 4M43 43l4 4M47 17l-4 4M21 43l-4 4" {...common} strokeWidth="3.5" />
+      </>
+    ),
+    spotlight: (
+      <>
+        <circle cx="28" cy="28" r="12" fill="rgb(255 255 255 / 0.2)" stroke="white" strokeWidth="3.4" />
+        <path d="m37 37 10 10" {...common} strokeWidth="4.2" />
+        <path d="m45 15 1.4 3.6 3.6 1.4-3.6 1.4L45 25l-1.4-3.6L40 20l3.6-1.4Z" fill="white" />
       </>
     ),
     mission: (

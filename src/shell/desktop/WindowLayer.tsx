@@ -1,5 +1,6 @@
 import { AcademyApp } from '../../apps/academy/AcademyApp';
 import { ContactApp } from '../../apps/contact/ContactApp';
+import { FinderApp } from '../../apps/finder/FinderApp';
 import { ProfileApp } from '../../apps/profile/ProfileApp';
 import { ProjectsApp } from '../../apps/projects/ProjectsApp';
 import { SettingsApp } from '../../apps/settings/SettingsApp';
@@ -15,6 +16,7 @@ function AppContent({ appId }: { appId: AppId }) {
   switch (appId) {
     case 'profile': return <ProfileApp />;
     case 'projects': return <ProjectsApp />;
+    case 'finder': return <FinderApp />;
     case 'academy': return <AcademyApp />;
     case 'contact': return <ContactApp />;
     case 'terminal': return <TerminalApp />;

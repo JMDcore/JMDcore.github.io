@@ -78,10 +78,34 @@ describe('DesktopShell', () => {
     expect(screen.queryByRole('dialog', { name: 'Monitor del sistema' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Abrir Agent Studio' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Abrir Monitor del sistema' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Abrir Finder' })).not.toBeInTheDocument();
+    const dock = screen.getByRole('toolbar', { name: 'Aplicaciones' });
+    expect(within(dock).getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual([
+      'Abrir Finder',
+      'Abrir Perfil',
+      'Abrir Proyectos',
+      'Abrir Academy',
+      'Abrir Terminal',
+      'Abrir Contacto',
+      'Abrir Spotlight',
+      'Mostrar Mission Control',
+    ]);
+    expect(within(dock).queryByRole('button', { name: 'Abrir Ajustes' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Abrir Timeline' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Abrir CV' })).not.toBeInTheDocument();
-    expect(within(screen.getByRole('toolbar', { name: 'Aplicaciones' })).getAllByRole('button')).toHaveLength(7);
+    expect(within(dock).getAllByRole('button')).toHaveLength(8);
+  });
+
+  it('opens Finder and Spotlight from their dedicated Dock controls', () => {
+    render(<DesktopShell />);
+    const dock = screen.getByRole('toolbar', { name: 'Aplicaciones' });
+
+    fireEvent.click(within(dock).getByRole('button', { name: 'Abrir Finder' }));
+    const finder = screen.getByRole('dialog', { name: 'Finder' });
+    expect(within(finder).getByRole('treeitem', { name: /Proyectos/ })).toBeInTheDocument();
+    expect(within(finder).queryByRole('treeitem', { name: /Timeline/ })).not.toBeInTheDocument();
+
+    fireEvent.click(within(dock).getByRole('button', { name: 'Abrir Spotlight' }));
+    expect(screen.getByRole('dialog', { name: 'Spotlight' })).toBeInTheDocument();
   });
 
   it('turns the desktop note into a working CV request widget', () => {

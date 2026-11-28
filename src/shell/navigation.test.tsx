@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { portfolioContent } from '../content/portfolio';
 import { useWindowStore } from '../window-manager/store';
@@ -47,7 +47,7 @@ describe('advanced desktop navigation', () => {
   it('opens Spotlight from its button and activates a result', () => {
     render(<DesktopShell />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Spotlight' }));
+    fireEvent.click(within(screen.getByRole('toolbar', { name: 'Barra de menú' })).getByRole('button', { name: 'Abrir Spotlight' }));
     const search = screen.getByRole('searchbox', { name: 'Buscar en el portfolio' });
     fireEvent.change(search, { target: { value: 'ClientFlow' } });
     fireEvent.click(screen.getByRole('option', { name: /Abrir ClientFlow/ }));
@@ -58,7 +58,7 @@ describe('advanced desktop navigation', () => {
 
   it('supports Ctrl/Cmd+K, closes with Escape and restores focus', async () => {
     render(<DesktopShell />);
-    const trigger = screen.getByRole('button', { name: 'Abrir Spotlight' });
+    const trigger = within(screen.getByRole('toolbar', { name: 'Barra de menú' })).getByRole('button', { name: 'Abrir Spotlight' });
 
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     expect(screen.getByRole('dialog', { name: 'Spotlight' })).toBeInTheDocument();

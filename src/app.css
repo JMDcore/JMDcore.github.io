@@ -3934,6 +3934,34 @@ textarea {
 .terminal-app label { flex: none; color: #6ee1b3; }
 .terminal-app input { width: 100%; border: 0; outline: 0; color: white; font: inherit; background: transparent; caret-color: #77e8b8; }
 
+.finder-app {
+  display: grid;
+  min-height: 100%;
+  grid-template-columns: 180px minmax(0, 1fr);
+  color: #173654;
+  background: radial-gradient(circle at 100% 0%, rgb(108 174 230 / 0.15), transparent 38%);
+}
+
+.finder-app > aside { display: flex; flex-direction: column; gap: 7px; padding: 24px 18px; border-right: 1px solid rgb(35 65 96 / 0.1); background: rgb(225 238 251 / 0.58); }
+.finder-app > aside span { color: #74859a; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.finder-app > aside strong { margin-top: 8px; }
+.finder-app > aside small { color: #718199; }
+.finder-app > section { padding: 24px; overflow: auto; }
+.finder-app header h1 { margin: 3px 0; font-size: 1.55rem; }
+.finder-app header small { color: #718298; }
+.finder-app__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 22px; }
+.finder-app__grid button { display: grid; gap: 7px; justify-items: start; min-height: 135px; padding: 17px; border: 1px solid rgb(53 86 120 / 0.1); border-radius: 16px; color: #1e3e63; text-align: left; background: rgb(255 255 255 / 0.54); cursor: pointer; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.finder-app__grid button:hover,
+.finder-app__grid button:focus-visible { border-color: rgb(65 132 199 / 0.45); outline: none; background: rgb(255 255 255 / 0.82); box-shadow: 0 12px 28px rgb(51 92 136 / 0.14); transform: translateY(-3px); }
+.finder-app__grid svg { color: #5ba3df; fill: rgb(132 193 237 / 0.18); }
+.finder-app__grid small { color: #73849a; font-size: 0.69rem; }
+
+@container (max-width: 620px) {
+  .finder-app { grid-template-columns: 1fr; }
+  .finder-app > aside { display: none; }
+  .finder-app > section { padding: 18px; }
+}
+
 .settings-app { display: grid; gap: 19px; padding: 25px 28px; color: #193553; }
 .settings-app h1 { margin: 4px 0 0; font-size: 1.7rem; letter-spacing: -0.04em; }
 .settings-app fieldset { display: grid; gap: 0; padding: 0; border: 0; }
