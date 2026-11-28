@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PortfolioShell } from '../PortfolioShell';
 import { DesktopShell } from './DesktopShell';
@@ -95,7 +95,7 @@ describe('DesktopShell', () => {
     expect(within(dock).getAllByRole('button')).toHaveLength(8);
   });
 
-  it('opens Finder and Spotlight from their dedicated Dock controls', () => {
+  it('opens Finder and Spotlight from their dedicated Dock controls', async () => {
     render(<DesktopShell />);
     const dock = screen.getByRole('toolbar', { name: 'Aplicaciones' });
 
@@ -104,8 +104,12 @@ describe('DesktopShell', () => {
     expect(within(finder).getByRole('treeitem', { name: /Proyectos/ })).toBeInTheDocument();
     expect(within(finder).queryByRole('treeitem', { name: /Timeline/ })).not.toBeInTheDocument();
 
-    fireEvent.click(within(dock).getByRole('button', { name: 'Abrir Spotlight' }));
+    const spotlight = within(dock).getByRole('button', { name: 'Abrir Spotlight' });
+    fireEvent.click(spotlight);
     expect(screen.getByRole('dialog', { name: 'Spotlight' })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(spotlight).toHaveFocus());
   });
 
   it('turns the desktop note into a working CV request widget', () => {

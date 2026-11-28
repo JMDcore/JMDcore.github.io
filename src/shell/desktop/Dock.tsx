@@ -9,7 +9,7 @@ interface DockProps {
   windows: WindowInstance[];
   focusedWindowId: string | null;
   onAppClick(appId: AppId): void;
-  onOpenSpotlight(): void;
+  onOpenSpotlight(trigger: HTMLButtonElement): void;
   onOpenMissionControl(trigger: HTMLButtonElement): void;
 }
 
@@ -127,7 +127,7 @@ export function Dock({
         type="button"
         aria-label="Abrir Spotlight"
         title="Spotlight · Ctrl/⌘ K"
-        onClick={onOpenSpotlight}
+        onClick={(event) => onOpenSpotlight(event.currentTarget)}
         onFocus={(event) => focusDockApp(event.currentTarget)}
       >
         <span className="dock__icon-motion" aria-hidden="true">

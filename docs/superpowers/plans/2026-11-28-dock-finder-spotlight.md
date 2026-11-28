@@ -40,7 +40,7 @@
 - Modify: affected tests under `src/`
 
 **Interfaces:**
-- `Dock` receives `onOpenSpotlight(): void` alongside its application and Mission Control callbacks.
+- `Dock` receives `onOpenSpotlight(trigger: HTMLButtonElement): void` alongside its application and Mission Control callbacks so focus can return to the invoking control.
 - Finder consumes valid `PortfolioRoute` values and opens them through the existing window store.
 
 - [x] **Step 1: Write failing behavior tests**

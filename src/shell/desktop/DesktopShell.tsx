@@ -43,6 +43,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [missionControlOpen, setMissionControlOpen] = useState(false);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const spotlightReturnFocusRef = useRef<HTMLButtonElement | null>(null);
   const missionReturnFocusRef = useRef<HTMLElement | null>(null);
   const transitioningWindowsRef = useRef(new Set<string>());
   const transitionSequenceRef = useRef(0);
@@ -63,7 +64,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
 
   const closeSpotlight = useCallback(() => {
     setSpotlightOpen(false);
-    queueMicrotask(() => searchButtonRef.current?.focus());
+    queueMicrotask(() => (spotlightReturnFocusRef.current ?? searchButtonRef.current)?.focus());
   }, []);
 
   const closeMissionControl = useCallback(() => {
@@ -77,7 +78,8 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     setMissionControlOpen(true);
   }, []);
 
-  const openSpotlight = useCallback(() => {
+  const openSpotlight = useCallback((trigger: HTMLButtonElement | null) => {
+    spotlightReturnFocusRef.current = trigger ?? searchButtonRef.current;
     setMissionControlOpen(false);
     setSpotlightOpen(true);
   }, []);
@@ -86,8 +88,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === 'k') {
         event.preventDefault();
-        setMissionControlOpen(false);
-        setSpotlightOpen(true);
+        openSpotlight(searchButtonRef.current);
       } else if (event.key === 'Escape') {
         if (spotlightOpen) closeSpotlight();
         if (missionControlOpen) closeMissionControl();
@@ -95,7 +96,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
     };
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
-  }, [closeMissionControl, closeSpotlight, missionControlOpen, spotlightOpen]);
+  }, [closeMissionControl, closeSpotlight, missionControlOpen, openSpotlight, spotlightOpen]);
 
   function activateApp(appId: AppId) {
     const window = windows.find((candidate) => candidate.appId === appId);
@@ -257,7 +258,7 @@ export function DesktopShell({ onStartTour }: DesktopShellProps = {}) {
         <TopBar
           focusedWindow={focusedWindow}
           onStartTour={(trigger) => onStartTour?.(trigger)}
-          onOpenSpotlight={openSpotlight}
+          onOpenSpotlight={() => openSpotlight(searchButtonRef.current)}
           onOpenMissionControl={openMissionControl}
           onResetDesktop={() => {
             invalidateAllWindowTransitions();
