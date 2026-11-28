@@ -1,0 +1,25 @@
+{
+  "name": "JMDCore OS",
+  "short_name": "JMDCore",
+  "description": "Portfolio interactivo de José Miguel Díaz: software, automatización e IA aplicada.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#d8efff",
+  "theme_color": "#2879cf",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

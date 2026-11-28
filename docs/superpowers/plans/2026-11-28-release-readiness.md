@@ -95,11 +95,11 @@
 **Interfaces:**
 - Produces: absolute `https://jmdcore.com/` canonical/social URLs and deterministic 1200 × 630 social artwork.
 
-- [ ] Add metadata tests that parse `index.html` and assert every required public asset exists.
-- [ ] Run the tests and confirm the assets/metadata are missing.
-- [ ] Add metadata, JSON-LD, public files, and editable social-card source.
-- [ ] Generate the PNG through Playwright at exactly 1200 × 630.
-- [ ] Run focused tests and build; inspect the production artifact and commit.
+- [x] Add metadata tests that parse `index.html` and assert every required public asset exists.
+- [x] Run the tests and confirm the assets/metadata are missing.
+- [x] Add metadata, JSON-LD, public files, and editable social-card source.
+- [x] Generate the PNG through Playwright at exactly 1200 × 630.
+- [x] Run focused tests and build; inspect the production artifact and commit.
 
 ### Task 5: Prepare guarded GitHub Pages publication
 
