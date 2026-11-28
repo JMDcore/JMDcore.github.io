@@ -32,7 +32,7 @@ test('uses the adaptive home and full-screen app views', async ({ page }) => {
     await page.evaluate(() => document.documentElement.clientWidth),
   );
   const grid = page.getByRole('navigation', { name: 'Todas las aplicaciones' });
-  await expect(grid.getByRole('button')).toHaveCount(10);
+  await expect(grid.getByRole('button')).toHaveCount(7);
 
   await grid.getByRole('button', { name: 'Abrir Perfil' }).click();
   await expect(page.getByRole('main', { name: 'Aplicación Perfil' })).toBeVisible();
@@ -63,34 +63,28 @@ test('keeps the credential library focused and contained on mobile', async ({ pa
   );
 });
 
-test('collapses the verified trajectory into a contained mobile activity stream', async ({ page }) => {
-  await page.goto('/#/app/timeline');
+test('keeps Finder destinations contained and usable on mobile', async ({ page }) => {
+  await page.goto('/#/app/finder');
 
-  const timeline = page.getByRole('main', { name: 'Aplicación Timeline' });
-  const summaryItems = timeline.getByRole('region', { name: 'Resumen de trayectoria' }).locator(':scope > div');
-  await expect(timeline.getByRole('listitem')).toHaveCount(6);
-  await expect(timeline.getByRole('button', { name: 'Explorar SpoofScope' })).toBeVisible();
+  const finder = page.getByRole('main', { name: 'Aplicación Finder' });
+  const destinations = finder.getByRole('tree', { name: 'Contenido virtual' }).getByRole('treeitem');
+  await expect(destinations).toHaveCount(5);
+  await expect(finder.getByRole('treeitem', { name: /Proyectos · 4 proyectos verificados/ })).toBeVisible();
 
-  const boxes = await Promise.all([0, 1, 2].map((index) => summaryItems.nth(index).boundingBox()));
-  if (boxes.some((box) => !box)) throw new Error('Trajectory summary is not measurable');
-
-  expect(Math.max(...boxes.map((box) => box!.y)) - Math.min(...boxes.map((box) => box!.y))).toBeLessThan(3);
-  expect(await timeline.locator('.timeline-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
-    await timeline.locator('.timeline-app').evaluate((element) => element.clientWidth),
+  expect(await finder.locator('.finder-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await finder.locator('.finder-app').evaluate((element) => element.clientWidth),
   );
 });
 
-test('reflows the professional CV experience into a readable mobile layout', async ({ page }) => {
-  await page.goto('/#/app/cv');
+test('shows professional contact channels on mobile', async ({ page }) => {
+  await page.goto('/#/app/contact');
 
-  const cv = page.getByRole('main', { name: 'Aplicación CV' });
-  const profile = cv.getByRole('article', { name: 'Perfil profesional de José Miguel Díaz' });
-  await expect(profile).toBeVisible();
-  await expect(profile.getByRole('heading', { name: 'Proyectos destacados' })).toBeVisible();
-  await expect(profile.getByRole('navigation', { name: 'Contacto profesional' })).toBeVisible();
-  await expect(profile.locator('.cv-web__content')).toHaveCSS('display', 'grid');
-  expect(await cv.locator('.cv-web').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
-    await cv.locator('.cv-web').evaluate((element) => element.clientWidth),
+  const contact = page.getByRole('main', { name: 'Aplicación Contacto' });
+  await expect(contact.getByRole('link', { name: 'Enviar un correo' })).toBeVisible();
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
+  await expect(contact.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  expect(await contact.locator('.contact-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await contact.locator('.contact-app').evaluate((element) => element.clientWidth),
   );
 });
 

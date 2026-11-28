@@ -63,7 +63,9 @@ test('desktop CV request widget has no detectable axe violations', async ({ page
 test('keyboard navigation opens and closes Spotlight without trapping focus', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'Abrir Spotlight' });
+  const trigger = page
+    .getByRole('toolbar', { name: 'Barra de menú' })
+    .getByRole('button', { name: 'Abrir Spotlight' });
 
   await page.keyboard.press('Tab');
   await page.keyboard.press('Control+K');

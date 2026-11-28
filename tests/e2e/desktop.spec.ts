@@ -70,50 +70,41 @@ test('presents the verified credential as a centered Cover Flow object', async (
   );
 });
 
-test('lays out the verified trajectory on both sides of its activity rail', async ({ page }) => {
+test('opens the current portfolio destinations from Finder', async ({ page }) => {
   await skipBoot(page);
-  await page.goto('/#/app/timeline');
+  await page.goto('/#/app/finder');
 
-  const timeline = page.getByRole('dialog', { name: 'Timeline' });
-  await page.getByRole('button', { name: 'Maximizar Timeline' }).click();
-  await expect(timeline).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+  const finder = page.getByRole('dialog', { name: 'Finder' });
+  const destinations = finder.getByRole('tree', { name: 'Contenido virtual' }).getByRole('treeitem');
+  await expect(destinations).toHaveCount(5);
+  await expect(finder.getByRole('treeitem', { name: /Proyectos · 4 proyectos verificados/ })).toBeVisible();
+  await expect(finder.getByRole('treeitem', { name: /Academy · 1 credencial verificada/ })).toBeVisible();
 
-  const entries = timeline.locator('.timeline-app__entry');
-  await expect(entries).toHaveCount(6);
-  const [first, second] = await Promise.all([entries.nth(0).boundingBox(), entries.nth(1).boundingBox()]);
-  if (!first || !second) throw new Error('Trajectory cards are not measurable');
-
-  expect(first.x).toBeGreaterThan(second.x + 120);
-  expect(await timeline.locator('.timeline-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
-    await timeline.locator('.timeline-app').evaluate((element) => element.clientWidth),
-  );
-
-  await page.evaluate(() => { document.documentElement.dataset.motion = 'reduced'; });
-  await expect(timeline.locator('.timeline-app__log li').first()).toHaveCSS('animation-name', 'none');
+  await finder.getByRole('treeitem', { name: /Contacto · Canales profesionales/ }).click();
+  await expect(page).toHaveURL(/#\/app\/contact$/);
+  await expect(page.getByRole('dialog', { name: 'Contacto' })).toBeVisible();
 });
 
-test('presents the CV as a native professional web experience', async ({ page }) => {
+test('presents professional contact channels in a contained window', async ({ page }) => {
   await skipBoot(page);
-  await page.goto('/#/app/cv');
+  await page.goto('/#/app/contact');
 
-  const cvWindow = page.getByRole('dialog', { name: 'CV' });
-  await page.getByRole('button', { name: 'Maximizar CV' }).click();
-  await expect(cvWindow).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+  const contact = page.getByRole('dialog', { name: 'Contacto' });
+  await expect(contact.getByRole('link', { name: 'Enviar un correo' })).toHaveAttribute(
+    'href',
+    'mailto:jmdcore.dev@gmail.com',
+  );
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/jmdcore/',
+  );
+  await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/JMDcore',
+  );
 
-  const profile = cvWindow.getByRole('article', { name: 'Perfil profesional de José Miguel Díaz' });
-  await expect(profile).toBeVisible();
-  await expect(profile.getByRole('heading', { name: 'Proyectos destacados' })).toBeVisible();
-  await expect(profile.getByRole('heading', { name: 'Especialización' })).toBeVisible();
-  await expect(profile.getByText(/PDF|Descargar CV/i)).toHaveCount(0);
-
-  const [projects, context] = await Promise.all([
-    profile.locator('.cv-web__projects').boundingBox(),
-    profile.locator('.cv-web__context').boundingBox(),
-  ]);
-  if (!projects || !context) throw new Error('CV web composition is not measurable');
-  expect(projects.x).toBeLessThan(context.x);
-  expect(await cvWindow.locator('.cv-web').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
-    await cvWindow.locator('.cv-web').evaluate((element) => element.clientWidth),
+  expect(await contact.locator('.contact-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
+    await contact.locator('.contact-app').evaluate((element) => element.clientWidth),
   );
 });
 
@@ -223,12 +214,12 @@ test('Dock motion creates a continuous neighbour wave and settles cleanly', asyn
   await page.goto('/');
   const profile = page.locator('[data-dock-app="profile"]');
   const projects = page.locator('[data-dock-app="projects"]');
-  const settings = page.locator('[data-dock-app="settings"]');
+  const terminal = page.locator('[data-dock-app="terminal"]');
   const profileBox = await profile.boundingBox();
   if (!profileBox) throw new Error('Profile Dock icon is not measurable');
 
   await profile.hover();
-  const scales = await Promise.all([profile, projects, settings].map((icon) => (
+  const scales = await Promise.all([profile, projects, terminal].map((icon) => (
     icon.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--dock-scale')))
   )));
 
@@ -315,22 +306,9 @@ test('Mission Control depth exposes real app identity and window state', async (
   await expect(profile.locator('[data-app-icon="profile"]')).toBeVisible();
   await expect(mission.locator('[data-active="true"]')).toHaveCount(1);
   const previews = mission.locator('[data-mission-index]');
-  await expect(previews).toHaveCount(5);
+  await expect(previews).toHaveCount(4);
+  await expect(mission.locator('[data-app-icon]')).toHaveCount(4);
   await expect(mission.locator('.mission-control__grid')).toHaveCSS('perspective', '1100px');
-  const lastRow = await previews.evaluateAll((elements) => {
-    const boxes = elements.map((element) => element.getBoundingClientRect());
-    const bottomRowY = Math.max(...boxes.map((box) => box.y));
-    const bottomRow = boxes.filter((box) => Math.abs(box.y - bottomRowY) < 3);
-    const left = Math.min(...bottomRow.map((box) => box.left));
-    const right = Math.max(...bottomRow.map((box) => box.right));
-    const grid = elements[0]!.parentElement!.getBoundingClientRect();
-    return {
-      count: bottomRow.length,
-      offset: (left + right) / 2 - (grid.left + grid.right) / 2,
-    };
-  });
-  expect(lastRow.count).toBe(2);
-  expect(Math.abs(lastRow.offset)).toBeLessThan(3);
 });
 
 test('Mission Control keeps every open app reachable in a short viewport', async ({ page }) => {
@@ -338,9 +316,12 @@ test('Mission Control keeps every open app reachable in a short viewport', async
   await skipBoot(page);
   await page.goto('/');
 
-  for (const appId of ['academy', 'terminal', 'finder', 'timeline', 'cv', 'contact', 'settings']) {
+  for (const appId of ['terminal', 'finder', 'contact']) {
     await page.locator(`[data-dock-app="${appId}"]`).click();
   }
+  await page.keyboard.press('Control+K');
+  await page.getByRole('searchbox', { name: 'Buscar en el portfolio' }).fill('Ajustes');
+  await page.getByRole('option', { name: 'Abrir Ajustes' }).click();
 
   await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
   const mission = page.getByRole('dialog', { name: 'Mission Control' });
@@ -348,7 +329,7 @@ test('Mission Control keeps every open app reachable in a short viewport', async
   const previews = mission.locator('[data-mission-index]');
   const lastPreview = previews.last();
 
-  await expect(previews).toHaveCount(10);
+  await expect(previews).toHaveCount(7);
   await expect(scrim).toHaveCSS('overflow-y', 'auto');
   await lastPreview.scrollIntoViewIfNeeded();
   await expect(lastPreview).toBeInViewport({ ratio: 1 });

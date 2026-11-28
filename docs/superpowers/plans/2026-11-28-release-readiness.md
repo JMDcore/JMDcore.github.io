@@ -56,10 +56,10 @@
 - Consumes: `APP_REGISTRY`, current Dock order, Finder, Spotlight, Mission Control.
 - Produces: E2E coverage for seven current apps with no Timeline/CV or docked Settings assumptions.
 
-- [ ] Update failing expectations to current controls and exact app counts.
-- [ ] Remove retired-app scenarios and replace them with Finder/current-app coverage where equivalent behavior still matters.
-- [ ] Run the complete E2E suite and classify any remaining failures as implementation defects.
-- [ ] Fix only current-scope defects, rerun E2E, and commit.
+- [x] Update failing expectations to current controls and exact app counts.
+- [x] Remove retired-app scenarios and replace them with Finder/current-app coverage where equivalent behavior still matters.
+- [x] Run the complete E2E suite and classify any remaining failures as implementation defects.
+- [x] Fix only current-scope defects, rerun E2E, and commit.
 
 ### Task 3: Make credentials a maintainable verified catalog
 
