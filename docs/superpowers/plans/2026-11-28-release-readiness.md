@@ -125,8 +125,8 @@
 - Consumes: all prior task outputs.
 - Produces: a locally verified release candidate with no deployment.
 
-- [ ] Run `npm test` and require all unit tests to pass.
-- [ ] Run `npm run build` and inspect `dist/` for all public launch assets.
-- [ ] Run `npm run test:e2e` and require all current-scope browser tests to pass.
-- [ ] Run `git diff --check`, inspect working-tree status, and perform a final browser smoke test.
-- [ ] Commit any verification-only fixes and preserve the local feature branch/worktree.
+- [x] Run `npm test` and require all unit tests to pass.
+- [x] Run `npm run build` and inspect `dist/` for all public launch assets.
+- [x] Run `npm run test:e2e` and require all current-scope browser tests to pass.
+- [x] Run `git diff --check`, inspect working-tree status, and perform a final browser smoke test.
+- [x] Commit any verification-only fixes and preserve the local feature branch/worktree.
