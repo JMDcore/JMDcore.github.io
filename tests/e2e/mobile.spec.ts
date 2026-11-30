@@ -49,6 +49,8 @@ test('keeps the credential library focused and contained on mobile', async ({ pa
 
   const academy = page.getByRole('main', { name: 'Aplicación Academy' });
   const badge = academy.getByRole('link', { name: /Verificar Introducción a la IA generativa/ });
+  await expect(academy.getByText('Una colección que sigue creciendo.')).toHaveCount(0);
+  await expect(academy.getByRole('heading', { name: 'Grado en Ingeniería Informática' })).toHaveCount(0);
   await expect(academy.getByRole('region', { name: 'Colección de credenciales' })).toBeVisible();
   await expect(badge).toBeVisible();
   await expect(academy.getByRole('link', { name: 'Abrir verificación' })).toBeVisible();
@@ -56,8 +58,8 @@ test('keeps the credential library focused and contained on mobile', async ({ pa
   const badgeBox = await badge.boundingBox();
   if (!badgeBox) throw new Error('Credential badge is not measurable');
 
-  expect(badgeBox.width).toBeGreaterThanOrEqual(94);
-  expect(badgeBox.width).toBeLessThanOrEqual(116);
+  expect(badgeBox.width).toBeGreaterThanOrEqual(120);
+  expect(badgeBox.width).toBeLessThanOrEqual(144);
   expect(await academy.locator('.academy-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await academy.locator('.academy-app').evaluate((element) => element.clientWidth),
   );

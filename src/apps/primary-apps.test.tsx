@@ -261,10 +261,12 @@ describe('primary portfolio apps', () => {
     expect(screen.getByText(identity)).toBeInTheDocument();
   });
 
-  it('shows only real academic and verified credential records', () => {
+  it('opens as a credential-only gallery without repeating academic profile content', () => {
     render(<AcademyApp />);
 
-    expect(screen.getByRole('heading', { name: 'Grado en Ingeniería Informática' })).toBeInTheDocument();
+    expect(screen.queryByText('Una colección que sigue creciendo.')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Grado en Ingeniería Informática' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Credenciales verificadas' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Introducción a la IA generativa' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Abrir verificación' })).toHaveAttribute(
       'href',

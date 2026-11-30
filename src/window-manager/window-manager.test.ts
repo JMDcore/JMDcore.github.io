@@ -63,7 +63,7 @@ describe('window manager', () => {
       x: 764,
       y: 65,
       width: 1025,
-      height: 547,
+      height: 670,
     });
   });
 

@@ -45,7 +45,7 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     id: 'academy',
     label: 'Academy',
     icon: 'graduation-cap',
-    defaultSize: { width: 820, height: 620 },
+    defaultSize: { width: 820, height: 670 },
     minSize: { width: 460, height: 380 },
     mobilePriority: 5,
   },

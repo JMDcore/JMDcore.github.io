@@ -38,7 +38,11 @@ test('stages the initial windows as a deliberate editorial composition', async (
 
   expect(profileBox).toMatchObject({ x: 42, y: 52, width: 981, height: 710 });
   expect(projectsBox).toMatchObject({ x: 593, y: 182, width: 850, height: 648 });
-  expect(academyBox).toMatchObject({ x: 764, y: 95, width: 1025, height: 547 });
+  expect(academyBox).toMatchObject({ x: 764, y: 95, width: 1025, height: 670 });
+  const academyContent = academy.locator('.window-frame__content');
+  expect(await academyContent.evaluate((element) => element.scrollHeight)).toBeLessThanOrEqual(
+    await academyContent.evaluate((element) => element.clientHeight),
+  );
   await expect(profile).toHaveClass(/window-frame--active/);
   await expect(page.getByRole('dialog', { name: 'Monitor del sistema' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -46,28 +50,68 @@ test('stages the initial windows as a deliberate editorial composition', async (
   );
 });
 
-test('presents the verified credential as a centered Cover Flow object', async ({ page }) => {
+test('opens Academy directly as a prominent credential gallery', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/#/app/academy');
 
   const academy = page.getByRole('dialog', { name: 'Academy' });
   await page.getByRole('button', { name: 'Maximizar Academy' }).click();
-  await expect(academy).not.toHaveAttribute('data-window-geometry-transition', 'true', { timeout: 2_000 });
+  await expect(academy).toHaveClass(/window-frame--maximized/);
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  await expect.poll(async () => (await academy.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(
+    viewportWidth - 26,
+  );
 
+  const vault = academy.locator('.credential-vault');
   const cover = academy.locator('.credential-cover[data-selected="true"]');
   const badge = academy.getByRole('link', { name: /Verificar Introducción a la IA generativa/ });
   await expect(cover).toBeVisible();
   await expect(badge).toBeVisible();
+  await expect.poll(async () => (await badge.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(132);
 
-  const [coverBox, badgeBox] = await Promise.all([cover.boundingBox(), badge.boundingBox()]);
-  if (!coverBox || !badgeBox) throw new Error('Credential cover is not measurable');
+  const [academyBox, vaultBox, coverBox, badgeBox] = await Promise.all([
+    academy.boundingBox(),
+    vault.boundingBox(),
+    cover.boundingBox(),
+    badge.boundingBox(),
+  ]);
+  if (!academyBox || !vaultBox || !coverBox || !badgeBox) {
+    throw new Error('Credential gallery is not measurable');
+  }
 
-  expect(badgeBox.width).toBeGreaterThanOrEqual(100);
-  expect(badgeBox.width).toBeLessThanOrEqual(124);
+  expect(vaultBox.y - academyBox.y).toBeLessThan(130);
+  expect(badgeBox.width).toBeLessThanOrEqual(156);
   expect(Math.abs((badgeBox.x + badgeBox.width / 2) - (coverBox.x + coverBox.width / 2))).toBeLessThan(3);
   expect(await academy.locator('.academy-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await academy.locator('.academy-app').evaluate((element) => element.clientWidth),
   );
+});
+
+test('uses the wheel for credentials without scrolling a compact Academy window', async ({ page }) => {
+  await skipBoot(page);
+  await page.setViewportSize({ width: 1000, height: 620 });
+  await page.goto('/#/app/academy');
+
+  const academy = page.getByRole('dialog', { name: 'Academy' });
+  const content = academy.locator('.window-frame__content');
+  const carousel = academy.getByRole('region', { name: 'Colección de credenciales' });
+  const scrollState = await content.evaluate((element) => ({
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+  }));
+  expect(scrollState.scrollHeight).toBeGreaterThan(scrollState.clientHeight);
+
+  await content.evaluate((element) => { element.scrollTop = 0; });
+  const carouselBox = await carousel.boundingBox();
+  if (!carouselBox) throw new Error('Credential carousel is not measurable');
+  await page.mouse.move(
+    carouselBox.x + carouselBox.width / 2,
+    carouselBox.y + carouselBox.height / 2,
+  );
+  await page.mouse.wheel(0, 260);
+
+  await expect(academy.getByText('MUESTRA VISUAL · NO ES UNA CREDENCIAL REAL')).toBeVisible();
+  expect(await content.evaluate((element) => element.scrollTop)).toBe(0);
 });
 
 test('opens the current portfolio destinations from Finder', async ({ page }) => {

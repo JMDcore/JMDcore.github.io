@@ -2,32 +2,120 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  GraduationCap,
 } from 'lucide-react';
 import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
-  type WheelEvent,
+  useEffect,
   useRef,
   useState,
 } from 'react';
 import { portfolioContent } from '../../content/portfolio';
+import type { Credential } from '../../content/types';
 
 const DRAG_THRESHOLD = 34;
 const WHEEL_INTERVAL = 280;
+
+type ExhibitCredential = Credential & {
+  preview?: boolean;
+  mark?: string;
+  accent?: string;
+};
+
+const previewCredentials: ExhibitCredential[] = [
+  {
+    id: 'preview-google-cloud',
+    title: 'AI Engineering',
+    issuer: 'Google Cloud',
+    area: 'IA aplicada',
+    status: 'Vista previa',
+    description: 'Muestra temporal para visualizar una futura credencial de inteligencia artificial.',
+    completedAt: 'Demo',
+    image: '',
+    imageAlt: '',
+    verificationUrl: '',
+    preview: true,
+    mark: 'GC',
+    accent: '#4285f4',
+  },
+  {
+    id: 'preview-cisco',
+    title: 'Networking Essentials',
+    issuer: 'Cisco Networking Academy',
+    area: 'Redes y seguridad',
+    status: 'Vista previa',
+    description: 'Muestra temporal para comprobar cómo convivirán credenciales con títulos más largos.',
+    completedAt: 'Demo',
+    image: '',
+    imageAlt: '',
+    verificationUrl: '',
+    preview: true,
+    mark: 'CISCO',
+    accent: '#00a0d2',
+  },
+  {
+    id: 'preview-codesignal',
+    title: 'General Coding Framework',
+    issuer: 'CodeSignal',
+    area: 'Evaluación técnica',
+    status: 'Vista previa',
+    description: 'Muestra temporal de una acreditación técnica centrada en resolución de problemas.',
+    completedAt: 'Demo',
+    image: '',
+    imageAlt: '',
+    verificationUrl: '',
+    preview: true,
+    mark: 'CS',
+    accent: '#7c4dff',
+  },
+  {
+    id: 'preview-deeplearning-ai',
+    title: 'Generative AI Systems',
+    issuer: 'DeepLearning.AI',
+    area: 'Modelos generativos',
+    status: 'Vista previa',
+    description: 'Muestra temporal para explorar una colección con diferentes colores y emisores.',
+    completedAt: 'Demo',
+    image: '',
+    imageAlt: '',
+    verificationUrl: '',
+    preview: true,
+    mark: 'DL',
+    accent: '#ff4f64',
+  },
+  {
+    id: 'preview-microsoft-learn',
+    title: 'Cloud Automation',
+    issuer: 'Microsoft Learn',
+    area: 'Cloud y automatización',
+    status: 'Vista previa',
+    description: 'Muestra temporal del aspecto que tendrá una biblioteca de credenciales más extensa.',
+    completedAt: 'Demo',
+    image: '',
+    imageAlt: '',
+    verificationUrl: '',
+    preview: true,
+    mark: 'ML',
+    accent: '#00a4ef',
+  },
+];
 
 function paddedIndex(value: number) {
   return value.toString().padStart(2, '0');
 }
 
 export function AcademyApp() {
-  const credentials = portfolioContent.credentials;
+  const credentials: ExhibitCredential[] = import.meta.env.MODE === 'development'
+    ? [...portfolioContent.credentials, ...previewCredentials]
+    : portfolioContent.credentials;
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
   const pointerStartX = useRef<number | null>(null);
   const lastWheelAt = useRef(0);
   const hasMultipleCredentials = credentials.length > 1;
   const selectedCredential = credentials[selectedIndex] ?? credentials[0];
+  const previewCount = credentials.filter((credential) => credential.preview).length;
 
   const selectCredential = (index: number) => {
     setSelectedIndex(Math.max(0, Math.min(credentials.length - 1, index)));
@@ -38,6 +126,31 @@ export function AcademyApp() {
       Math.max(0, Math.min(credentials.length - 1, current + delta)),
     );
   };
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel || !hasMultipleCredentials) return undefined;
+
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.deltaY;
+      if (Math.abs(delta) < 8) return;
+
+      const now = Date.now();
+      if (now - lastWheelAt.current < WHEEL_INTERVAL) return;
+
+      lastWheelAt.current = now;
+      setSelectedIndex((current) => Math.max(
+        0,
+        Math.min(credentials.length - 1, current + (delta > 0 ? 1 : -1)),
+      ));
+    };
+
+    carousel.addEventListener('wheel', handleWheel, { passive: false });
+    return () => carousel.removeEventListener('wheel', handleWheel);
+  }, [credentials.length, hasMultipleCredentials]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!hasMultipleCredentials) return;
@@ -60,20 +173,6 @@ export function AcademyApp() {
     }
   };
 
-  const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (!hasMultipleCredentials) return;
-
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (Math.abs(delta) < 8) return;
-
-    event.preventDefault();
-    const now = Date.now();
-    if (now - lastWheelAt.current < WHEEL_INTERVAL) return;
-
-    lastWheelAt.current = now;
-    moveSelection(delta > 0 ? 1 : -1);
-  };
-
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!hasMultipleCredentials) return;
     if (event.target instanceof Element && event.target.closest('a, button')) return;
@@ -93,41 +192,29 @@ export function AcademyApp() {
 
   return (
     <article className="os-app academy-app">
-      <header className="academy-app__header" role="group">
-        <p className="app-eyebrow">FORMACIÓN</p>
-        <h1>Una colección que sigue creciendo.</h1>
-        <p>
-          Cursos y credenciales incorporados únicamente cuando existe una fuente pública que los
-          acredita.
-        </p>
-      </header>
-
-      <section className="education-record">
-        <div className="education-record__icon"><GraduationCap size={26} /></div>
-        <div>
-          <small>Formación académica · Actualidad</small>
-          <h2>Grado en Ingeniería Informática</h2>
-          <p>{portfolioContent.profile.university} · fase final de la carrera.</p>
-        </div>
-        <span className="status-pill">En curso</span>
-      </section>
-
       <section className="credential-vault" aria-labelledby="credentials-title">
         <div className="credential-vault__heading">
           <div>
-            <p className="app-eyebrow">ARCHIVO DE CREDENCIALES</p>
-            <h2 id="credentials-title">Credenciales verificadas</h2>
+            <p className="app-eyebrow">
+              {previewCount > 0 ? 'ACADEMY · PREVISUALIZACIÓN LOCAL' : 'ACADEMY · ARCHIVO VERIFICADO'}
+            </p>
+            <h2 id="credentials-title">
+              {previewCount > 0 ? 'Expositor de credenciales' : 'Credenciales verificadas'}
+            </h2>
           </div>
-          <span>{paddedIndex(credentials.length)}</span>
+          <span aria-label={`${credentials.length} piezas en el expositor`}>
+            <strong>{paddedIndex(credentials.length)}</strong>
+            <small>{previewCount > 0 ? `01 real · ${paddedIndex(previewCount)} demo` : 'credenciales'}</small>
+          </span>
         </div>
 
         <div
+          ref={carouselRef}
           className="credential-carousel"
           role="region"
           aria-label="Colección de credenciales"
           tabIndex={hasMultipleCredentials ? 0 : undefined}
           onKeyDown={handleKeyDown}
-          onWheel={handleWheel}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={() => { pointerStartX.current = null; }}
@@ -135,7 +222,10 @@ export function AcademyApp() {
           <div className="credential-carousel__track">
             {credentials.map((credential, index) => {
               const offset = index - selectedIndex;
-              const cardStyle = { '--credential-offset': offset } as CSSProperties;
+              const cardStyle = {
+                '--credential-offset': offset,
+                '--credential-accent': credential.accent ?? '#4d83d6',
+              } as CSSProperties;
 
               return (
                 <article
@@ -155,17 +245,27 @@ export function AcademyApp() {
                   )}
                   <div className="credential-cover__issuer">
                     <span>{credential.issuer.toUpperCase()}</span>
-                    <i aria-hidden="true" />
+                    <i aria-hidden="true">{credential.preview ? 'DEMO' : ''}</i>
                   </div>
-                  <a
-                    className="credential-cover__badge"
-                    href={credential.verificationUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Verificar ${credential.title}`}
-                  >
-                    <img src={credential.image} alt={credential.imageAlt} />
-                  </a>
+                  {credential.preview ? (
+                    <span
+                      className="credential-cover__badge credential-cover__badge--preview"
+                      aria-label={`${credential.title}, muestra visual`}
+                    >
+                      <strong>{credential.mark}</strong>
+                      <small>DEMO</small>
+                    </span>
+                  ) : (
+                    <a
+                      className="credential-cover__badge"
+                      href={credential.verificationUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Verificar ${credential.title}`}
+                    >
+                      <img src={credential.image} alt={credential.imageAlt} />
+                    </a>
+                  )}
                   <div className="credential-cover__body">
                     <strong>{credential.title}</strong>
                     <small>{credential.area}</small>
@@ -221,7 +321,11 @@ export function AcademyApp() {
           aria-live="polite"
         >
           <div className="credential-detail__copy">
-            <span className="credential-detail__status">● CREDENCIAL VERIFICADA</span>
+            <span className="credential-detail__status">
+              {selectedCredential.preview
+                ? 'MUESTRA VISUAL · NO ES UNA CREDENCIAL REAL'
+                : 'CREDENCIAL VERIFICADA'}
+            </span>
             <h2>{selectedCredential.title}</h2>
             <p>{selectedCredential.description}</p>
             <dl className="credential-detail__meta">
@@ -230,14 +334,20 @@ export function AcademyApp() {
               <div><dt>Fecha</dt><dd>{selectedCredential.completedAt}</dd></div>
             </dl>
           </div>
-          <a
-            className="credential-detail__action"
-            href={selectedCredential.verificationUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Abrir verificación <ExternalLink size={14} />
-          </a>
+          {selectedCredential.preview ? (
+            <span className="credential-detail__action credential-detail__action--preview">
+              Solo demostración
+            </span>
+          ) : (
+            <a
+              className="credential-detail__action"
+              href={selectedCredential.verificationUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Abrir verificación <ExternalLink size={14} />
+            </a>
+          )}
         </section>
       </section>
     </article>
