@@ -7,6 +7,7 @@ import profilePhoto from '../../assets/jose-miguel-diaz-profile.png';
 import { APP_REGISTRY, type AppId } from '../../apps/registry';
 import { portfolioContent } from '../../content/portfolio';
 import { AppIcon } from '../../design-system/AppIcon';
+import { BrandMark } from '../../design-system/BrandMark';
 
 const orderedApps = (Object.keys(APP_REGISTRY) as AppId[]).sort(
   (left, right) => APP_REGISTRY[left].mobilePriority - APP_REGISTRY[right].mobilePriority,
@@ -38,7 +39,10 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
           alt="Fotografía de José Miguel Díaz"
         />
         <div>
-          <span>JMDCore OS</span>
+          <div className="mobile-home__brand">
+            <BrandMark variant="symbol" />
+            <span>JMDCore OS</span>
+          </div>
           <h1>{portfolioContent.profile.name}</h1>
           <p>{portfolioContent.profile.role}</p>
         </div>

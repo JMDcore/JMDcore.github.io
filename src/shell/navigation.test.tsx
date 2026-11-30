@@ -77,10 +77,10 @@ describe('advanced desktop navigation', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Mostrar Mission Control' })[0]);
 
     expect(screen.getByRole('dialog', { name: 'Mission Control' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Restaurar Perfil' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Activar Proyectos' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Restaurar Perfil/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Activar Proyectos/ })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Restaurar Perfil' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Restaurar Perfil/ }));
 
     expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Mission Control' })).not.toBeInTheDocument();

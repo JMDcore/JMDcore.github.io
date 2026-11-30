@@ -32,7 +32,6 @@ export function MissionControl({ windows, focusedWindowId, onClose, onSelect }: 
               <button
                 type="button"
                 className="mission-control__window glass-surface"
-                aria-label={`${action} ${app.label}`}
                 data-mission-index={index}
                 data-active={active.toString()}
                 data-minimized={window.minimized.toString()}
@@ -40,7 +39,8 @@ export function MissionControl({ windows, focusedWindowId, onClose, onSelect }: 
                 onClick={() => onSelect(window)}
                 style={{ '--mission-index': index } as CSSProperties}
               >
-                <span className="mission-control__chrome" aria-hidden="true">
+                <span className="mission-control__action">{action} </span>
+                <span className="mission-control__chrome">
                   <i /><i /><i />
                   <small>{app.label}</small>
                 </span>
@@ -57,7 +57,7 @@ export function MissionControl({ windows, focusedWindowId, onClose, onSelect }: 
                       <small>{window.minimized ? 'Minimizada · lista para restaurar' : 'Disponible en el escritorio'}</small>
                     </span>
                   </span>
-                  <span className="mission-control__state" aria-hidden="true">
+                  <span className="mission-control__state">
                     {active ? 'EN PRIMER PLANO' : window.minimized ? 'EN EL DOCK' : `NIVEL ${window.zIndex}`}
                   </span>
                 </span>

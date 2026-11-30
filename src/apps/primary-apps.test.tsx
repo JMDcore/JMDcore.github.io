@@ -302,14 +302,23 @@ describe('primary portfolio apps', () => {
     expect(within(detail).getByText('Google Skills')).toBeInTheDocument();
   });
 
-  it('presents one credential without redundant carousel navigation', () => {
+  it('navigates between the verified credentials in the carousel', () => {
     render(<AcademyApp />);
 
     expect(
       screen.getByRole('region', { name: 'Colección de credenciales' }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Credencial anterior' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Credencial siguiente' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Credencial anterior' })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Credencial siguiente' }));
+
+    expect(
+      screen.getByRole('heading', { name: 'Introduction to Large Language Models' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Abrir verificación' })).toHaveAttribute(
+      'href',
+      'https://www.skills.google/public_profiles/7896d425-4780-4117-afa5-4f4d4fb59654/badges/30030278',
+    );
   });
 
   it('uses direct secure contact links without a backend form', () => {

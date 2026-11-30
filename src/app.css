@@ -228,6 +228,7 @@
 .mission-control__window:focus-visible { transform: translateY(-10px) translateZ(28px) rotateX(1deg) scale(1.025); outline: 3px solid rgb(172 222 255 / 0.86); box-shadow: 0 34px 90px rgb(8 24 48 / 0.4); }
 .mission-control__window[data-active='true'] { border-color: rgb(202 235 255 / 0.94); box-shadow: 0 28px 82px rgb(34 104 170 / 0.38), inset 0 0 0 1px rgb(255 255 255 / 0.48); }
 .mission-control__window[data-minimized='true'] { opacity: 0.78; filter: saturate(0.72); }
+.mission-control__action { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .mission-control__chrome { display: flex; gap: 5px; align-items: center; height: 31px; padding: 0 10px; border-bottom: 1px solid rgb(31 55 85 / 0.1); background: rgb(224 234 245 / 0.86); }
 .mission-control__chrome i { width: 7px; height: 7px; border-radius: 50%; background: #ff6157; }
 .mission-control__chrome i:nth-child(2) { background: #ffbd2e; }
@@ -578,10 +579,58 @@ textarea {
   gap: 13px;
 }
 
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  color: #f3f6fb;
+}
+
+.brand-mark--symbol {
+  width: 1em;
+  height: 1em;
+}
+
+.brand-mark--wordmark {
+  width: 12rem;
+  height: auto;
+  overflow: visible;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.brand-mark__jmd {
+  fill: #f3f6fb;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -4px;
+}
+
+.brand-mark__separator {
+  fill: #6e7f96;
+  font-size: 42px;
+}
+
+.brand-mark__core-text {
+  fill: #63d8a3;
+  font-size: 37px;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.brand-mark__call {
+  fill: #e6edf5;
+  font-size: 37px;
+}
+
 .top-bar__mark {
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: -0.11em;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+}
+
+.top-bar__mark .brand-mark {
+  width: 17px;
+  height: 17px;
 }
 
 .top-bar__group strong {
@@ -4088,7 +4137,9 @@ html[data-transparency='reduced'] .mobile-app-view__bar {
 
 .mobile-home__header { position: relative; z-index: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 13px; }
 .mobile-home__header > div { display: grid; min-width: 0; gap: 2px; }
-.mobile-home__header span:first-child { color: #637d9d; font-size: 0.68rem; font-weight: 780; letter-spacing: 0.1em; text-transform: uppercase; }
+.mobile-home__brand { display: flex; align-items: center; gap: 7px; color: #637d9d; }
+.mobile-home__brand .brand-mark { width: 34px; height: 34px; margin: -5px 0; }
+.mobile-home__brand span { font-size: 0.68rem; font-weight: 780; letter-spacing: 0.1em; text-transform: uppercase; }
 .mobile-home__header h1 { margin: 0; color: #172d49; font-size: 1.28rem; letter-spacing: -0.035em; }
 .mobile-home__header p { margin: 1px 0 0; overflow: hidden; color: #627790; font-size: 0.76rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
 .mobile-home__portrait { width: 56px; height: 56px; border: 2px solid rgb(255 255 255 / 0.88); border-radius: 19px; object-fit: cover; object-position: center 20%; box-shadow: 0 12px 28px rgb(54 78 119 / 0.2), inset 0 1px rgb(255 255 255 / 0.5); }
@@ -4401,18 +4452,10 @@ button.mobile-widget { cursor: pointer; }
 }
 
 .boot-screen__mark {
-  display: grid;
-  width: 72px;
-  height: 72px;
+  width: 76px;
+  height: 76px;
   margin: 0 auto 20px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 22px;
-  background: linear-gradient(145deg, #71c8ff, #7465ed 56%, #da78d9);
-  box-shadow: 0 18px 46px rgba(76, 70, 176, 0.42);
-  font-size: 1.1rem;
-  font-weight: 850;
-  letter-spacing: -0.1em;
+  filter: drop-shadow(0 18px 30px rgba(30, 110, 93, 0.32));
 }
 
 .boot-screen p {

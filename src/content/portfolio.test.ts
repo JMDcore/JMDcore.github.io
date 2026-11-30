@@ -55,8 +55,8 @@ describe('portfolioContent', () => {
     ]);
   });
 
-  it('publishes the real Google Skills credential with its official presentation data', () => {
-    expect(portfolioContent.credentials).toHaveLength(1);
+  it('publishes the real Google Skills credentials with their official presentation data', () => {
+    expect(portfolioContent.credentials).toHaveLength(2);
     expect(portfolioContent.credentials[0]).toMatchObject({
       id: 'google-generative-ai-intro',
       description:
@@ -68,6 +68,21 @@ describe('portfolioContent', () => {
       /google-generative-ai-intro\.png$/,
     );
     expect(portfolioContent.credentials[0].verificationUrl).toContain('skills.google');
+
+    expect(portfolioContent.credentials[1]).toMatchObject({
+      id: 'google-large-language-models',
+      title: 'Introduction to Large Language Models',
+      issuer: 'Google Skills',
+      area: 'Modelos de lenguaje',
+      status: 'Verificada',
+      completedAt: '30 nov 2026',
+      imageAlt: 'Distintivo de Introduction to Large Language Models de Google Skills',
+      verificationUrl:
+        'https://www.skills.google/public_profiles/7896d425-4780-4117-afa5-4f4d4fb59654/badges/30030278',
+    });
+    expect(portfolioContent.credentials[1].image).toMatch(
+      /google-large-language-models\.png$/,
+    );
   });
 
   it('connects every real project and credential to one verified trajectory milestone', () => {
@@ -78,11 +93,12 @@ describe('portfolioContent', () => {
     expect(new Set(projectEntries.map(({ projectId }) => projectId)).size).toBe(projectIds.length);
     expect(projectEntries.every(({ evidence }) => evidence.length > 0)).toBe(true);
 
-    const credential = portfolioContent.credentials[0];
-    expect(portfolioContent.timeline.find(({ id }) => id === credential.id)).toMatchObject({
-      kind: 'credential',
-      verificationUrl: credential.verificationUrl,
-    });
+    for (const credential of portfolioContent.credentials) {
+      expect(portfolioContent.timeline.find(({ id }) => id === credential.id)).toMatchObject({
+        kind: 'credential',
+        verificationUrl: credential.verificationUrl,
+      });
+    }
   });
 
   it('contains no blank required fields in public records', () => {

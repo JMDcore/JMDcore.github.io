@@ -12,19 +12,25 @@ await mkdir(publicDirectory, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  await page.goto(pathToFileURL(path.join(publicDirectory, 'jmdcore-social-card.svg')).href);
-  await page.screenshot({
-    path: path.join(publicDirectory, 'jmdcore-social-card.png'),
-    clip: { x: 0, y: 0, width: 1200, height: 630 },
-  });
+  async function renderSvg(source, output, width, height) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto(pathToFileURL(path.join(publicDirectory, source)).href);
+    await page.locator('svg').evaluate((svg, dimensions) => {
+      svg.setAttribute('width', String(dimensions.width));
+      svg.setAttribute('height', String(dimensions.height));
+      svg.style.display = 'block';
+    }, { width, height });
+    await page.screenshot({
+      path: path.join(publicDirectory, output),
+      clip: { x: 0, y: 0, width, height },
+    });
+    await page.close();
+  }
 
-  const iconPage = await browser.newPage({ viewport: { width: 180, height: 180 } });
-  await iconPage.goto(pathToFileURL(path.join(publicDirectory, 'apple-touch-icon.svg')).href);
-  await iconPage.screenshot({
-    path: path.join(publicDirectory, 'apple-touch-icon.png'),
-    clip: { x: 0, y: 0, width: 180, height: 180 },
-  });
+  await renderSvg('jmdcore-social-card.svg', 'jmdcore-social-card.png', 1200, 630);
+  await renderSvg('apple-touch-icon.svg', 'apple-touch-icon.png', 180, 180);
+  await renderSvg('apple-touch-icon.svg', 'app-icon-192.png', 192, 192);
+  await renderSvg('apple-touch-icon.svg', 'app-icon-512.png', 512, 512);
 } finally {
   await browser.close();
 }

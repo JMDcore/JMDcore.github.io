@@ -202,6 +202,17 @@ export const portfolioContent: PortfolioContent = {
       projectId: 'changelens',
     },
     {
+      id: 'google-large-language-models',
+      date: '30 nov 2026',
+      sortOrder: 20261130,
+      title: 'Introduction to Large Language Models',
+      description: 'Credencial verificada de Google Skills sobre modelos de lenguaje grandes.',
+      evidence: 'Google Skills · verificación pública',
+      kind: 'credential',
+      verificationUrl:
+        'https://www.skills.google/public_profiles/7896d425-4780-4117-afa5-4f4d4fb59654/badges/30030278',
+    },
+    {
       id: 'google-generative-ai-intro',
       date: '14 jul 2026',
       sortOrder: 20260714,

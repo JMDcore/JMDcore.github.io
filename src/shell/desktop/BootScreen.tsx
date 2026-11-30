@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BrandMark } from '../../design-system/BrandMark';
 
 interface BootScreenProps {
   onComplete(): void;
@@ -12,9 +13,7 @@ export function BootScreen({ onComplete }: BootScreenProps) {
 
   return (
     <div className="boot-screen" role="status" aria-live="polite">
-      <div className="boot-screen__mark" aria-hidden="true">
-        JM
-      </div>
+      <BrandMark variant="symbol" className="boot-screen__mark" />
       <p>Iniciando JMDCore OS</p>
       <div className="boot-screen__progress" aria-hidden="true">
         <span />

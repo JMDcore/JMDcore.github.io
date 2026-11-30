@@ -41,9 +41,11 @@ describe('adaptive mobile home', () => {
   });
 
   it('renders profile and system widgets, seven apps and a priority dock', () => {
-    render(<PortfolioRouter><MobileShell /></PortfolioRouter>);
+    const { container } = render(<PortfolioRouter><MobileShell /></PortfolioRouter>);
 
     expect(screen.getByRole('img', { name: 'Fotografía de José Miguel Díaz' })).toBeInTheDocument();
+    expect(container.querySelector('.mobile-home__header [data-brand-mark="symbol"]')).toBeInTheDocument();
+    expect(screen.getByText('JMDCore OS')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
     expect(screen.getByText('Ingeniería Informática · IA aplicada · Automatización')).toBeInTheDocument();
     expect(screen.getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
