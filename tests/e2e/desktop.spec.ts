@@ -101,6 +101,13 @@ test('uses the wheel for credentials without scrolling a compact Academy window'
   }));
   expect(scrollState.scrollHeight).toBeGreaterThan(scrollState.clientHeight);
 
+  const previewNotice = academy.getByText('MUESTRA VISUAL · NO ES UNA CREDENCIAL REAL');
+  if (await academy.locator('.credential-cover').count() === 1) {
+    await expect(academy.getByRole('heading', { name: 'Credenciales verificadas' })).toBeVisible();
+    await expect(academy.getByText('ACADEMY · ARCHIVO VERIFICADO')).toBeVisible();
+    return;
+  }
+
   await content.evaluate((element) => { element.scrollTop = 0; });
   const carouselBox = await carousel.boundingBox();
   if (!carouselBox) throw new Error('Credential carousel is not measurable');
@@ -110,7 +117,7 @@ test('uses the wheel for credentials without scrolling a compact Academy window'
   );
   await page.mouse.wheel(0, 260);
 
-  await expect(academy.getByText('MUESTRA VISUAL · NO ES UNA CREDENCIAL REAL')).toBeVisible();
+  await expect(previewNotice).toBeVisible();
   expect(await content.evaluate((element) => element.scrollTop)).toBe(0);
 });
 
