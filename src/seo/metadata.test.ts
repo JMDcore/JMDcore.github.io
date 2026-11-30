@@ -51,12 +51,26 @@ describe('production metadata', () => {
   });
 
   it('ships crawl files, install identity and a 1200 by 630 social image', async () => {
-    const [robots, sitemap, manifest, socialImage, touchIcon] = await Promise.all([
+    const [
+      robots,
+      sitemap,
+      manifest,
+      socialImage,
+      socialSvg,
+      touchIcon,
+      appIcon192,
+      appIcon512,
+      favicon,
+    ] = await Promise.all([
       readFile(publicPath('robots.txt'), 'utf8'),
       readFile(publicPath('sitemap.xml'), 'utf8'),
       readFile(publicPath('site.webmanifest'), 'utf8'),
       readFile(publicPath('jmdcore-social-card.png')),
+      readFile(publicPath('jmdcore-social-card.svg'), 'utf8'),
       readFile(publicPath('apple-touch-icon.png')),
+      readFile(publicPath('app-icon-192.png')),
+      readFile(publicPath('app-icon-512.png')),
+      readFile(publicPath('favicon.svg'), 'utf8'),
     ]);
 
     expect(robots).toContain('Sitemap: https://jmdcore.com/sitemap.xml');
@@ -65,6 +79,10 @@ describe('production metadata', () => {
       name: 'JMDCore OS',
       lang: 'es',
       start_url: '/',
+      icons: expect.arrayContaining([
+        expect.objectContaining({ src: '/app-icon-192.png', sizes: '192x192' }),
+        expect.objectContaining({ src: '/app-icon-512.png', sizes: '512x512' }),
+      ]),
     });
     expect(socialImage.subarray(1, 4).toString('ascii')).toBe('PNG');
     expect(socialImage.readUInt32BE(16)).toBe(1200);
@@ -72,8 +90,13 @@ describe('production metadata', () => {
     expect(touchIcon.subarray(1, 4).toString('ascii')).toBe('PNG');
     expect(touchIcon.readUInt32BE(16)).toBe(180);
     expect(touchIcon.readUInt32BE(20)).toBe(180);
+    expect(appIcon192.readUInt32BE(16)).toBe(192);
+    expect(appIcon192.readUInt32BE(20)).toBe(192);
+    expect(appIcon512.readUInt32BE(16)).toBe(512);
+    expect(appIcon512.readUInt32BE(20)).toBe(512);
+    expect(favicon).toContain('data-brand="execution-core"');
+    expect(socialSvg).toContain('jmd.core()');
 
-    await expect(readFile(publicPath('favicon.svg'), 'utf8')).resolves.toContain('<svg');
     await expect(readFile(publicPath('apple-touch-icon.svg'), 'utf8')).resolves.toContain('<svg');
   });
 });

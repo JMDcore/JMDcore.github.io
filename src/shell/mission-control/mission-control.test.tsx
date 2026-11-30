@@ -34,8 +34,8 @@ describe('MissionControl', () => {
       />,
     );
 
-    const projects = screen.getByRole('button', { name: 'Activar Proyectos' });
-    const profile = screen.getByRole('button', { name: 'Restaurar Perfil' });
+    const projects = screen.getByRole('button', { name: /^Activar Proyectos/ });
+    const profile = screen.getByRole('button', { name: /^Restaurar Perfil/ });
     expect(projects).toHaveAttribute('data-mission-index', '0');
     expect(projects).toHaveAttribute('data-active', 'true');
     expect(projects.querySelector('[data-app-icon="projects"]')).toBeInTheDocument();

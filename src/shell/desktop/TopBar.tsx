@@ -1,6 +1,7 @@
 import { Activity, Compass, LayoutDashboard, Search, Wifi } from 'lucide-react';
 import type { RefObject } from 'react';
 import { APP_REGISTRY } from '../../apps/registry';
+import { BrandMark } from '../../design-system/BrandMark';
 import type { WindowInstance } from '../../window-manager/types';
 import { DesktopMenuBar } from './DesktopMenuBar';
 
@@ -40,8 +41,8 @@ export function TopBar({
   return (
     <div className="top-bar glass-surface" role="toolbar" aria-label="Barra de menú">
       <div className="top-bar__group">
-        <span className="top-bar__mark" aria-label="JMDCore OS">
-          JM
+        <span className="top-bar__mark">
+          <BrandMark variant="symbol" title="JMDCore OS" />
         </span>
         <strong>{activeLabel}</strong>
         <DesktopMenuBar

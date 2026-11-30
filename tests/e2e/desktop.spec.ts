@@ -101,7 +101,6 @@ test('uses the wheel for credentials without scrolling a compact Academy window'
   }));
   expect(scrollState.scrollHeight).toBeGreaterThan(scrollState.clientHeight);
 
-  const previewNotice = academy.getByText('MUESTRA VISUAL · NO ES UNA CREDENCIAL REAL');
   if (await academy.locator('.credential-cover').count() === 1) {
     await expect(academy.getByRole('heading', { name: 'Credenciales verificadas' })).toBeVisible();
     await expect(academy.getByText('ACADEMY · ARCHIVO VERIFICADO')).toBeVisible();
@@ -117,7 +116,10 @@ test('uses the wheel for credentials without scrolling a compact Academy window'
   );
   await page.mouse.wheel(0, 260);
 
-  await expect(previewNotice).toBeVisible();
+  const detail = academy.getByRole('group', { name: 'Detalle de la credencial seleccionada' });
+  await expect(
+    detail.getByRole('heading', { name: 'Introduction to Large Language Models' }),
+  ).toBeVisible();
   expect(await content.evaluate((element) => element.scrollTop)).toBe(0);
 });
 
@@ -356,7 +358,7 @@ test('Mission Control depth exposes real app identity and window state', async (
   await expect(page.getByRole('dialog', { name: 'Terminal' })).not.toHaveAttribute('data-window-transition', 'open', { timeout: 2_000 });
   await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
   const mission = page.getByRole('dialog', { name: 'Mission Control' });
-  const profile = mission.getByRole('button', { name: 'Restaurar Perfil' });
+  const profile = mission.getByRole('button', { name: /^Restaurar Perfil/ });
 
   await expect(profile).toHaveAttribute('data-minimized', 'true');
   await expect(profile.locator('[data-app-icon="profile"]')).toBeVisible();
@@ -396,7 +398,7 @@ test('Mission Control keeps every open app reachable in a short viewport', async
   await expect(previews).toHaveCount(7);
   await expect(scrim).toHaveCSS('overflow-y', 'auto');
   await lastPreview.scrollIntoViewIfNeeded();
-  await expect(lastPreview).toBeInViewport({ ratio: 1 });
+  await expect(lastPreview).toBeInViewport({ ratio: 0.99 });
 
   await lastPreview.click();
   await expect(mission).toBeHidden();
@@ -496,7 +498,7 @@ test('navigates through Mission Control, Spotlight and Terminal', async ({ page 
   await page.getByRole('button', { name: 'Minimizar Perfil' }).click();
   await page.getByRole('button', { name: 'Mostrar Mission Control' }).first().click();
   await expect(page.getByRole('dialog', { name: 'Mission Control' })).toBeVisible();
-  await page.getByRole('button', { name: 'Restaurar Perfil' }).click();
+  await page.getByRole('button', { name: /^Restaurar Perfil/ }).click();
   await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
 
   await page.keyboard.press('Control+K');

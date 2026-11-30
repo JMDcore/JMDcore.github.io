@@ -68,9 +68,14 @@ describe('DesktopShell', () => {
   });
 
   it('renders the top bar, dock and approved living desktop windows', () => {
-    render(<DesktopShell />);
+    const { container } = render(<DesktopShell />);
 
-    expect(screen.getByRole('toolbar', { name: 'Barra de menú' })).toBeInTheDocument();
+    const topBar = screen.getByRole('toolbar', { name: 'Barra de menú' });
+    expect(topBar).toBeInTheDocument();
+    expect(topBar.querySelector('[data-brand-mark="symbol"]')).toBeInTheDocument();
+    expect(within(topBar).getByRole('img', { name: 'JMDCore OS' })).toBeInTheDocument();
+    expect(within(topBar).queryByText('JM')).not.toBeInTheDocument();
+    expect(container.querySelectorAll('[data-brand-mark="symbol"]')).toHaveLength(1);
     expect(screen.getByRole('toolbar', { name: 'Aplicaciones' })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Proyectos' })).toBeInTheDocument();
@@ -487,5 +492,15 @@ describe('PortfolioShell boot behavior', () => {
 
     expect(screen.queryByText('Iniciando JMDCore OS')).not.toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Perfil' })).toBeInTheDocument();
+  });
+
+  it('uses the Execution Core symbol while JMDCore OS starts', () => {
+    setMediaPreference(false);
+
+    const { container } = render(<PortfolioShell />);
+
+    expect(screen.getByText('Iniciando JMDCore OS')).toBeInTheDocument();
+    expect(container.querySelector('.boot-screen [data-brand-mark="symbol"]')).toBeInTheDocument();
+    expect(container.querySelector('.boot-screen__mark')).not.toHaveTextContent('JM');
   });
 });
