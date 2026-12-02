@@ -104,16 +104,6 @@ export function ProfileApp() {
               </ul>
             </section>
 
-            <section
-              className="profile-app__status-panel"
-              id="profile-status"
-              aria-labelledby="profile-status-heading"
-            >
-              <div className="profile-app__status-heading">
-                <h3 id="profile-status-heading">Actualmente</h3>
-              </div>
-              <p className="profile-app__status">{profile.currentStatus}</p>
-            </section>
           </div>
 
           <section

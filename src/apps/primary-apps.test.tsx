@@ -29,14 +29,12 @@ describe('primary portfolio apps', () => {
       name: 'Formación',
     });
     const focusAreas = screen.getByRole('region', { name: 'Especialización' });
-    const currentStatus = screen.getByRole('region', { name: 'Actualmente' });
 
     expect(focusAreas.compareDocumentPosition(professionalRecord)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
-    expect(currentStatus.compareDocumentPosition(professionalRecord)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
+    expect(screen.queryByRole('region', { name: 'Actualmente' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Fase final del Grado en Ingeniería Informática.')).not.toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Áreas de especialización' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Contactar' })).toHaveAttribute(
       'href',

@@ -156,9 +156,20 @@ test('presents professional contact channels in a contained window', async ({ pa
     'https://github.com/JMDcore',
   );
 
+  expect(
+    await contact.evaluate((element) => Number.parseFloat(getComputedStyle(element).width)),
+  ).toBeGreaterThanOrEqual(760);
+
   expect(await contact.locator('.contact-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await contact.locator('.contact-app').evaluate((element) => element.clientWidth),
   );
+
+  const layout = await contact.evaluate((element) => {
+    const heading = element.querySelector('h1')!.getBoundingClientRect();
+    const actions = element.querySelector('.contact-app__actions')!.getBoundingClientRect();
+    return { headingRight: heading.right, actionsLeft: actions.left };
+  });
+  expect(layout.headingRight).toBeLessThanOrEqual(layout.actionsLeft);
 });
 
 test('keeps the editorial profile inside a narrow restored window', async ({ page }) => {

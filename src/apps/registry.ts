@@ -61,7 +61,7 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     id: 'contact',
     label: 'Contacto',
     icon: 'send',
-    defaultSize: { width: 660, height: 500 },
+    defaultSize: { width: 780, height: 500 },
     minSize: { width: 400, height: 320 },
     mobilePriority: 9,
   },
