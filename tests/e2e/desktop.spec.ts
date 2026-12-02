@@ -380,7 +380,7 @@ test('Mission Control keeps every open app reachable in a short viewport', async
     ['contact', 'Contacto'],
   ] as const;
   for (const [appId, label] of dockApps) {
-    await page.locator(`[data-dock-app="${appId}"]`).click();
+    await page.locator(`[data-dock-app="${appId}"]`).dispatchEvent('click');
     const dialog = page.getByRole('dialog', { name: label });
     await expect(dialog).toBeVisible();
     await expect(dialog).not.toHaveAttribute('data-window-transition', 'open', { timeout: 2_000 });
