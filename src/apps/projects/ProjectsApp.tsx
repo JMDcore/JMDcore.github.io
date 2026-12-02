@@ -86,25 +86,6 @@ export function ProjectsApp() {
               <strong>{selected.identity.label}</strong>
             </div>
           </div>
-          {isPrincipalProject ? (
-            <span className="projects-app__identity-mark">PROYECTO PRINCIPAL · 01</span>
-          ) : isClientFlowProject ? (
-            <span className="projects-app__identity-mark projects-app__identity-mark--clientflow">
-              PROYECTO · 03
-            </span>
-          ) : isHookShieldProject ? (
-            <span className="projects-app__identity-mark projects-app__identity-mark--hookshield">
-              PROYECTO · 02
-            </span>
-          ) : isChangeLensProject ? (
-            <span className="projects-app__identity-mark projects-app__identity-mark--changelens">
-              PROYECTO · 04
-            </span>
-          ) : (
-            <ul aria-label={`Señales de ${selected.name}`}>
-              {selected.identity.signals.map((signal) => <li key={signal}>{signal}</li>)}
-            </ul>
-          )}
         </section>
 
         {isPrincipalProject ? (

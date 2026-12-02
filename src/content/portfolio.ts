@@ -16,11 +16,11 @@ export const portfolioContent: PortfolioContent = {
     currentStatus: 'Fase final del Grado en Ingeniería Informática.',
     university: 'Universidad de La Laguna',
     focus: [
-      'IA aplicada al desarrollo de software',
-      'Automatización de procesos y tareas repetitivas',
-      'Desarrollo de productos digitales completos',
-      'Infraestructura, despliegue y herramientas self-hosted',
-      'Calidad, pruebas y mejora continua',
+      'IA aplicada',
+      'Automatización',
+      'Producto digital',
+      'Infraestructura y self-hosting',
+      'Pruebas y calidad',
     ],
   },
   projects: [
@@ -45,7 +45,7 @@ export const portfolioContent: PortfolioContent = {
       image: spoofScopeImage,
       imageAlt: 'Centro de operaciones defensivas de SpoofScope',
       identity: {
-        label: 'INTELIGENCIA DE DOMINIO',
+        label: 'DOMINIOS Y SUPLANTACIÓN',
         frameLabel: 'SUPERFICIE / SNAPSHOT ACTIVO',
         signals: ['DNS + TLS', 'TYPOSQUATTING', 'HISTORIAL INMUTABLE'],
       },
@@ -73,7 +73,7 @@ export const portfolioContent: PortfolioContent = {
       image: hookShieldImage,
       imageAlt: 'Inspector de entregas de HookShield',
       identity: {
-        label: 'LÍMITE DE CONFIANZA',
+        label: 'SEGURIDAD DE WEBHOOKS',
         frameLabel: 'ENTREGA / FIRMA VERIFICADA',
         signals: ['HMAC', 'REPLAY', 'AUDITORÍA'],
       },
@@ -101,7 +101,7 @@ export const portfolioContent: PortfolioContent = {
       image: clientFlowImage,
       imageAlt: 'Pipeline comercial de ClientFlow',
       identity: {
-        label: 'OPERACIONES COMERCIALES',
+        label: 'CRM Y PIPELINE',
         frameLabel: 'PIPELINE / OPORTUNIDADES ACTIVAS',
         signals: ['KANBAN', 'FORECAST', 'DEMO LOCAL'],
       },
@@ -129,7 +129,7 @@ export const portfolioContent: PortfolioContent = {
       image: changeLensImage,
       imageAlt: 'Comparación de cambios detectados por ChangeLens',
       identity: {
-        label: 'OBSERVACIÓN DE CAMBIOS',
+        label: 'CAMBIOS WEB',
         frameLabel: 'CAMBIOS / DIFERENCIA DE CAMPOS',
         signals: ['EXTRACCIÓN', 'DIFF', 'EVIDENCIA'],
       },

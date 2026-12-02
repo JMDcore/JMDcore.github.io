@@ -42,15 +42,11 @@ describe('primary portfolio apps', () => {
       'href',
       'mailto:jmdcore.dev@gmail.com',
     );
-    expect(screen.getByText('IA aplicada al desarrollo de software')).toBeInTheDocument();
-    expect(
-      screen.getByText('Automatización de procesos y tareas repetitivas'),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Desarrollo de productos digitales completos')).toBeInTheDocument();
-    expect(
-      screen.getByText('Infraestructura, despliegue y herramientas self-hosted'),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Calidad, pruebas y mejora continua')).toBeInTheDocument();
+    expect(screen.getByText('IA aplicada')).toBeInTheDocument();
+    expect(screen.getByText('Automatización')).toBeInTheDocument();
+    expect(screen.getByText('Producto digital')).toBeInTheDocument();
+    expect(screen.getByText('Infraestructura y self-hosting')).toBeInTheDocument();
+    expect(screen.getByText('Pruebas y calidad')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/JMDcore',
@@ -139,6 +135,10 @@ describe('primary portfolio apps', () => {
     expect(screen.getByText('Proyecto 01 de 04')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
     expect(screen.queryByText('Trabajo seleccionado.')).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Identidad de SpoofScope' }))
+        .queryByText(/PROYECTO PRINCIPAL/),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'SpoofScope' })).toBeInTheDocument();
     expect(
       screen.getByRole('img', { name: 'Centro de operaciones defensivas de SpoofScope' }),
@@ -256,10 +256,10 @@ describe('primary portfolio apps', () => {
   });
 
   it.each([
-    ['spoofscope', 'SpoofScope', 'INTELIGENCIA DE DOMINIO'],
-    ['clientflow', 'ClientFlow', 'OPERACIONES COMERCIALES'],
-    ['changelens', 'ChangeLens', 'OBSERVACIÓN DE CAMBIOS'],
-    ['hookshield', 'HookShield', 'LÍMITE DE CONFIANZA'],
+    ['spoofscope', 'SpoofScope', 'DOMINIOS Y SUPLANTACIÓN'],
+    ['clientflow', 'ClientFlow', 'CRM Y PIPELINE'],
+    ['changelens', 'ChangeLens', 'CAMBIOS WEB'],
+    ['hookshield', 'HookShield', 'SEGURIDAD DE WEBHOOKS'],
   ])('gives %s a product-specific visual identity', (projectId, projectName, identity) => {
     window.history.replaceState(null, '', `#/projects/${projectId}`);
 

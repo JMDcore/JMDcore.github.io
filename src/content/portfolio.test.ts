@@ -48,11 +48,11 @@ describe('portfolioContent', () => {
     );
     expect(portfolioContent.profile).not.toHaveProperty('quote');
     expect(portfolioContent.profile.focus).toEqual([
-      'IA aplicada al desarrollo de software',
-      'Automatización de procesos y tareas repetitivas',
-      'Desarrollo de productos digitales completos',
-      'Infraestructura, despliegue y herramientas self-hosted',
-      'Calidad, pruebas y mejora continua',
+      'IA aplicada',
+      'Automatización',
+      'Producto digital',
+      'Infraestructura y self-hosting',
+      'Pruebas y calidad',
     ]);
   });
 
