@@ -54,7 +54,7 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
         onClick={(event) => onStartTour?.(event.currentTarget)}
       >
         <span className="mobile-tour-cta__icon"><Compass size={20} aria-hidden="true" /></span>
-        <span><strong>Descubrir JMDCore</strong><small>Una visita guiada por el escritorio</small></span>
+        <span><strong>Visita guiada</strong></span>
       </button>
 
       <section className="mobile-widgets" aria-label="Resumen">
@@ -63,7 +63,7 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
           type="button"
           onClick={() => onOpen('profile')}
         >
-          <span className="app-eyebrow">PERFIL PROFESIONAL</span>
+          <span className="app-eyebrow">PERFIL</span>
           <strong>{portfolioContent.profile.headline}</strong>
           <span className="mobile-widget__meta">
             <small><MapPin size={14} aria-hidden="true" /> {portfolioContent.cv.location}</small>
@@ -72,8 +72,8 @@ export function MobileHome({ onOpen, onStartTour }: MobileHomeProps) {
         </button>
         <section className="mobile-widget mobile-widget--system" aria-label="Estado del sistema">
           <span className="mobile-widget__status-icon"><Activity size={18} aria-hidden="true" /></span>
-          <strong>100% operativo</strong>
-          <small>Experiencia local · sin telemetría</small>
+          <strong>Operativo</strong>
+          <small>Sin telemetría</small>
         </section>
       </section>
 

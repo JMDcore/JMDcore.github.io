@@ -19,8 +19,7 @@ export function MissionControl({ windows, focusedWindowId, onClose, onSelect }: 
     }}>
       <section className="mission-control" role="dialog" aria-modal="true" aria-label="Mission Control">
         <header role="group" className="mission-control__header">
-          <span>VISTA GLOBAL</span>
-          <h1>Todo tu portfolio, de un vistazo.</h1>
+          <h1>Ventanas abiertas</h1>
           <button type="button" aria-label="Cerrar Mission Control" autoFocus onClick={onClose}>Cerrar</button>
         </header>
         <div className="mission-control__grid">

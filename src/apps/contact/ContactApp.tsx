@@ -2,14 +2,12 @@ import { BriefcaseBusiness, Code2, ExternalLink, Mail } from 'lucide-react';
 import { portfolioContent } from '../../content/portfolio';
 
 export function ContactApp() {
-  const { contact, profile } = portfolioContent;
+  const { contact } = portfolioContent;
 
   return (
     <article className="os-app contact-app">
       <header role="group">
-        <p className="app-eyebrow">CONTACTO</p>
-        <h1>Construir algo útil empieza por una buena conversación.</h1>
-        <p>{profile.currentStatus}</p>
+        <h1>Contacto</h1>
       </header>
       <div className="contact-app__actions">
         <a

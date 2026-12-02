@@ -24,7 +24,7 @@ export function SettingsApp() {
 
   return (
     <article className="settings-app">
-      <header role="group"><p className="app-eyebrow">AJUSTES</p><h1>Hazlo tuyo.</h1></header>
+      <header role="group"><h1>Ajustes</h1></header>
       <fieldset>
         <legend>Accesibilidad visual</legend>
         <label><span><strong>Reducir movimiento</strong><small>Elimina transiciones no esenciales.</small></span><input aria-label="Reducir movimiento" type="checkbox" checked={preferences.reducedMotion} onChange={() => update('reducedMotion')} /></label>

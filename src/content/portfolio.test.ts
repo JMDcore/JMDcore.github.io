@@ -33,19 +33,20 @@ describe('portfolioContent', () => {
     ]);
   });
 
-  it('publishes the approved native-editorial profile narrative', () => {
+  it('publishes a concise factual profile without promotional copy', () => {
     expect(portfolioContent.profile.role).toBe(
       'Ingeniería Informática · IA aplicada · Automatización',
     );
     expect(portfolioContent.profile.headline).toBe(
-      'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+      'Software, automatización e IA aplicada.',
     );
     expect(portfolioContent.profile.summary).toBe(
-      'Perfil orientado al desarrollo de productos y herramientas que combinan software, inteligencia artificial y automatización. El objetivo: reducir trabajo manual, conectar sistemas y transformar procesos complejos en soluciones claras, funcionales y comprobables.',
+      'Desarrollo de productos y herramientas con software, IA y automatización.',
     );
     expect(portfolioContent.profile.currentStatus).toBe(
-      'Fase final del Grado en Ingeniería Informática. Disponible para oportunidades junior, prácticas y colaboraciones relacionadas con desarrollo de software, IA aplicada y automatización.',
+      'Fase final del Grado en Ingeniería Informática.',
     );
+    expect(portfolioContent.profile).not.toHaveProperty('quote');
     expect(portfolioContent.profile.focus).toEqual([
       'IA aplicada al desarrollo de software',
       'Automatización de procesos y tareas repetitivas',

@@ -75,6 +75,8 @@ describe('portfolio utility applications', () => {
     act(() => useWindowStore.getState().dispatch({ type: 'open', appId: 'settings' }));
     render(<SettingsApp />);
 
+    expect(screen.getByRole('heading', { name: 'Ajustes' })).toBeInTheDocument();
+    expect(screen.queryByText('Hazlo tuyo.')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Reducir movimiento' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Reducir transparencias' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Aumentar contraste' }));

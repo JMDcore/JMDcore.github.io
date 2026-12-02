@@ -50,7 +50,7 @@ describe('adaptive mobile home', () => {
     expect(screen.getByText('Ingeniería Informática · IA aplicada · Automatización')).toBeInTheDocument();
     expect(screen.getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /IA aplicada, automatización y software/ }),
+      screen.getByRole('button', { name: /Software, automatización e IA aplicada/ }),
     ).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Estado del sistema' })).toBeInTheDocument();
     expect(screen.getByText('7 instaladas')).toBeInTheDocument();
@@ -110,7 +110,7 @@ describe('adaptive mobile home', () => {
     render(<PortfolioShell />);
 
     fireEvent.click(screen.getByRole('button', {
-      name: 'Descubrir JMDCore Una visita guiada por el escritorio',
+      name: 'Visita guiada',
     }));
     expect(screen.getByRole('dialog', { name: 'Descubrir JMDCore' })).toBeInTheDocument();
 

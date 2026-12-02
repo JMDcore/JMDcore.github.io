@@ -2,7 +2,6 @@ import {
   ArrowUpRight,
   Boxes,
   BriefcaseBusiness,
-  CheckCircle2,
   Code2,
   GraduationCap,
   Landmark,
@@ -18,7 +17,7 @@ import { portfolioContent } from '../../content/portfolio';
 const focusIcons = [Sparkles, Workflow, Boxes, ServerCog, ShieldCheck];
 
 export function ProfileApp() {
-  const { profile, contact } = portfolioContent;
+  const { profile, contact, cv } = portfolioContent;
 
   return (
     <article className="os-app profile-app">
@@ -35,10 +34,7 @@ export function ProfileApp() {
             </div>
             <div>
               <h1>{profile.name}</h1>
-              <p>JMDCore · Perfil técnico</p>
-              <span className="profile-app__person-status">
-                <span aria-hidden="true" /> Disponible
-              </span>
+              <p>Perfil técnico</p>
             </div>
           </div>
 
@@ -61,10 +57,8 @@ export function ProfileApp() {
         <div className="profile-app__main" id="profile-summary">
           <header className="profile-app__intro">
             <div className="profile-app__intro-meta">
-              <p className="profile-app__role">Perfil profesional · JMDCore</p>
-              <p className="profile-app__availability">
-                <span aria-hidden="true" /> Disponible para oportunidades
-              </p>
+              <p className="profile-app__role">Perfil</p>
+              <p className="profile-app__availability">{cv.location}</p>
             </div>
             <h2>{profile.headline}</h2>
             <p className="profile-app__summary">{profile.summary}</p>
@@ -89,11 +83,7 @@ export function ProfileApp() {
           <div className="profile-app__details">
             <section id="profile-focus" aria-labelledby="profile-focus-heading">
               <div className="profile-app__section-heading profile-app__section-heading--plain">
-                <div>
-                  <p className="profile-app__eyebrow">Especialización</p>
-                  <h3 id="profile-focus-heading">Áreas de enfoque</h3>
-                </div>
-                <span>{String(profile.focus.length).padStart(2, '0')} áreas</span>
+                <h3 id="profile-focus-heading">Especialización</h3>
               </div>
               <ul className="profile-app__focus-list" aria-label="Áreas de especialización">
                 {profile.focus.map((item, index) => {
@@ -119,15 +109,10 @@ export function ProfileApp() {
               id="profile-status"
               aria-labelledby="profile-status-heading"
             >
-              <p className="profile-app__eyebrow">Ahora mismo</p>
               <div className="profile-app__status-heading">
-                <h3 id="profile-status-heading">Estado actual</h3>
-                <span>
-                  <span aria-hidden="true" /> Disponible
-                </span>
+                <h3 id="profile-status-heading">Actualmente</h3>
               </div>
               <p className="profile-app__status">{profile.currentStatus}</p>
-              <blockquote>{profile.quote}</blockquote>
             </section>
           </div>
 
@@ -136,10 +121,7 @@ export function ProfileApp() {
             aria-labelledby="profile-record-heading"
           >
             <div className="profile-app__section-heading">
-              <div>
-                <p className="profile-app__eyebrow">Perfil actual</p>
-                <h3 id="profile-record-heading">Formación y especialización</h3>
-              </div>
+              <h3 id="profile-record-heading">Formación</h3>
               <span>Actualidad</span>
             </div>
             <dl className="profile-app__record-list">
@@ -160,12 +142,6 @@ export function ProfileApp() {
                   <Sparkles size={17} aria-hidden="true" /> Especialización
                 </dt>
                 <dd>{profile.role}</dd>
-              </div>
-              <div>
-                <dt>
-                  <CheckCircle2 size={17} aria-hidden="true" /> Disponibilidad
-                </dt>
-                <dd>Oportunidades junior, prácticas y colaboraciones</dd>
               </div>
             </dl>
           </section>

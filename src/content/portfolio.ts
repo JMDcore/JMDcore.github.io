@@ -11,14 +11,9 @@ export const portfolioContent: PortfolioContent = {
   profile: {
     name: 'José Miguel Díaz',
     role: 'Ingeniería Informática · IA aplicada · Automatización',
-    headline:
-      'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
-    summary:
-      'Perfil orientado al desarrollo de productos y herramientas que combinan software, inteligencia artificial y automatización. El objetivo: reducir trabajo manual, conectar sistemas y transformar procesos complejos en soluciones claras, funcionales y comprobables.',
-    quote:
-      'Entender qué merece la pena construir. Aprender lo necesario para construirlo bien.',
-    currentStatus:
-      'Fase final del Grado en Ingeniería Informática. Disponible para oportunidades junior, prácticas y colaboraciones relacionadas con desarrollo de software, IA aplicada y automatización.',
+    headline: 'Software, automatización e IA aplicada.',
+    summary: 'Desarrollo de productos y herramientas con software, IA y automatización.',
+    currentStatus: 'Fase final del Grado en Ingeniería Informática.',
     university: 'Universidad de La Laguna',
     focus: [
       'IA aplicada al desarrollo de software',

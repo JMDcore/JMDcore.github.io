@@ -3,7 +3,6 @@ export interface ProfileContent {
   role: string;
   headline: string;
   summary: string;
-  quote: string;
   currentStatus: string;
   university: string;
   focus: string[];

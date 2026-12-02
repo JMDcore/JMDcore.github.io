@@ -19,17 +19,17 @@ describe('primary portfolio apps', () => {
     expect(screen.getByRole('heading', { name: 'José Miguel Díaz' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
-        name: 'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+        name: 'Software, automatización e IA aplicada.',
       }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole('navigation', { name: 'Secciones del perfil' }),
     ).not.toBeInTheDocument();
     const professionalRecord = screen.getByRole('region', {
-      name: 'Formación y especialización',
+      name: 'Formación',
     });
-    const focusAreas = screen.getByRole('region', { name: 'Áreas de enfoque' });
-    const currentStatus = screen.getByRole('region', { name: 'Estado actual' });
+    const focusAreas = screen.getByRole('region', { name: 'Especialización' });
+    const currentStatus = screen.getByRole('region', { name: 'Actualmente' });
 
     expect(focusAreas.compareDocumentPosition(professionalRecord)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
@@ -66,6 +66,9 @@ describe('primary portfolio apps', () => {
     expect(screen.queryByText('3 proyectos')).not.toBeInTheDocument();
     expect(screen.queryByText('4 capacidades')).not.toBeInTheDocument();
     expect(screen.queryByText('1 credencial verificada')).not.toBeInTheDocument();
+    expect(screen.getByText('Tenerife, Islas Canarias')).toBeInTheDocument();
+    expect(screen.queryByText(/Entender qué merece la pena construir/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Disponible para oportunidades/)).not.toBeInTheDocument();
   });
 
   it('opens the linked ClientFlow project detail', () => {
@@ -324,6 +327,9 @@ describe('primary portfolio apps', () => {
   it('uses direct secure contact links without a backend form', () => {
     render(<ContactApp />);
 
+    expect(screen.getByRole('heading', { name: 'Contacto' })).toBeInTheDocument();
+    expect(screen.queryByText(/Construir algo útil/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Fase final del Grado en Ingeniería Informática.')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Enviar un correo' })).toHaveAttribute(
       'href',
       'mailto:jmdcore.dev@gmail.com',

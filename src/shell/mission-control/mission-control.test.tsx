@@ -34,6 +34,8 @@ describe('MissionControl', () => {
       />,
     );
 
+    expect(screen.getByRole('heading', { name: 'Ventanas abiertas' })).toBeInTheDocument();
+    expect(screen.queryByText('Todo tu portfolio, de un vistazo.')).not.toBeInTheDocument();
     const projects = screen.getByRole('button', { name: /^Activar Proyectos/ });
     const profile = screen.getByRole('button', { name: /^Restaurar Perfil/ });
     expect(projects).toHaveAttribute('data-mission-index', '0');
