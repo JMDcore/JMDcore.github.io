@@ -1064,24 +1064,19 @@ textarea {
   background: transparent;
   box-shadow: none;
   cursor: pointer;
-  transform: translate3d(0, calc(-1 * var(--dock-lift)), 0) scale(var(--dock-scale));
-  transform-origin: 50% 100%;
-  animation: dock-item-arrive 440ms cubic-bezier(0.18, 0.88, 0.3, 1.15) backwards;
-  transition:
-    transform 190ms cubic-bezier(0.2, 0.86, 0.24, 1.12),
-    filter 180ms ease;
+  transition: filter 180ms ease;
 }
 
-.dock__app:nth-child(2) { animation-delay: 35ms; }
-.dock__app:nth-child(3) { animation-delay: 70ms; }
-.dock__app:nth-child(4) { animation-delay: 105ms; }
-.dock__app:nth-child(5) { animation-delay: 140ms; }
-.dock__app:nth-child(6) { animation-delay: 175ms; }
-.dock__app:nth-child(7) { animation-delay: 210ms; }
-.dock__app:nth-child(8) { animation-delay: 245ms; }
-.dock__app:nth-child(9) { animation-delay: 280ms; }
-.dock__app:nth-child(10) { animation-delay: 315ms; }
-.dock__app:nth-child(12) { animation-delay: 350ms; }
+.dock__app:nth-child(2) .dock__icon-motion { animation-delay: 35ms; }
+.dock__app:nth-child(3) .dock__icon-motion { animation-delay: 70ms; }
+.dock__app:nth-child(4) .dock__icon-motion { animation-delay: 105ms; }
+.dock__app:nth-child(5) .dock__icon-motion { animation-delay: 140ms; }
+.dock__app:nth-child(6) .dock__icon-motion { animation-delay: 175ms; }
+.dock__app:nth-child(7) .dock__icon-motion { animation-delay: 210ms; }
+.dock__app:nth-child(8) .dock__icon-motion { animation-delay: 245ms; }
+.dock__app:nth-child(9) .dock__icon-motion { animation-delay: 280ms; }
+.dock__app:nth-child(10) .dock__icon-motion { animation-delay: 315ms; }
+.dock__app:nth-child(12) .dock__icon-motion { animation-delay: 350ms; }
 
 .dock__app:focus-visible {
   outline: 2px solid rgb(255 255 255 / 0.88);
@@ -1097,6 +1092,10 @@ textarea {
   width: 100%;
   height: 100%;
   place-items: center;
+  transform: translate3d(0, calc(-1 * var(--dock-lift)), 0) scale(var(--dock-scale));
+  transform-origin: 50% 100%;
+  animation: dock-item-arrive 440ms cubic-bezier(0.18, 0.88, 0.3, 1.15) backwards;
+  transition: transform 190ms cubic-bezier(0.2, 0.86, 0.24, 1.12);
 }
 
 .dock__app[data-dock-launching='true']::after {

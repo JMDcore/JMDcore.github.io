@@ -151,6 +151,7 @@ async function runGenieTransition(
   }
 
   const host = element.parentElement;
+  const dockTarget = dock.querySelector<HTMLElement>('.dock__icon-motion') ?? dock;
   element.dataset.windowTransition = kind;
   if (host) host.dataset.windowTransitionHost = kind;
   let animation: Animation | undefined;
@@ -160,7 +161,7 @@ async function runGenieTransition(
     element.getAnimations?.().forEach((activeAnimation) => activeAnimation.cancel());
     const vector = calculateDockVector(
       element.getBoundingClientRect(),
-      dock.getBoundingClientRect(),
+      dockTarget.getBoundingClientRect(),
     );
     animation = element.animate(buildGenieKeyframes(kind, vector), {
       duration: transitionDurations[kind],

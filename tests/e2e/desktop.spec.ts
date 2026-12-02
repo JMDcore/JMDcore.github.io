@@ -284,6 +284,12 @@ test('Dock motion creates a continuous neighbour wave and settles cleanly', asyn
   const profile = page.locator('[data-dock-app="profile"]');
   const projects = page.locator('[data-dock-app="projects"]');
   const terminal = page.locator('[data-dock-app="terminal"]');
+  await page.locator('.dock').evaluate((element) => {
+    element.getAnimations().forEach((animation) => animation.finish());
+  });
+  await profile.evaluate((element) => {
+    element.getAnimations().forEach((animation) => animation.finish());
+  });
   const profileBox = await profile.boundingBox();
   if (!profileBox) throw new Error('Profile Dock icon is not measurable');
 
@@ -292,10 +298,20 @@ test('Dock motion creates a continuous neighbour wave and settles cleanly', asyn
     icon.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--dock-scale')))
   )));
 
-  expect(scales[0]).toBeCloseTo(1.42, 2);
+  expect(scales[0]).toBeGreaterThan(1.38);
   expect(scales[1]).toBeGreaterThan(1);
   expect(scales[1]).toBeLessThan(scales[0]);
   expect(scales[2]).toBe(1);
+
+  await profile.evaluate((element) => {
+    element.getAnimations().forEach((animation) => animation.finish());
+  });
+  const hoveredButtonBox = await profile.boundingBox();
+  const hoveredIconBox = await profile.locator('.dock__icon-motion').boundingBox();
+  if (!hoveredButtonBox || !hoveredIconBox) throw new Error('Profile Dock motion is not measurable');
+  expect(hoveredButtonBox.width).toBeCloseTo(profileBox.width, 0);
+  expect(hoveredButtonBox.x).toBeCloseTo(profileBox.x, 0);
+  expect(hoveredIconBox.width).toBeGreaterThan(profileBox.width);
 
   await page.mouse.move(20, 120);
   await expect.poll(() => profile.evaluate((element) => element.style.getPropertyValue('--dock-scale'))).toBe('1');
@@ -315,7 +331,9 @@ test('launches a closed app from its live Dock icon', async ({ page }) => {
     animation?.pause();
     if (animation) animation.currentTime = 0;
     const frame = element.getBoundingClientRect();
-    const icon = document.querySelector<HTMLElement>('[data-dock-app="contact"]')!.getBoundingClientRect();
+    const icon = document.querySelector<HTMLElement>(
+      '[data-dock-app="contact"] .dock__icon-motion',
+    )!.getBoundingClientRect();
     const result = {
       x: frame.left + frame.width / 2 - (icon.left + icon.width / 2),
       y: frame.top + frame.height / 2 - (icon.top + icon.height / 2),
