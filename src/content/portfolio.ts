@@ -46,7 +46,6 @@ export const portfolioContent: PortfolioContent = {
       imageAlt: 'Centro de operaciones defensivas de SpoofScope',
       identity: {
         label: 'INTELIGENCIA DE DOMINIO',
-        description: 'Superficie observada. Señales explicables. Evidencia preservada.',
         frameLabel: 'SUPERFICIE / SNAPSHOT ACTIVO',
         signals: ['DNS + TLS', 'TYPOSQUATTING', 'HISTORIAL INMUTABLE'],
       },
@@ -75,7 +74,6 @@ export const portfolioContent: PortfolioContent = {
       imageAlt: 'Inspector de entregas de HookShield',
       identity: {
         label: 'LÍMITE DE CONFIANZA',
-        description: 'Cada entrega se verifica antes de convertirse en una acción.',
         frameLabel: 'ENTREGA / FIRMA VERIFICADA',
         signals: ['HMAC', 'REPLAY', 'AUDITORÍA'],
       },
@@ -104,7 +102,6 @@ export const portfolioContent: PortfolioContent = {
       imageAlt: 'Pipeline comercial de ClientFlow',
       identity: {
         label: 'OPERACIONES COMERCIALES',
-        description: 'Clientes, oportunidades y próximas acciones en un único flujo.',
         frameLabel: 'PIPELINE / OPORTUNIDADES ACTIVAS',
         signals: ['KANBAN', 'FORECAST', 'DEMO LOCAL'],
       },
@@ -133,7 +130,6 @@ export const portfolioContent: PortfolioContent = {
       imageAlt: 'Comparación de cambios detectados por ChangeLens',
       identity: {
         label: 'OBSERVACIÓN DE CAMBIOS',
-        description: 'Capturar, comparar y explicar qué cambió en una fuente web.',
         frameLabel: 'CAMBIOS / DIFERENCIA DE CAMPOS',
         signals: ['EXTRACCIÓN', 'DIFF', 'EVIDENCIA'],
       },

@@ -28,8 +28,7 @@ export function ProjectsApp() {
   return (
     <div className="os-app projects-app" data-project={selected.id}>
       <aside className="projects-app__sidebar" aria-label="Lista de proyectos">
-        <p className="app-eyebrow">PROYECTOS / {projectCount}</p>
-        <h2>Trabajo seleccionado.</h2>
+        <h2>Proyectos</h2>
         <div className="projects-app__list">
           {portfolioContent.projects.map((project, index) => (
             <button
@@ -85,22 +84,21 @@ export function ProjectsApp() {
             </span>
             <div>
               <strong>{selected.identity.label}</strong>
-              <p>{selected.identity.description}</p>
             </div>
           </div>
           {isPrincipalProject ? (
             <span className="projects-app__identity-mark">PROYECTO PRINCIPAL · 01</span>
           ) : isClientFlowProject ? (
             <span className="projects-app__identity-mark projects-app__identity-mark--clientflow">
-              PRODUCTO OPERATIVO · 03
+              PROYECTO · 03
             </span>
           ) : isHookShieldProject ? (
             <span className="projects-app__identity-mark projects-app__identity-mark--hookshield">
-              SEGURIDAD DE ENTREGA · 02
+              PROYECTO · 02
             </span>
           ) : isChangeLensProject ? (
             <span className="projects-app__identity-mark projects-app__identity-mark--changelens">
-              OBSERVABILIDAD WEB · 04
+              PROYECTO · 04
             </span>
           ) : (
             <ul aria-label={`Señales de ${selected.name}`}>
@@ -117,10 +115,10 @@ export function ProjectsApp() {
             <header className="projects-app__showcase-header">
               <div>
                 <span>PROYECTO PRINCIPAL</span>
-                <strong>Operaciones de inteligencia de dominio</strong>
+                <strong>Inteligencia de dominio</strong>
               </div>
               <span className="projects-app__showcase-verification">
-                <i aria-hidden="true" /> Evidencia verificable
+                <i aria-hidden="true" /> Open source
               </span>
             </header>
 
@@ -132,8 +130,8 @@ export function ProjectsApp() {
                 </div>
                 <img src={selected.image} alt={selected.imageAlt} />
                 <figcaption>
-                  <span>Interfaz real del proyecto</span>
-                  <small>Captura del repositorio</small>
+                  <span>Interfaz del proyecto</span>
+                  <small>Repositorio público</small>
                 </figcaption>
               </figure>
 
@@ -141,7 +139,7 @@ export function ProjectsApp() {
                 <div className="projects-app__showcase-radar" aria-hidden="true">
                   <Radar size={24} strokeWidth={1.5} />
                 </div>
-                <p>SUPERFICIE OBSERVADA</p>
+                <p>SUPERFICIE</p>
                 <strong>Dominio, DNS y TLS</strong>
                 <ol aria-label="Capacidades destacadas de SpoofScope">
                   {selected.identity.signals.map((signal, index) => (
@@ -168,7 +166,7 @@ export function ProjectsApp() {
                 <span aria-hidden="true"><Columns3 size={18} strokeWidth={1.6} /></span>
                 <div>
                   <small>PRODUCTO WEB</small>
-                  <strong>Pipeline comercial operativo</strong>
+                  <strong>CRM y pipeline comercial</strong>
                 </div>
               </div>
               <span className="projects-app__clientflow-status">
@@ -183,8 +181,8 @@ export function ProjectsApp() {
               </div>
               <img src={selected.image} alt={selected.imageAlt} />
               <figcaption>
-                <span>Interfaz real del producto</span>
-                <small>Demo local restaurable</small>
+                <span>Interfaz del proyecto</span>
+                <small>Demo local</small>
               </figcaption>
             </figure>
 
@@ -210,8 +208,8 @@ export function ProjectsApp() {
               <div>
                 <span aria-hidden="true"><ShieldCheck size={19} strokeWidth={1.7} /></span>
                 <div>
-                  <small>TRUST BOUNDARY / WEBHOOK DELIVERY</small>
-                  <strong>Entrega inspeccionada antes de ejecutar</strong>
+                  <small>WEBHOOKS</small>
+                  <strong>Inspección de entregas</strong>
                 </div>
               </div>
               <span className="projects-app__hookshield-verdict">
@@ -227,13 +225,13 @@ export function ProjectsApp() {
                 </div>
                 <img src={selected.image} alt={selected.imageAlt} />
                 <figcaption>
-                  <span>Inspector real de entregas</span>
-                  <small>Decisión trazable</small>
+                  <span>Inspector de entregas</span>
+                  <small>Auditoría</small>
                 </figcaption>
               </figure>
 
               <aside className="projects-app__hookshield-rail">
-                <p>RUTA DE CONFIANZA</p>
+                <p>CONTROLES</p>
                 <ol aria-label="Capacidades destacadas de HookShield">
                   {selected.identity.signals.map((signal, index) => (
                     <li key={signal}>
@@ -257,11 +255,11 @@ export function ProjectsApp() {
               <div>
                 <span aria-hidden="true"><Diff size={18} strokeWidth={1.7} /></span>
                 <div>
-                  <small>MONITOR / CAMBIO DETECTADO</small>
-                  <strong>Una lectura visual de lo que cambió</strong>
+                  <small>MONITORIZACIÓN WEB</small>
+                  <strong>Cambios detectados</strong>
                 </div>
               </div>
-              <span>CAPTURA · COMPARACIÓN · EVIDENCIA</span>
+              <span>CAPTURAS · HISTORIAL · DIFF</span>
             </header>
 
             <figure className="projects-app__preview projects-app__preview--changelens">
@@ -271,8 +269,8 @@ export function ProjectsApp() {
               </div>
               <img src={selected.image} alt={selected.imageAlt} />
               <figcaption>
-                <span>Comparación real de una fuente monitorizada</span>
-                <small>Historial preservado</small>
+                <span>Comparación de una fuente</span>
+                <small>Historial</small>
               </figcaption>
             </figure>
 
@@ -298,7 +296,7 @@ export function ProjectsApp() {
               <small>{selected.identity.frameLabel}</small>
             </div>
             <img src={selected.image} alt={selected.imageAlt} />
-            <figcaption>Interfaz real del proyecto · captura del repositorio</figcaption>
+            <figcaption>Interfaz del proyecto</figcaption>
           </figure>
         )}
 

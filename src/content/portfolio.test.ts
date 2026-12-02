@@ -103,6 +103,10 @@ describe('portfolioContent', () => {
   });
 
   it('contains no blank required fields in public records', () => {
+    for (const project of portfolioContent.projects) {
+      expect(project.identity).not.toHaveProperty('description');
+    }
+
     const projectFields = portfolioContent.projects.flatMap((project) => [
       project.id,
       project.name,
@@ -115,7 +119,6 @@ describe('portfolioContent', () => {
       project.imageAlt,
       project.repositoryUrl,
       project.identity.label,
-      project.identity.description,
       project.identity.frameLabel,
       ...project.identity.signals,
       ...project.evidence,

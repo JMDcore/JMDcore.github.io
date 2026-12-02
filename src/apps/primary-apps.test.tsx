@@ -137,6 +137,8 @@ describe('primary portfolio apps', () => {
     );
 
     expect(screen.getByText('Proyecto 01 de 04')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
+    expect(screen.queryByText('Trabajo seleccionado.')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'SpoofScope' })).toBeInTheDocument();
     expect(
       screen.getByRole('img', { name: 'Centro de operaciones defensivas de SpoofScope' }),
@@ -165,6 +167,8 @@ describe('primary portfolio apps', () => {
     expect(
       within(showcase).getByRole('list', { name: 'Capacidades destacadas de SpoofScope' }),
     ).toBeInTheDocument();
+    expect(within(showcase).getByText('Inteligencia de dominio')).toBeInTheDocument();
+    expect(within(showcase).queryByText('Operaciones de inteligencia de dominio')).not.toBeInTheDocument();
   });
 
   it('presents ClientFlow with a dedicated product showcase', () => {
@@ -185,6 +189,8 @@ describe('primary portfolio apps', () => {
     expect(
       within(showcase).getByRole('list', { name: 'Capacidades destacadas de ClientFlow' }),
     ).toBeInTheDocument();
+    expect(within(showcase).getByText('CRM y pipeline comercial')).toBeInTheDocument();
+    expect(within(showcase).queryByText('Pipeline comercial operativo')).not.toBeInTheDocument();
   });
 
   it.each([
@@ -208,6 +214,9 @@ describe('primary portfolio apps', () => {
         name: `Capacidades destacadas de ${projectName}`,
       }),
     ).toBeInTheDocument();
+    expect(within(showcase).getByText(
+      projectId === 'hookshield' ? 'Inspección de entregas' : 'Cambios detectados',
+    )).toBeInTheDocument();
   });
 
   it('places HookShield second in the project catalog', () => {

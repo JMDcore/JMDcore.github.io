@@ -175,7 +175,7 @@ test('keeps the editorial profile inside a narrow restored window', async ({ pag
 
   const profile = page.getByRole('dialog', { name: 'Perfil' }).locator('.profile-app');
   await expect(profile.getByRole('heading', {
-    name: 'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+    name: 'Software, automatización e IA aplicada.',
   })).toBeVisible();
   expect(await profile.evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await profile.evaluate((element) => element.clientWidth),
@@ -214,7 +214,7 @@ test('leaves readable space between the profile headline and introduction', asyn
 
   const profile = page.getByRole('dialog', { name: 'Perfil' });
   const headline = profile.getByRole('heading', {
-    name: 'IA aplicada, automatización y software para convertir problemas en sistemas útiles.',
+    name: 'Software, automatización e IA aplicada.',
   });
   const gap = await headline.evaluate((element) => {
     const summaryElement = element.parentElement?.querySelector('.profile-app__summary');
@@ -521,6 +521,7 @@ test('opens ClientFlow directly from a shareable route', async ({ page }) => {
 
   await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
+  await expect(page.getByText('CRM y pipeline comercial')).toBeVisible();
   await expect(page).toHaveURL(/#\/projects\/clientflow$/);
 });
 

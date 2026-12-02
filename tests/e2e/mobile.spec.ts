@@ -17,9 +17,9 @@ test('uses the adaptive home and full-screen app views', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'José Miguel Díaz' })).toBeVisible();
   await expect(page.getByText('Tenerife, Islas Canarias')).toBeVisible();
   await expect(
-    page.getByRole('button', { name: /IA aplicada, automatización y software/ }),
+    page.getByRole('button', { name: /Software, automatización e IA aplicada/ }),
   ).toBeVisible();
-  const profileSpotlight = page.getByRole('button', { name: /IA aplicada, automatización y software/ });
+  const profileSpotlight = page.getByRole('button', { name: /Software, automatización e IA aplicada/ });
   const systemStatus = page.getByRole('region', { name: 'Estado del sistema' });
   await expect(systemStatus).toBeVisible();
   const profileBox = await profileSpotlight.boundingBox();
@@ -105,7 +105,7 @@ test('keeps a direct project route across simulated rotation', async ({ page }) 
 test('guides a mobile visitor and leaves normal navigation available', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByRole('button', { name: 'Descubrir JMDCore' }).click();
+  await page.getByRole('button', { name: 'Visita guiada' }).click();
   const tour = page.getByRole('dialog', { name: 'Descubrir JMDCore' });
   await expect(tour).toBeVisible();
   await tour.getByRole('button', { name: 'Siguiente' }).click();

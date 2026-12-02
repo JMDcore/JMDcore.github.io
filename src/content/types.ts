@@ -22,7 +22,6 @@ export interface Project {
   imageAlt: string;
   identity: {
     label: string;
-    description: string;
     frameLabel: string;
     signals: string[];
   };
