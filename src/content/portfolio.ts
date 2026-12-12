@@ -2,6 +2,7 @@ import type { PortfolioContent } from './types';
 import changeLensImage from '../assets/projects/changelens-change-diff.png';
 import clientFlowImage from '../assets/projects/clientflow-pipeline.png';
 import hookShieldImage from '../assets/projects/hookshield-delivery-inspector.png';
+import ownInstallerImage from '../assets/projects/own-installer-editor.png';
 import spoofScopeImage from '../assets/projects/spoofscope-domain-workspace.png';
 import cvContent from './cv.json';
 import { academyCredentials } from './credentials';
@@ -136,6 +137,34 @@ export const portfolioContent: PortfolioContent = {
       stack: ['Next.js', 'TypeScript', 'Crawlee', 'Playwright', 'PostgreSQL', 'Redis', 'BullMQ'],
       repositoryUrl: 'https://github.com/JMDcore/JMD-ChangeLens',
     },
+    {
+      id: 'own-installer',
+      name: 'Own-Installer',
+      category: 'Windows · Herramientas de escritorio',
+      status: 'Open source · Windows',
+      summary:
+        'Editor de escritorio para definir instalaciones mediante recetas JSON y generar un Setup.exe con Inno Setup.',
+      problem:
+        'Distribuir una aplicación en Windows suele exigir repetir descargas, scripts y ajustes manuales en cada equipo.',
+      solution:
+        'Un editor visual y bilingüe para ordenar los pasos, revisar scripts, elegir la apariencia y compilar un único instalador.',
+      engineering:
+        'Aplicación C# sobre .NET Framework 4.8, integrada con Inno Setup y PowerShell para producir instaladores verificables.',
+      evidence: [
+        'Descargas HTTPS con comprobación SHA-256 obligatoria',
+        'Recibo de instalación y control explícito de privilegios',
+        'Pruebas que construyen y ejecutan instaladores reales',
+      ],
+      image: ownInstallerImage,
+      imageAlt: 'Editor de recetas de Own-Installer',
+      identity: {
+        label: 'RECETAS Y SETUP.EXE',
+        frameLabel: 'RECETA / CONSTRUCTOR DE INSTALADORES',
+        signals: ['RECETA JSON', 'COMPILACIÓN', 'SETUP.EXE'],
+      },
+      stack: ['C#', '.NET Framework 4.8', 'Inno Setup', 'PowerShell', 'JSON', 'GitHub Actions'],
+      repositoryUrl: 'https://github.com/JMDcore/Own-Installer',
+    },
   ],
   credentials: academyCredentials,
   timeline: [
@@ -191,6 +220,17 @@ export const portfolioContent: PortfolioContent = {
       evidence: 'Repositorio público · GitHub',
       kind: 'project',
       projectId: 'changelens',
+    },
+    {
+      id: 'own-installer',
+      date: '12 dic 2026',
+      sortOrder: 20261212,
+      title: 'Own-Installer · instaladores para Windows',
+      description:
+        'Editor de recetas JSON para construir instaladores ejecutables con Inno Setup.',
+      evidence: 'Repositorio público · GitHub',
+      kind: 'project',
+      projectId: 'own-installer',
     },
     {
       id: 'google-large-language-models',

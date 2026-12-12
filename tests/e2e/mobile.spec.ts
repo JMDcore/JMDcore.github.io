@@ -71,7 +71,7 @@ test('keeps Finder destinations contained and usable on mobile', async ({ page }
   const finder = page.getByRole('main', { name: 'Aplicación Finder' });
   const destinations = finder.getByRole('tree', { name: 'Contenido virtual' }).getByRole('treeitem');
   await expect(destinations).toHaveCount(5);
-  await expect(finder.getByRole('treeitem', { name: /Proyectos · 4 proyectos verificados/ })).toBeVisible();
+  await expect(finder.getByRole('treeitem', { name: /Proyectos · 5 proyectos verificados/ })).toBeVisible();
 
   expect(await finder.locator('.finder-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await finder.locator('.finder-app').evaluate((element) => element.clientWidth),

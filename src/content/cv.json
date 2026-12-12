@@ -44,6 +44,15 @@
       "stack": ["Next.js", "Crawlee", "Playwright", "PostgreSQL", "Redis", "BullMQ"],
       "url": "https://github.com/JMDcore/JMD-ChangeLens",
       "featured": false
+    },
+    {
+      "id": "own-installer",
+      "name": "Own-Installer",
+      "label": "Windows · Herramientas de escritorio",
+      "summary": "Editor visual de recetas JSON para generar instaladores Setup.exe con Inno Setup.",
+      "stack": ["C#", ".NET Framework 4.8", "Inno Setup", "PowerShell", "JSON"],
+      "url": "https://github.com/JMDcore/Own-Installer",
+      "featured": false
     }
   ],
   "skillGroups": [
