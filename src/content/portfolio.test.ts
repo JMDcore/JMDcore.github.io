@@ -9,8 +9,11 @@ describe('portfolioContent', () => {
       'hookshield',
       'clientflow',
       'changelens',
+      'own-installer',
     ]);
-    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(4);
+    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(5);
+    expect(portfolioContent.projects.find(({ id }) => id === 'own-installer')?.repositoryUrl)
+      .toBe('https://github.com/JMDcore/Own-Installer');
     expect(portfolioContent.contact.email).toMatch(/@/);
   });
 
@@ -30,6 +33,7 @@ describe('portfolioContent', () => {
       'HookShield',
       'ClientFlow',
       'ChangeLens',
+      'Own-Installer',
     ]);
   });
 

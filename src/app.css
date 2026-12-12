@@ -2146,6 +2146,13 @@ textarea {
   --project-active-ink: #fff8f6;
 }
 
+.projects-app[data-project='own-installer'] {
+  --project-accent: #138f88;
+  --project-accent-strong: #0c6964;
+  --project-active: #176f6b;
+  --project-active-ink: #f3fffe;
+}
+
 .projects-app__sidebar {
   border-color: rgba(46, 58, 76, 0.11);
   padding: 1.65rem 0.85rem;
@@ -2436,6 +2443,21 @@ textarea {
 
 .projects-app[data-project='hookshield'] .projects-app__identity p {
   color: #c6b8b4;
+}
+
+.projects-app[data-project='own-installer'] .projects-app__identity {
+  border-top: 1px solid #c8dcd9;
+  border-right: 1px solid #c8dcd9;
+  border-bottom: 1px solid #c8dcd9;
+  color: #164b48;
+  background: linear-gradient(90deg, #edf9f7, #f8fbfb);
+}
+
+.projects-app[data-project='own-installer'] .projects-app__identity-icon {
+  border-radius: 9px;
+  color: #fff;
+  background: #138f88;
+  box-shadow: 0 7px 18px rgba(19, 143, 136, 0.2);
 }
 
 .projects-app__preview {
@@ -3195,6 +3217,181 @@ textarea {
   color: #657572;
   font-size: 0.49rem;
   line-height: 1.4;
+}
+
+.projects-app__installer-showcase {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #c8d9d7;
+  border-radius: 15px;
+  margin-top: 1.65rem;
+  padding: 13px;
+  background:
+    linear-gradient(135deg, rgba(19, 143, 136, 0.08), transparent 42%),
+    radial-gradient(circle at 1px 1px, rgba(25, 82, 78, 0.08) 1px, transparent 0) 0 0 / 18px 18px,
+    #f2f7f7;
+  box-shadow: 0 22px 50px rgba(31, 74, 72, 0.13);
+}
+
+.projects-app__installer-header {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 2px 12px;
+}
+
+.projects-app__installer-header > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.projects-app__installer-header > div > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9px;
+  place-items: center;
+  color: #fff;
+  background: #138f88;
+  box-shadow: 0 7px 15px rgba(19, 143, 136, 0.2);
+}
+
+.projects-app__installer-header > div > div {
+  display: grid;
+  gap: 2px;
+}
+
+.projects-app__installer-header small {
+  color: #51807c;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.projects-app__installer-header strong {
+  color: #183a38;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.projects-app__installer-output {
+  border: 1px solid #b9d1ce;
+  border-radius: 999px;
+  padding: 6px 9px;
+  color: #0c6964;
+  background: rgba(255, 255, 255, 0.72);
+  font: 760 0.47rem/1 'SFMono-Regular', Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.projects-app__installer-stage {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 0.27fr);
+  gap: 11px;
+  align-items: stretch;
+}
+
+.projects-app__preview--installer {
+  border: 1px solid #aebfbd;
+  border-top: 1px solid #aebfbd;
+  border-radius: 10px;
+  margin: 0;
+  background: #e7ecec;
+  box-shadow: 0 15px 32px rgba(24, 58, 56, 0.16);
+}
+
+.projects-app__preview--installer .projects-app__preview-bar {
+  background: #f4f7f7;
+}
+
+.projects-app__preview--installer img {
+  aspect-ratio: 16 / 9;
+  background: #f2f4f4;
+  object-fit: cover;
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.projects-app__preview--installer:hover img {
+  transform: scale(1.012);
+}
+
+.projects-app__preview--installer figcaption {
+  display: flex;
+  justify-content: space-between;
+  color: #536b69;
+  background: #f5f8f8;
+}
+
+.projects-app__preview--installer figcaption small {
+  color: #13827c;
+  font-size: 0.5rem;
+}
+
+.projects-app__installer-flow {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects-app__installer-flow li {
+  display: grid;
+  position: relative;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #c9d9d7;
+  border-radius: 9px;
+  padding: 9px;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.projects-app__installer-flow li:not(:last-child)::after {
+  position: absolute;
+  right: 50%;
+  bottom: -8px;
+  z-index: 2;
+  width: 1px;
+  height: 8px;
+  background: #83b9b4;
+  content: '';
+}
+
+.projects-app__installer-flow li > span {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  place-items: center;
+  color: #fff;
+  background: #138f88;
+  font: 720 0.47rem/1 'SFMono-Regular', Consolas, monospace;
+}
+
+.projects-app__installer-flow li > div {
+  display: grid;
+  gap: 3px;
+}
+
+.projects-app__installer-flow strong {
+  color: #165f5a;
+  font-size: 0.51rem;
+  letter-spacing: 0.06em;
+}
+
+.projects-app__installer-flow small {
+  color: #6a7c7a;
+  font-size: 0.46rem;
+  line-height: 1.35;
 }
 
 .projects-app__case-study {
@@ -4223,11 +4420,17 @@ button.mobile-widget { cursor: pointer; }
   .mobile-app-view .projects-app__changelens-header { align-items: flex-start; flex-direction: column; }
   .mobile-app-view .projects-app__changelens-ledger { grid-template-columns: 1fr; }
   .mobile-app-view .projects-app__changelens-ledger li + li { border-top: 1px solid #d3d8d3; border-left: 0; }
+  .mobile-app-view .projects-app__installer-header { align-items: flex-start; flex-direction: column; }
+  .mobile-app-view .projects-app__installer-stage { grid-template-columns: 1fr; }
+  .mobile-app-view .projects-app__installer-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+  .mobile-app-view .projects-app__installer-flow li { grid-template-columns: 1fr; align-content: start; }
+  .mobile-app-view .projects-app__installer-flow li:not(:last-child)::after { display: none; }
   .mobile-app-view .projects-app__preview { margin-top: 22px; border-radius: 10px; }
   .mobile-app-view .projects-app__preview--featured { margin-top: 0; }
   .mobile-app-view .projects-app__preview--clientflow { margin-top: 0; }
   .mobile-app-view .projects-app__preview--hookshield,
-  .mobile-app-view .projects-app__preview--changelens { margin-top: 0; }
+  .mobile-app-view .projects-app__preview--changelens,
+  .mobile-app-view .projects-app__preview--installer { margin-top: 0; }
   .mobile-app-view .projects-app__preview img { aspect-ratio: 4 / 3; }
   .mobile-app-view .projects-app__case-study { grid-template-columns: 1fr; gap: 24px; }
   .mobile-app-view .projects-app__evidence { grid-template-columns: 1fr; gap: 18px; }

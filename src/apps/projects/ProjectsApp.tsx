@@ -1,4 +1,4 @@
-import { Check, Columns3, Diff, ExternalLink, Radar, ShieldCheck } from 'lucide-react';
+import { Check, Columns3, Diff, ExternalLink, PackageCheck, Radar, ShieldCheck } from 'lucide-react';
 import { portfolioContent } from '../../content/portfolio';
 import { usePortfolioRoute } from '../../routing/PortfolioRouter';
 import { navigateToRoute } from '../../routing/portfolio-route';
@@ -16,6 +16,7 @@ export function ProjectsApp() {
   const isClientFlowProject = selected.id === 'clientflow';
   const isHookShieldProject = selected.id === 'hookshield';
   const isChangeLensProject = selected.id === 'changelens';
+  const isOwnInstallerProject = selected.id === 'own-installer';
   const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
   const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
   const ProjectIcon = {
@@ -23,6 +24,7 @@ export function ProjectsApp() {
     clientflow: Columns3,
     changelens: Diff,
     hookshield: ShieldCheck,
+    'own-installer': PackageCheck,
   }[selected.id] ?? Radar;
 
   return (
@@ -269,6 +271,51 @@ export function ProjectsApp() {
                 </li>
               ))}
             </ol>
+          </section>
+        ) : isOwnInstallerProject ? (
+          <section
+            className="projects-app__installer-showcase"
+            aria-label="Presentación destacada de Own-Installer"
+          >
+            <header className="projects-app__installer-header">
+              <div>
+                <span aria-hidden="true"><PackageCheck size={19} strokeWidth={1.7} /></span>
+                <div>
+                  <small>WINDOWS DESKTOP</small>
+                  <strong>Constructor de instaladores</strong>
+                </div>
+              </div>
+              <span className="projects-app__installer-output">SALIDA · SETUP.EXE</span>
+            </header>
+
+            <div className="projects-app__installer-stage">
+              <figure className="projects-app__preview projects-app__preview--installer">
+                <div className="projects-app__preview-bar" aria-hidden="true">
+                  <span /><span /><span />
+                  <small>{selected.identity.frameLabel}</small>
+                </div>
+                <img src={selected.image} alt={selected.imageAlt} />
+                <figcaption>
+                  <span>Editor de recetas</span>
+                  <small>Aplicación de escritorio</small>
+                </figcaption>
+              </figure>
+
+              <ol
+                className="projects-app__installer-flow"
+                aria-label="Capacidades destacadas de Own-Installer"
+              >
+                {selected.identity.signals.map((signal, index) => (
+                  <li key={signal}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <strong>{signal}</strong>
+                      <small>{index === 0 ? 'Define los pasos' : index === 1 ? 'Valida y construye' : 'Distribuye un ejecutable'}</small>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
         ) : (
           <figure className="projects-app__preview">

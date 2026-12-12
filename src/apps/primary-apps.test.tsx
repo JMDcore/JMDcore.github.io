@@ -130,7 +130,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 01 de 04')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 01 de 05')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
     expect(screen.queryByText('Trabajo seleccionado.')).not.toBeInTheDocument();
     expect(
@@ -192,9 +192,10 @@ describe('primary portfolio apps', () => {
   });
 
   it.each([
-    ['hookshield', 'HookShield', 'Inspector de entregas de HookShield'],
-    ['changelens', 'ChangeLens', 'Comparación de cambios detectados por ChangeLens'],
-  ])('presents %s with a dedicated product showcase', (projectId, projectName, imageName) => {
+    ['hookshield', 'HookShield', 'Inspector de entregas de HookShield', 'Inspección de entregas'],
+    ['changelens', 'ChangeLens', 'Comparación de cambios detectados por ChangeLens', 'Cambios detectados'],
+    ['own-installer', 'Own-Installer', 'Editor de recetas de Own-Installer', 'Constructor de instaladores'],
+  ])('presents %s with a dedicated product showcase', (projectId, projectName, imageName, showcaseTitle) => {
     window.history.replaceState(null, '', `#/projects/${projectId}`);
 
     render(
@@ -212,9 +213,7 @@ describe('primary portfolio apps', () => {
         name: `Capacidades destacadas de ${projectName}`,
       }),
     ).toBeInTheDocument();
-    expect(within(showcase).getByText(
-      projectId === 'hookshield' ? 'Inspección de entregas' : 'Cambios detectados',
-    )).toBeInTheDocument();
+    expect(within(showcase).getByText(showcaseTitle)).toBeInTheDocument();
   });
 
   it('places HookShield second in the project catalog', () => {
@@ -232,8 +231,9 @@ describe('primary portfolio apps', () => {
       expect.stringContaining('HookShield'),
       expect.stringContaining('ClientFlow'),
       expect.stringContaining('ChangeLens'),
+      expect.stringContaining('Own-Installer'),
     ]);
-    expect(screen.getByText('Proyecto 02 de 04')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 02 de 05')).toBeInTheDocument();
   });
 
   it('links every public project case study to its real repository', () => {
@@ -245,7 +245,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 04 de 04')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 04 de 05')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Ingeniería' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
       'href',
@@ -258,6 +258,7 @@ describe('primary portfolio apps', () => {
     ['clientflow', 'ClientFlow', 'CRM Y PIPELINE'],
     ['changelens', 'ChangeLens', 'CAMBIOS WEB'],
     ['hookshield', 'HookShield', 'SEGURIDAD DE WEBHOOKS'],
+    ['own-installer', 'Own-Installer', 'RECETAS Y SETUP.EXE'],
   ])('gives %s a product-specific visual identity', (projectId, projectName, identity) => {
     window.history.replaceState(null, '', `#/projects/${projectId}`);
 
