@@ -1052,6 +1052,7 @@ textarea {
 .dock__app {
   --dock-scale: 1;
   --dock-lift: 0px;
+  --dock-tooltip-offset: 0px;
   --dock-influence: 0;
   position: relative;
   display: grid;
@@ -1128,7 +1129,8 @@ textarea {
 
 .dock__app::before {
   position: absolute;
-  bottom: calc(100% + 9px);
+  z-index: 2;
+  bottom: calc(100% + 9px + var(--dock-tooltip-offset));
   left: 50%;
   width: max-content;
   max-width: 150px;
@@ -1143,7 +1145,10 @@ textarea {
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 5px) scale(0.96);
-  transition: opacity 130ms ease 70ms, transform 150ms ease 70ms;
+  transition:
+    bottom 190ms cubic-bezier(0.2, 0.86, 0.24, 1.12),
+    opacity 130ms ease 70ms,
+    transform 150ms ease 70ms;
 }
 
 .dock__app:hover::before,
