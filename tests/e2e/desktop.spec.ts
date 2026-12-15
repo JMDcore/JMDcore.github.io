@@ -317,6 +317,35 @@ test('Dock motion creates a continuous neighbour wave and settles cleanly', asyn
   await expect.poll(() => profile.evaluate((element) => element.style.getPropertyValue('--dock-scale'))).toBe('1');
 });
 
+test('Dock tooltip follows a magnified icon without overlapping it', async ({ page }) => {
+  await skipBoot(page);
+  await page.goto('/');
+  const dock = page.locator('.dock');
+  const terminal = page.locator('[data-dock-app="terminal"]');
+
+  await dock.evaluate((element) => {
+    element.getAnimations().forEach((animation) => animation.finish());
+  });
+  await terminal.locator('.dock__icon-motion').evaluate((element) => {
+    element.getAnimations().forEach((animation) => animation.finish());
+  });
+  await terminal.hover();
+  await terminal.locator('.dock__icon-motion').evaluate(async (element) => {
+    await Promise.all(element.getAnimations().map((animation) => animation.finished));
+  });
+
+  const clearance = await terminal.evaluate((element) => {
+    const icon = element.querySelector<HTMLElement>('.dock__icon-motion')?.getBoundingClientRect();
+    const button = element.getBoundingClientRect();
+    const tooltip = getComputedStyle(element, '::before');
+    if (!icon) return Number.NEGATIVE_INFINITY;
+
+    const tooltipBottom = button.bottom - Number.parseFloat(tooltip.bottom);
+    return icon.top - tooltipBottom;
+  });
+  expect(clearance).toBeGreaterThanOrEqual(8);
+});
+
 test('launches a closed app from its live Dock icon', async ({ page }) => {
   await skipBoot(page);
   await page.goto('/');

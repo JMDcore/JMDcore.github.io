@@ -42,6 +42,7 @@ export function Dock({
     dockButtons().forEach((button) => {
       button.style.setProperty('--dock-scale', '1');
       button.style.setProperty('--dock-lift', '0px');
+      button.style.setProperty('--dock-tooltip-offset', '0px');
       button.style.setProperty('--dock-influence', '0');
       button.style.zIndex = '';
     });
@@ -55,8 +56,8 @@ export function Dock({
 
     dockRef.current?.getAnimations?.().forEach((animation) => animation.cancel());
     const buttons = dockButtons();
-    const centres = buttons.map((button) => {
-      const rect = button.getBoundingClientRect();
+    const rects = buttons.map((button) => button.getBoundingClientRect());
+    const centres = rects.map((rect) => {
       return rect.left + rect.width / 2;
     });
     calculateDockMotion(pointerX, centres).forEach((motion, index) => {
@@ -64,6 +65,10 @@ export function Dock({
       if (!button) return;
       button.style.setProperty('--dock-scale', motion.scale.toString());
       button.style.setProperty('--dock-lift', `${motion.lift}px`);
+      button.style.setProperty(
+        '--dock-tooltip-offset',
+        `${motion.lift + (motion.scale - 1) * (rects[index]?.height ?? 0)}px`,
+      );
       button.style.setProperty('--dock-influence', motion.influence.toString());
       button.style.zIndex = motion.influence > 0 ? Math.ceil(motion.influence * 10).toString() : '';
     });
