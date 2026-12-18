@@ -18,6 +18,19 @@ test('boots into a living desktop with Perfil visible', async ({ page }) => {
   await expect(page.getByRole('toolbar', { name: 'Aplicaciones' })).toBeVisible();
 });
 
+test('desktop stops animating after the entrance when left idle', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.getByRole('dialog', { name: 'Perfil' })).toBeVisible();
+  await expect(page.getByText('Iniciando JMDCore OS')).toBeHidden();
+
+  const activeAnimations = () => page.evaluate(() => document.getAnimations()
+    .filter((animation) => animation.playState === 'running' || animation.pending)
+    .map((animation) => animation instanceof CSSAnimation ? animation.animationName : animation.constructor.name)
+  );
+  await expect.poll(activeAnimations, { timeout: 4_000 }).toEqual([]);
+});
+
 test('stages the initial windows as a deliberate editorial composition', async ({ page }) => {
   await skipBoot(page);
   await page.setViewportSize({ width: 1920, height: 861 });
