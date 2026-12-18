@@ -497,7 +497,7 @@ textarea {
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.94), rgba(103, 195, 229, 0.22));
   content: '';
   transform: rotate(22deg);
-  animation: wallpaper-drift 18s ease-in-out infinite alternate;
+  animation: wallpaper-drift 1.8s ease-in-out;
 }
 
 .desktop-shell::after {
@@ -510,7 +510,8 @@ textarea {
   border-radius: 50%;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(99, 102, 241, 0.08));
   content: '';
-  animation: wallpaper-drift 22s ease-in-out -8s infinite alternate-reverse;
+  transform: rotate(22deg);
+  animation: wallpaper-drift 2.1s ease-in-out;
 }
 
 .desktop-shell__aurora {
@@ -520,7 +521,7 @@ textarea {
   filter: blur(16px);
   mix-blend-mode: screen;
   pointer-events: none;
-  will-change: transform, opacity;
+  opacity: 0.85;
 }
 
 .desktop-shell__aurora--one {
@@ -529,7 +530,7 @@ textarea {
   width: 36vw;
   height: 36vw;
   background: radial-gradient(circle, rgba(183, 127, 219, 0.25), transparent 67%);
-  animation: aurora-one 13s ease-in-out infinite alternate;
+  animation: aurora-one 1.8s ease-in-out;
 }
 
 .desktop-shell__aurora--two {
@@ -538,22 +539,19 @@ textarea {
   width: 30vw;
   height: 30vw;
   background: radial-gradient(circle, rgba(113, 216, 239, 0.22), transparent 67%);
-  animation: aurora-two 16s ease-in-out -5s infinite alternate;
+  animation: aurora-two 2.1s ease-in-out;
 }
 
 @keyframes wallpaper-drift {
   from { transform: rotate(20deg) translate3d(-1%, 1%, 0) scale(0.98); }
-  to { transform: rotate(24deg) translate3d(3%, -2%, 0) scale(1.04); }
 }
 
 @keyframes aurora-one {
   from { opacity: 0.66; transform: translate3d(-7%, 4%, 0) scale(0.9); }
-  to { opacity: 1; transform: translate3d(9%, -8%, 0) scale(1.18); }
 }
 
 @keyframes aurora-two {
   from { opacity: 0.56; transform: translate3d(5%, -6%, 0) scale(0.92); }
-  to { opacity: 0.94; transform: translate3d(-10%, 7%, 0) scale(1.16); }
 }
 
 .top-bar {
@@ -803,11 +801,10 @@ textarea {
   background: #36c76b;
   box-shadow: 0 0 8px rgba(54, 199, 107, 0.85);
   content: '';
-  animation: live-pulse 2.6s ease-in-out infinite;
+  animation: live-pulse 1.2s ease-in-out 2;
 }
 
 @keyframes live-pulse {
-  0%, 100% { box-shadow: 0 0 6px rgb(54 199 107 / 0.55); transform: scale(0.9); }
   50% { box-shadow: 0 0 12px rgb(54 199 107 / 0.95); transform: scale(1.08); }
 }
 
