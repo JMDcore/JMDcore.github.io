@@ -27,6 +27,7 @@ export interface Project {
   };
   stack: string[];
   repositoryUrl: string;
+  demoUrl?: string;
 }
 
 export interface Credential {
