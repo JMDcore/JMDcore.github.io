@@ -1,3 +1,4 @@
+import { portfolioContent } from '../content/portfolio';
 import type { AppId } from '../apps/registry';
 import type { PortfolioRoute } from '../routing/portfolio-route';
 
@@ -30,11 +31,11 @@ export const TOUR_STEPS: TourStep[] = [
   {
     id: 'projects',
     eyebrow: '02 · PROYECTOS',
-    title: 'Proyectos explicados como decisiones.',
+    title: `El proyecto principal es ${portfolioContent.projects[0].name}.`,
     description:
-      'Cada caso presenta el problema, el producto, su ingeniería y evidencia comprobable. Empezamos por SpoofScope, el proyecto principal.',
+      'Abre el simulador y cambia el umbral de la alarma de un depósito. En la ficha puedes consultar el código y las pruebas con ESP32.',
     appId: 'projects',
-    route: { kind: 'project', projectId: 'spoofscope' },
+    route: { kind: 'project', projectId: portfolioContent.projects[0].id },
   },
   {
     id: 'academy',

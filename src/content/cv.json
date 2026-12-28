@@ -10,9 +10,18 @@
   },
   "projects": [
     {
+      "id": "edgeos-studio",
+      "name": "EdgeOS Studio",
+      "label": "Proyecto principal · ESP32",
+      "summary": "Editor visual y simulador de automatizaciones para ESP32 con firmware probado en QEMU.",
+      "stack": ["React", "TypeScript", "Electron", "C++", "ESP-IDF", "QEMU"],
+      "url": "https://github.com/JMDcore/esp32-edgeos-studio",
+      "featured": true
+    },
+    {
       "id": "spoofscope",
       "name": "SpoofScope",
-      "label": "Proyecto principal · Inteligencia defensiva",
+      "label": "Ciberseguridad · Inteligencia defensiva",
       "summary": "Plataforma self-hosted para observar la exposición pública de dominios, detectar señales de suplantación y conservar evidencia explicable.",
       "stack": ["React", "TypeScript", "FastAPI", "PostgreSQL", "Redis", "Docker"],
       "url": "https://github.com/JMDcore/SpoofScope",
@@ -52,15 +61,6 @@
       "summary": "Editor visual de recetas JSON para generar instaladores Setup.exe con Inno Setup.",
       "stack": ["C#", ".NET Framework 4.8", "Inno Setup", "PowerShell", "JSON"],
       "url": "https://github.com/JMDcore/Own-Installer",
-      "featured": false
-    },
-    {
-      "id": "edgeos-studio",
-      "name": "EdgeOS Studio",
-      "label": "Sistemas embebidos · ESP32",
-      "summary": "Editor visual y simulador de automatizaciones para ESP32 con firmware probado en QEMU.",
-      "stack": ["React", "TypeScript", "Electron", "C++", "ESP-IDF", "QEMU"],
-      "url": "https://github.com/JMDcore/esp32-edgeos-studio",
       "featured": false
     }
   ],

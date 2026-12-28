@@ -301,7 +301,7 @@ test('Dock motion creates a continuous neighbour wave and settles cleanly', asyn
     element.getAnimations().forEach((animation) => animation.finish());
   });
   await profile.evaluate((element) => {
-    element.getAnimations().forEach((animation) => animation.finish());
+    element.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
   });
   const profileBox = await profile.boundingBox();
   if (!profileBox) throw new Error('Profile Dock icon is not measurable');
@@ -317,7 +317,7 @@ test('Dock motion creates a continuous neighbour wave and settles cleanly', asyn
   expect(scales[2]).toBe(1);
 
   await profile.evaluate((element) => {
-    element.getAnimations().forEach((animation) => animation.finish());
+    element.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
   });
   const hoveredButtonBox = await profile.boundingBox();
   const hoveredIconBox = await profile.locator('.dock__icon-motion').boundingBox();
@@ -653,7 +653,7 @@ test('guides a visitor through real desktop apps and returns control', async ({ 
 
   await tour.getByRole('button', { name: 'Siguiente' }).click();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
-  await expect(page).toHaveURL(/#\/projects\/spoofscope$/);
+  await expect(page).toHaveURL(/#\/projects\/edgeos-studio$/);
   await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeAttached();
 
   await tour.getByRole('button', { name: 'Cerrar visita' }).click();

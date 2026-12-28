@@ -121,7 +121,7 @@ describe('primary portfolio apps', () => {
     expect(useWindowStore.getState().focusedWindowId).toBe('window-projects');
   });
 
-  it('opens SpoofScope as the principal verified project', () => {
+  it('opens EdgeOS Studio as the principal project with a playable demo', () => {
     window.history.replaceState(null, '', '#/app/projects');
 
     render(
@@ -132,18 +132,12 @@ describe('primary portfolio apps', () => {
 
     expect(screen.getByText('Proyecto 01 de 06')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
-    expect(screen.queryByText('Trabajo seleccionado.')).not.toBeInTheDocument();
-    expect(
-      within(screen.getByRole('region', { name: 'Identidad de SpoofScope' }))
-        .queryByText(/PROYECTO PRINCIPAL/),
-    ).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'SpoofScope' })).toBeInTheDocument();
-    expect(
-      screen.getByRole('img', { name: 'Centro de operaciones defensivas de SpoofScope' }),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Proyecto principal')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'EdgeOS Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Probar simulador' })).toHaveAttribute('href', '/edgeos/');
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
       'href',
-      'https://github.com/JMDcore/SpoofScope',
+      'https://github.com/JMDcore/esp32-edgeos-studio',
     );
   });
 
@@ -165,6 +159,8 @@ describe('primary portfolio apps', () => {
     expect(
       within(showcase).getByRole('list', { name: 'Capacidades destacadas de SpoofScope' }),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/proyecto principal/i)).not.toBeInTheDocument();
+    expect(screen.getByText('Proyecto 02 de 06')).toBeInTheDocument();
     expect(within(showcase).getByText('Inteligencia de dominio')).toBeInTheDocument();
     expect(within(showcase).queryByText('Operaciones de inteligencia de dominio')).not.toBeInTheDocument();
   });
@@ -217,7 +213,7 @@ describe('primary portfolio apps', () => {
     expect(within(showcase).getByText(showcaseTitle)).toBeInTheDocument();
   });
 
-  it('places HookShield second in the project catalog', () => {
+  it('leads with EdgeOS Studio and retains the relative order of the other projects', () => {
     window.history.replaceState(null, '', '#/projects/hookshield');
 
     render(
@@ -228,14 +224,14 @@ describe('primary portfolio apps', () => {
 
     const projectList = screen.getByRole('complementary', { name: 'Lista de proyectos' });
     expect(within(projectList).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      expect.stringContaining('EdgeOS Studio'),
       expect.stringContaining('SpoofScope'),
       expect.stringContaining('HookShield'),
       expect.stringContaining('ClientFlow'),
       expect.stringContaining('ChangeLens'),
       expect.stringContaining('Own-Installer'),
-      expect.stringContaining('EdgeOS Studio'),
     ]);
-    expect(screen.getByText('Proyecto 02 de 06')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 03 de 06')).toBeInTheDocument();
   });
 
   it('links every public project case study to its real repository', () => {
@@ -247,7 +243,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 04 de 06')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 05 de 06')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Ingeniería' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
       'href',
