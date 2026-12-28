@@ -143,7 +143,7 @@ test('opens the current portfolio destinations from Finder', async ({ page }) =>
   const finder = page.getByRole('dialog', { name: 'Finder' });
   const destinations = finder.getByRole('tree', { name: 'Contenido virtual' }).getByRole('treeitem');
   await expect(destinations).toHaveCount(5);
-  await expect(finder.getByRole('treeitem', { name: /Proyectos · 6 proyectos verificados/ })).toBeVisible();
+  await expect(finder.getByRole('treeitem', { name: /Proyectos · 7 proyectos verificados/ })).toBeVisible();
   await expect(finder.getByRole('treeitem', { name: /Academy · \d+ credencial(?:es)? verificada(?:s)?/ })).toBeVisible();
 
   await finder.getByRole('treeitem', { name: /Contacto · Canales profesionales/ }).click();
@@ -575,7 +575,7 @@ test('navigates through Mission Control, Spotlight and Terminal', async ({ page 
   await page.keyboard.press('Control+K');
   await expect(page.getByRole('dialog', { name: 'Spotlight' })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Buscar en el portfolio' }).fill('ClientFlow');
-  await page.getByRole('option', { name: 'Abrir ClientFlow' }).click();
+  await page.getByRole('option', { name: 'Proyecto ClientFlow' }).click();
   await expect(page).toHaveURL(/#\/projects\/clientflow$/);
   await expect(page.getByRole('heading', { name: 'ClientFlow' })).toBeVisible();
 
@@ -653,7 +653,7 @@ test('guides a visitor through real desktop apps and returns control', async ({ 
 
   await tour.getByRole('button', { name: 'Siguiente' }).click();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
-  await expect(page).toHaveURL(/#\/projects\/edgeos-studio$/);
+  await expect(page).toHaveURL(/#\/projects\/shift$/);
   await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeAttached();
 
   await tour.getByRole('button', { name: 'Cerrar visita' }).click();
@@ -681,3 +681,29 @@ test('reapplies reduced-motion settings after reload', async ({ page }) => {
 
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
 });
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 720 }, { width: 390, height: 844 }]) {
+  test(`Shift is the primary project and keeps the selected relief at ${viewport.width}px`, async ({ page }) => {
+    await skipBoot(page);
+    await page.setViewportSize(viewport);
+    await page.goto(viewport.width === 1024 ? '/#/projects/shift' : '/#/app/projects');
+    const card = page.locator('.projects-app[data-project="shift"]');
+    const first = card.locator('.projects-app__list button').first();
+    await expect(first).toContainText('Shift');
+    await expect(first).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.getByText('Proyecto principal', { exact: true })).toBeVisible();
+    await expect(card.getByRole('link', { name: /repositorio/i })).toHaveCount(0);
+    const demo = card.getByRole('link', { name: 'Probar demo' });
+    await expect(demo).toBeInViewport();
+    await expect(demo).toHaveAttribute('href', '/shift/');
+    await expect(card.getByRole('link', { name: 'Caso de estudio' })).toHaveAttribute('href', '/shift/#caso');
+    expect(await card.locator('article').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+    await card.getByRole('button', { name: /Ana Pérez/ }).click();
+    await expect(demo).toHaveAttribute('href', '/shift/#ana');
+    await expect(card.getByText('Dos noches seguidas')).toBeVisible();
+    await card.getByRole('button', { name: /Saúl Díaz/ }).click();
+    await expect(demo).toHaveAttribute('href', '/shift/');
+    await card.getByRole('button', { name: /EdgeOS Studio/ }).click();
+    await expect(page.getByRole('link', { name: 'Probar simulador' })).toHaveAttribute('href', '/edgeos/');
+  });
+}

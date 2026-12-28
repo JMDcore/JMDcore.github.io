@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101214">
+    <meta name="description" content="Prueba Shift en el Hotel Nácar. Simula una ausencia, compara relevos y publica un cuadrante de ejemplo. Un proyecto de José Miguel Díaz.">
+    <link rel="canonical" href="https://jmdcore.com/shift/">
+    <link rel="icon" type="image/svg+xml" href="./shift.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Shift · Un relevo, 34 turnos intactos">
+    <meta property="og:description" content="Resuelve una ausencia en la recepción de un hotel de Tenerife. Demo interactiva de planificación de turnos por José Miguel Díaz.">
+    <meta property="og:url" content="https://jmdcore.com/shift/">
+    <meta property="og:image" content="https://jmdcore.com/shift/social.png">
+    <meta property="og:image:alt" content="Shift. Un relevo, 34 turnos intactos. Una plaza vacante en el cuadrante semanal.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="./geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./turnos.css">
+    <title>Shift · Demo interactiva — JMDCore</title>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="frame bar">
+        <a class="wordmark" href="#demo" aria-label="Shift · Volver a la demo"><img src="./shift.svg" width="31" height="28" alt="">Shift</a>
+        <span class="edition">Demo interactiva</span>
+        <nav aria-label="Navegación principal">
+          <a id="story" href="#caso">Caso de estudio</a>
+          <a id="back" class="home" href="/#/projects/shift">JMDCore <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <button id="theme" class="icon-btn" type="button" aria-label="Modo claro"></button>
+        </nav>
+      </div>
+    </header>
+    <main id="demo" class="frame lab">
+      <button class="skip" data-act="skip">Saltar a la resolución de la ausencia</button>
+      <div class="schedule" id="schedule"></div>
+      <aside id="panel" aria-label="Resolver una ausencia"></aside>
+    </main>
+    <main id="case" class="frame story" hidden>
+      <div class="lead">
+        <div>
+          <p class="eyebrow"><i class="bars"></i> Shift · SaaS B2B</p>
+          <h1 tabindex="-1">Un relevo.<br><em>34 turnos intactos.</em></h1>
+          <p>En la recepción de un hotel de Tenerife faltan ocho horas de cobertura. ¿Cómo recuperar la noche del sábado sin mover el resto de la semana?</p>
+          <a class="primary" href="#demo">Probar demo <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="./relevo.svg" width="960" height="686" alt="La costa de Tenerife al amanecer, al atardecer y de noche">
+      </div>
+      <section>
+        <span class="chapter">01 · El problema</span>
+        <div><h2>Una baja no elimina la necesidad de cubrir el turno.</h2>
+          <p>El Hotel Nácar es un ejemplo ficticio con ocho personas, cinco plazas diarias y tres franjas. Cuando Lucía avisa de que no puede venir, quedan asignadas 272 de las 280 horas. Shift conserva la plaza vacante en un borrador y mantiene visible la última semana publicada para el equipo.</p>
+        </div>
+      </section>
+      <figure><a href="./cuadrante.png" target="_blank" rel="noopener"><img src="./cuadrante.png" loading="lazy" alt="Aplicación de Shift con la plaza vacante de Lucía y dos posibles relevos"></a>
+        <figcaption>Aplicación completa · Hotel Nácar, datos ficticios <span>Abrir la captura para ampliarla ↗</span></figcaption></figure>
+      <section>
+        <span class="chapter">02 · La decisión</span>
+        <div><h2>Saúl y Ana pueden cubrir la noche. Bruno entra a las seis.</h2>
+          <p>El motor comprueba disponibilidad, horas máximas, descansos y noches consecutivas. Saúl llega a sus 24 horas semanales y evita encadenar dos noches. Ana también cumple las reglas. Bruno tendría que iniciar su siguiente turno al terminar el anterior.</p>
+          <p>Para un relevo, Shift prueba a cada integrante del equipo y explica los descartes. Para planificar semanas completas usa una solución inicial y Timefold. La decisión de publicar sigue en manos del responsable.</p>
+        </div>
+      </section>
+      <section>
+        <span class="chapter">03 · Ingeniería</span>
+        <div><h2>Una versión para cada publicación.</h2>
+          <p>El servidor valida el horario antes de publicarlo y comprueba si otra persona modificó la misma semana. Las versiones anteriores se conservan. Cada permiso se comprueba por empresa, centro y función.</p>
+          <dl class="facts">
+            <div><dt>Interfaz</dt><dd>Angular y TypeScript</dd></div>
+            <div><dt>Servicios</dt><dd>Java y Spring Boot</dd></div>
+            <div><dt>Datos y planificación</dt><dd>PostgreSQL y Timefold</dd></div>
+            <div><dt>Verificación del producto</dt><dd>156 pruebas automatizadas</dd></div>
+          </dl>
+        </div>
+      </section>
+      <figure><a href="./centros.png" target="_blank" rel="noopener"><img src="./centros.png" loading="lazy" alt="Primeros pasos en Shift Empresas con un centro ficticio de Las Canteras"></a><figcaption>Shift Empresas · Gestión de centros en modo claro</figcaption></figure>
+      <section>
+        <span class="chapter">04 · Alcance</span>
+        <div><h2>Un producto en fase precomercial.</h2>
+          <p>Esta demo reproduce 35 ausencias posibles de una misma semana. El motor de Shift evaluó 245 candidaturas y guardó los resultados del ejemplo. Puedes explorar una ausencia cada vez. Al reiniciar vuelves al cuadrante original.</p>
+          <p>Los cambios ocurren solo en esta página. La demo no registra cuentas, envía avisos ni utiliza datos laborales reales. El código de la aplicación empresarial y el motor se mantienen privados.</p>
+          <a class="primary" href="#demo">Explorar el cuadrante <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <footer>José Miguel Díaz · JMDCore <a href="/#/projects/shift">Volver al portfolio ↗</a></footer>
+    </main>
+    <dialog aria-labelledby="modal-heading" id="modal"></dialog>
+    <div class="visually-hidden" role="status" id="announcement"></div>
+    <noscript>Activa JavaScript para probar los relevos de Shift. <a href="./cuadrante.png">Ver el cuadrante</a></noscript>
+    <script type="module" src="./turnos.js"></script>
+  </body>
+</html>

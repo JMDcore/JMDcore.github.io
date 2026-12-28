@@ -33,7 +33,7 @@ export const TOUR_STEPS: TourStep[] = [
     eyebrow: '02 · PROYECTOS',
     title: `El proyecto principal es ${portfolioContent.projects[0].name}.`,
     description:
-      'Abre el simulador y cambia el umbral de la alarma de un depósito. En la ficha puedes consultar el código y las pruebas con ESP32.',
+      'Lucía no puede cubrir el turno de noche. Compara a Saúl y Ana, elige un relevo y prueba el cambio en la demo del Hotel Nácar.',
     appId: 'projects',
     route: { kind: 'project', projectId: portfolioContent.projects[0].id },
   },

@@ -33,8 +33,8 @@ describe('GuidedTour', () => {
       .toBe(useWindowStore.getState().focusedWindowId);
 
     fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
-    expect(screen.getByRole('heading', { name: 'El proyecto principal es EdgeOS Studio.' })).toBeInTheDocument();
-    expect(window.location.hash).toBe('#/projects/edgeos-studio');
+    expect(screen.getByRole('heading', { name: 'El proyecto principal es Shift.' })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/projects/shift');
     expect(useWindowStore.getState().windows.find(({ appId }) => appId === 'projects')?.id)
       .toBe(useWindowStore.getState().focusedWindowId);
   });

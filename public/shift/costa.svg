@@ -1,0 +1,49 @@
+<svg viewBox="0 0 640 304" width="640" height="304" xmlns="http://www.w3.org/2000/svg" fill="none">
+<title>La costa de Tenerife desde el Hotel Nácar</title>
+<style>
+  #manana,#tarde {display:none}
+  #manana:target,#tarde:target {display:inline}
+  :root:has(:target) .stars {display:none}
+  :root:has(#manana:target) #sky stop:nth-child(1) {stop-color:#15577e}
+  :root:has(#manana:target) #sky stop:nth-child(2) {stop-color:#86c5d8}
+  :root:has(#manana:target) #sky stop:nth-child(3) {stop-color:#ffd5a1}
+  :root:has(#manana:target) #sea stop {stop-color:#4895aa}
+  :root:has(#manana:target) .ridge {fill:#448496}
+  :root:has(#manana:target) .hills {fill:#245774}
+  :root:has(#manana:target) .shore {fill:#122e40}
+  :root:has(#tarde:target) #sky stop:nth-child(1) {stop-color:#773954}
+  :root:has(#tarde:target) #sky stop:nth-child(2) {stop-color:#f47f5e}
+  :root:has(#tarde:target) #sky stop:nth-child(3) {stop-color:#ffbf76}
+  :root:has(#tarde:target) #sea stop {stop-color:#dc7361}
+  :root:has(#tarde:target) .ridge {fill:#b46460}
+  :root:has(#tarde:target) .hills {fill:#834353}
+  :root:has(#tarde:target) .shore {fill:#3a203b}
+</style>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#161735"/><stop offset=".46" stop-color="#57528e"/><stop offset=".69" stop-color="#dd94a0"/><stop offset=".73" stop-color="#fdce9c"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#7776ac"/><stop offset="1" stop-color="#383565"/></linearGradient>
+<path id="ray" d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z"/>
+<g id="palm">
+<path d="M-5 0Q-16 51-24 174L-2 176Q-4 60 2 0Z"/>
+<path d="M0 0Q-27-50-90-21Q-64-23-44-13L-40-18-40-12-27-6-21-9-24-5-3 4Q-39-10-72 44L-49 30-45 21-45 28-28 17-22 8-22 14-1 5Q-39 24-23 84Q-17 57-10 42L-12 30-7 35 6 3Q20 21 24 44L26 40 31 64Q49 21 8 0Q40 4 55 18L57 13 61 21 86 41Q78 3 39-2L14-5Q28-17 51-19L54-25 57-21 73-25Q40-46 6-9Q14-41 31-63Q-10-51 0-11Q-16-50-55-53Q-17-25 0 0Z"/>
+</g>
+<g id="town" fill="#ffc48e"><rect x="0" y="0" width="6" height="2"/><rect x="13" y="-3" width="3" height="2"/><rect x="23" y="1" width="4" height="3"/><rect x="31" y="1" width="7" height="2"/><rect x="55" y="-3" width="6" height="3"/><rect x="48" y="0" width="4" height="2"/><rect x="70" y="0" width="2" height="2"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v304H0z"/>
+<circle id="manana" cx="464" cy="127" r="44" fill="#ffefbe"/>
+<circle id="tarde" cx="455" cy="99" r="48" fill="#ffe5ab"/>
+<g class="stars" fill="#e1dcff"><path transform="translate(-51 -5)" d="M514 45a37 37 0 1 0 45 45 43 43 0 0 1-45-45Z"/>
+<use href="#ray" x="416" y="91"/><use href="#ray" x="570" y="47"/><use href="#ray" x="273" y="72"/>
+<path d="M344 39h3v3h-3zm80 11h2v2h-2zm51-29h2v2h-2zm120 62h2v2h-2zM391 119h2v2h-2zm-15-47h2v2h-2zm-88 41h2v2h-2zm251-64h3v3h-3zM303 23h2v2h-2z"/>
+</g>
+<path fill="#f3c6c1" opacity=".37" d="M198 134h83l44 3-110 1zm226 12 50-7 130 5zm67 7h44v2h-44z"/>
+<path fill="url(#sea)" d="M0 214h640v90H0z"/>
+<path class="ridge" fill="#595781" d="M0 87 125 116 242 132 294 152 344 138 354 132 364 133 379 142 395 157 423 167 430 177 459 182 481 192 515 201 559 214H0z"/>
+<path fill="#a090b4" d="m318 152 36-20 10 1 16 11 15 13 12 5-27-8-4-4-9 2-9-11-3 4-5-5Z"/>
+<path class="hills" fill="#3c3968" d="m0 153 126-24 83-23L299 172 363 181 399 197 440 201 498 214H0z"/>
+<path fill="#28274e" d="m0 155 150 7 70 17 51 24 66-6 53 15 54 4-12 4H0z"/>
+<use href="#town" x="370" y="210"/><use href="#town" x="446" y="209"/><use href="#town" x="294" y="205"/>
+<path stroke="#d4b3ce" stroke-width="2" opacity=".8" d="M386 233h102m18-6h36m-14-6h-27m-22 22h22m-83 9h52m-86 7h41m53-23h47m-80 32h43m-172-34h47m54 45h28m54-22h-27"/>
+<g class="shore" fill="#171833"><path d="M0 208q95-27 192 12t172 33l40 6-148 45H0zm270 96 181-17 49-22 22-4 59-33 59-13v89z"/>
+<use href="#palm" transform="translate(595 156) rotate(9) scale(1.09)"/><use href="#palm" transform="translate(527 219) rotate(19) scale(.62)"/><use href="#palm" transform="translate(330 231) rotate(-13) scale(.54)"/></g>
+</svg>

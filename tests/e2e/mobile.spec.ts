@@ -41,7 +41,7 @@ test('uses the adaptive home and full-screen app views', async ({ page }) => {
 
   await page.getByRole('navigation', { name: 'Todas las aplicaciones' }).getByRole('button', { name: 'Abrir Proyectos' }).click();
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'EdgeOS Studio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Shift' })).toBeVisible();
 });
 
 test('keeps the credential library focused and contained on mobile', async ({ page }) => {
@@ -71,7 +71,7 @@ test('keeps Finder destinations contained and usable on mobile', async ({ page }
   const finder = page.getByRole('main', { name: 'Aplicación Finder' });
   const destinations = finder.getByRole('tree', { name: 'Contenido virtual' }).getByRole('treeitem');
   await expect(destinations).toHaveCount(5);
-  await expect(finder.getByRole('treeitem', { name: /Proyectos · 6 proyectos verificados/ })).toBeVisible();
+  await expect(finder.getByRole('treeitem', { name: /Proyectos · 7 proyectos verificados/ })).toBeVisible();
 
   expect(await finder.locator('.finder-app').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     await finder.locator('.finder-app').evaluate((element) => element.clientWidth),
@@ -110,7 +110,7 @@ test('guides a mobile visitor and leaves normal navigation available', async ({ 
   await expect(tour).toBeVisible();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
-  await expect(page).toHaveURL(/#\/projects\/edgeos-studio$/);
+  await expect(page).toHaveURL(/#\/projects\/shift$/);
 
   await tour.getByRole('button', { name: 'Cerrar visita' }).click();
   await expect(page.getByRole('main', { name: 'Aplicación Proyectos' })).toBeVisible();
