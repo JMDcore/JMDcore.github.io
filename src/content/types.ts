@@ -8,7 +8,7 @@ export interface ProfileContent {
   focus: string[];
 }
 
-export interface Project {
+interface ProjectDetails {
   id: string;
   name: string;
   category: string;
@@ -26,9 +26,12 @@ export interface Project {
     signals: string[];
   };
   stack: string[];
-  repositoryUrl: string;
-  demoUrl?: string;
 }
+
+export type Project = ProjectDetails & (
+  | { repositoryUrl: string; demoUrl?: string; caseStudyUrl?: never }
+  | { repositoryUrl?: never; demoUrl: string; caseStudyUrl: string }
+);
 
 export interface Credential {
   id: string;

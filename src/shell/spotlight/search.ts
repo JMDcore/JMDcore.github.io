@@ -68,7 +68,7 @@ export function buildSearchIndex(content: PortfolioContent): SearchDocument[] {
     kind: 'project',
     label: project.name,
     description: project.summary,
-    keywords: [project.category, project.status, project.problem, ...project.stack],
+    keywords: [project.category, project.status, project.problem, ...project.identity.signals, ...project.stack],
     route: { kind: 'project', projectId: project.id },
   }));
   const credentials = content.credentials.map<SearchDocument>((credential) => ({

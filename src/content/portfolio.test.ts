@@ -5,6 +5,7 @@ describe('portfolioContent', () => {
   it('keeps the verified Spanish portfolio identity and project catalog', () => {
     expect(portfolioContent.locale).toBe('es');
     expect(portfolioContent.projects.map(({ id }) => id)).toEqual([
+      'shift',
       'edgeos-studio',
       'spoofscope',
       'hookshield',
@@ -12,7 +13,15 @@ describe('portfolioContent', () => {
       'changelens',
       'own-installer',
     ]);
-    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(6);
+    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(7);
+    expect(portfolioContent.projects[0]).toMatchObject({
+      id: 'shift', demoUrl: '/shift/', caseStudyUrl: '/shift/#caso',
+    });
+    expect(portfolioContent.projects[0]).not.toHaveProperty('repositoryUrl');
+    expect(portfolioContent.cv.projects[0].url).toBe('https://jmdcore.com/shift/');
+    expect(portfolioContent.projects.slice(1).every(({ repositoryUrl }) =>
+      repositoryUrl?.startsWith('https://github.com/JMDcore/'),
+    )).toBe(true);
     expect(portfolioContent.projects.find(({ id }) => id === 'edgeos-studio')).toMatchObject({
       repositoryUrl: 'https://github.com/JMDcore/esp32-edgeos-studio',
       demoUrl: '/edgeos/',
@@ -38,6 +47,7 @@ describe('portfolioContent', () => {
     expect(cv).not.toHaveProperty('experience');
     expect(cv).not.toHaveProperty('languages');
     expect((cv.projects as Array<{ name: string }>).map(({ name }) => name)).toEqual([
+      'Shift',
       'EdgeOS Studio',
       'SpoofScope',
       'HookShield',
@@ -131,7 +141,7 @@ describe('portfolioContent', () => {
       project.engineering,
       project.image,
       project.imageAlt,
-      project.repositoryUrl,
+      project.repositoryUrl ?? project.caseStudyUrl,
       project.identity.label,
       project.identity.frameLabel,
       ...project.identity.signals,

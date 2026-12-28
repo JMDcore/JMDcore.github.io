@@ -15,6 +15,13 @@ describe('portfolio search', () => {
     expect(results.some(({ id }) => id === 'project-changelens')).toBe(true);
   });
 
+  it.each(['Shift', 'saul diaz', 'hotel nacar', 'turno de noche', 'cuadrante'])(
+    'routes %s to the Shift project without linking a repository',
+    (query) => {
+      expect(searchPortfolio(query, index)[0].route).toEqual({ kind: 'project', projectId: 'shift' });
+    },
+  );
+
   it('ranks an exact project match first', () => {
     expect(searchPortfolio('clientflow', index)[0]).toMatchObject({
       id: 'project-clientflow',
@@ -50,7 +57,7 @@ describe('advanced desktop navigation', () => {
     fireEvent.click(within(screen.getByRole('toolbar', { name: 'Barra de menú' })).getByRole('button', { name: 'Abrir Spotlight' }));
     const search = screen.getByRole('searchbox', { name: 'Buscar en el portfolio' });
     fireEvent.change(search, { target: { value: 'ClientFlow' } });
-    fireEvent.click(screen.getByRole('option', { name: /Abrir ClientFlow/ }));
+    fireEvent.click(screen.getByRole('option', { name: /Proyecto ClientFlow/ }));
 
     expect(window.location.hash).toBe('#/projects/clientflow');
     expect(screen.queryByRole('dialog', { name: 'Spotlight' })).not.toBeInTheDocument();

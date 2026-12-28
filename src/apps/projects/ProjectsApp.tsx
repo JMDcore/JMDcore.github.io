@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Columns3, Diff, ExternalLink, PackageCheck, Radar, ShieldCheck } from 'lucide-react';
+import { ShiftMark, ShiftShowcase, type Relief } from './ShiftShowcase';
 import { EdgeOSShowcase } from './EdgeOSShowcase';
 import { portfolioContent } from '../../content/portfolio';
 import { usePortfolioRoute } from '../../routing/PortfolioRouter';
@@ -14,6 +15,9 @@ export function ProjectsApp() {
     portfolioContent.projects.find(({ id }) => id === selectedId) ??
     portfolioContent.projects[0];
   const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
+  const isShift = selected.id === 'shift';
+  const [relief, setRelief] = useState<Relief>('saul');
+  const demo = isShift && relief === 'ana' ? `${selected.demoUrl}#ana` : selected.demoUrl;
   const isSpoofScopeProject = selected.id === 'spoofscope';
   const isClientFlowProject = selected.id === 'clientflow';
   const isHookShieldProject = selected.id === 'hookshield';
@@ -72,28 +76,35 @@ export function ProjectsApp() {
         <div className="projects-app__heading">
           <div>
             <p className="app-eyebrow">{selected.category}</p>
-            <h1>{selected.name}</h1>
+            <h1>{isShift && <ShiftMark />}{selected.name}</h1>
           </div>
-          <div className={selected.demoUrl ? 'edgeos-actions' : 'projects-app__links'}>
-            {selected.demoUrl && (
-              <a className="edgeos-launch" href={selected.demoUrl} target="_blank" rel="noreferrer">
-                Probar simulador <ArrowUpRight size={16} aria-hidden="true" />
+          <div className={isShift ? 'shift-actions' : demo ? 'edgeos-actions' : 'projects-app__links'}>
+            {demo && (
+              <a className={isShift ? 'shift-launch' : 'edgeos-launch'} href={demo} target="_blank" rel="noreferrer">
+                {isShift ? 'Probar demo' : 'Probar simulador'} <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             )}
-            <a
-              className="projects-app__repository-link"
-              href={selected.repositoryUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Abrir repositorio de ${selected.name}`}
-            >
-              Abrir repositorio <ExternalLink size={14} />
-            </a>
+            {selected.caseStudyUrl && (
+              <a href={selected.caseStudyUrl} target="_blank" rel="noreferrer">
+                Caso de estudio <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+            {selected.repositoryUrl && (
+              <a
+                className="projects-app__repository-link"
+                href={selected.repositoryUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Abrir repositorio de ${selected.name}`}
+              >
+                Abrir repositorio <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
         <p className="projects-app__summary">{selected.summary}</p>
 
-        {selected.id !== 'edgeos-studio' && (
+        {!isShift && selected.id !== 'edgeos-studio' && (
           <section
             className="projects-app__identity"
             aria-label={`Identidad de ${selected.name}`}
@@ -109,7 +120,9 @@ export function ProjectsApp() {
           </section>
         )}
 
-        {selected.id === 'edgeos-studio' ? (
+        {isShift ? (
+          <ShiftShowcase project={selected} selected={relief} onSelect={setRelief} />
+        ) : selected.id === 'edgeos-studio' ? (
           <EdgeOSShowcase project={selected} />
         ) : isSpoofScopeProject ? (
           <section

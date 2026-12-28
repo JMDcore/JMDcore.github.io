@@ -121,7 +121,7 @@ describe('primary portfolio apps', () => {
     expect(useWindowStore.getState().focusedWindowId).toBe('window-projects');
   });
 
-  it('opens EdgeOS Studio as the principal project with a playable demo', () => {
+  it('opens Shift first and preserves the chosen relief in its public demo link', () => {
     window.history.replaceState(null, '', '#/app/projects');
 
     render(
@@ -130,9 +130,25 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 01 de 06')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 01 de 07')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
     expect(screen.getByText('Proyecto principal')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Shift' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /repositorio/i })).not.toBeInTheDocument();
+    const demo = screen.getByRole('link', { name: 'Probar demo' });
+    expect(demo).toHaveAttribute('href', '/shift/');
+    fireEvent.click(screen.getByRole('button', { name: /Ana Pérez/ }));
+    expect(demo).toHaveAttribute('href', '/shift/#ana');
+    expect(screen.getByText('Dos noches seguidas')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Caso de estudio' })).toHaveAttribute('href', '/shift/#caso');
+    fireEvent.click(screen.getByRole('button', { name: /Saúl Díaz/ }));
+    expect(demo).toHaveAttribute('href', '/shift/');
+  });
+
+  it('keeps the EdgeOS Studio simulator and its source available as project two', () => {
+    window.history.replaceState(null, '', '#/projects/edgeos-studio');
+    render(<PortfolioRouter><ProjectsApp /></PortfolioRouter>);
+    expect(screen.getByText('Proyecto 02 de 07')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'EdgeOS Studio' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Probar simulador' })).toHaveAttribute('href', '/edgeos/');
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
@@ -160,7 +176,7 @@ describe('primary portfolio apps', () => {
       within(showcase).getByRole('list', { name: 'Capacidades destacadas de SpoofScope' }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/proyecto principal/i)).not.toBeInTheDocument();
-    expect(screen.getByText('Proyecto 02 de 06')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 03 de 07')).toBeInTheDocument();
     expect(within(showcase).getByText('Inteligencia de dominio')).toBeInTheDocument();
     expect(within(showcase).queryByText('Operaciones de inteligencia de dominio')).not.toBeInTheDocument();
   });
@@ -213,7 +229,7 @@ describe('primary portfolio apps', () => {
     expect(within(showcase).getByText(showcaseTitle)).toBeInTheDocument();
   });
 
-  it('leads with EdgeOS Studio and retains the relative order of the other projects', () => {
+  it('leads with Shift and retains the relative order of the other projects', () => {
     window.history.replaceState(null, '', '#/projects/hookshield');
 
     render(
@@ -224,6 +240,7 @@ describe('primary portfolio apps', () => {
 
     const projectList = screen.getByRole('complementary', { name: 'Lista de proyectos' });
     expect(within(projectList).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      expect.stringContaining('Shift'),
       expect.stringContaining('EdgeOS Studio'),
       expect.stringContaining('SpoofScope'),
       expect.stringContaining('HookShield'),
@@ -231,7 +248,7 @@ describe('primary portfolio apps', () => {
       expect.stringContaining('ChangeLens'),
       expect.stringContaining('Own-Installer'),
     ]);
-    expect(screen.getByText('Proyecto 03 de 06')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 04 de 07')).toBeInTheDocument();
   });
 
   it('links every public project case study to its real repository', () => {
@@ -243,7 +260,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 05 de 06')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 06 de 07')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Ingeniería' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
       'href',
