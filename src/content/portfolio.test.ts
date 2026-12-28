@@ -5,8 +5,8 @@ describe('portfolioContent', () => {
   it('keeps the verified Spanish portfolio identity and project catalog', () => {
     expect(portfolioContent.locale).toBe('es');
     expect(portfolioContent.projects.map(({ id }) => id)).toEqual([
-      'shift',
       'edgeos-studio',
+      'shift',
       'spoofscope',
       'hookshield',
       'clientflow',
@@ -14,15 +14,16 @@ describe('portfolioContent', () => {
       'own-installer',
     ]);
     expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(7);
-    expect(portfolioContent.projects[0]).toMatchObject({
+    expect(portfolioContent.projects[1]).toMatchObject({
       id: 'shift', demoUrl: '/shift/', caseStudyUrl: '/shift/#caso',
     });
-    expect(portfolioContent.projects[0]).not.toHaveProperty('repositoryUrl');
-    expect(portfolioContent.cv.projects[0].url).toBe('https://jmdcore.com/shift/');
-    expect(portfolioContent.projects.slice(1).every(({ repositoryUrl }) =>
+    expect(portfolioContent.projects[1]).not.toHaveProperty('repositoryUrl');
+    expect(portfolioContent.cv.projects[1].url).toBe('https://jmdcore.com/shift/');
+    expect(portfolioContent.projects.filter(({ id }) => id !== 'shift').every(({ repositoryUrl }) =>
       repositoryUrl?.startsWith('https://github.com/JMDcore/'),
     )).toBe(true);
-    expect(portfolioContent.projects.find(({ id }) => id === 'edgeos-studio')).toMatchObject({
+    expect(portfolioContent.projects[0]).toMatchObject({
+      id: 'edgeos-studio',
       repositoryUrl: 'https://github.com/JMDcore/esp32-edgeos-studio',
       demoUrl: '/edgeos/',
     });
@@ -40,6 +41,7 @@ describe('portfolioContent', () => {
     });
     expect(portfolioContent.cv.projects[0]).toMatchObject({
       id: portfolioContent.projects[0].id,
+      label: 'Proyecto principal · ESP32',
       featured: true,
     });
     expect(cv).not.toHaveProperty('available');
@@ -47,8 +49,8 @@ describe('portfolioContent', () => {
     expect(cv).not.toHaveProperty('experience');
     expect(cv).not.toHaveProperty('languages');
     expect((cv.projects as Array<{ name: string }>).map(({ name }) => name)).toEqual([
-      'Shift',
       'EdgeOS Studio',
+      'Shift',
       'SpoofScope',
       'HookShield',
       'ClientFlow',
