@@ -14,7 +14,7 @@ export function ProjectsApp() {
     portfolioContent.projects.find(({ id }) => id === selectedId) ??
     portfolioContent.projects[0];
   const selectedIndex = portfolioContent.projects.findIndex(({ id }) => id === selected.id);
-  const isPrincipalProject = selected.id === 'spoofscope';
+  const isSpoofScopeProject = selected.id === 'spoofscope';
   const isClientFlowProject = selected.id === 'clientflow';
   const isHookShieldProject = selected.id === 'hookshield';
   const isChangeLensProject = selected.id === 'changelens';
@@ -67,7 +67,7 @@ export function ProjectsApp() {
       <article ref={detail} className="projects-app__detail">
         <div className="projects-app__meta">
           <p>Proyecto {projectPosition} de {projectCount}</p>
-          <div className="projects-app__status"><span />{selected.status}</div>
+          <div className="projects-app__status"><span />{selectedIndex === 0 ? 'Proyecto principal' : selected.status}</div>
         </div>
         <div className="projects-app__heading">
           <div>
@@ -111,14 +111,14 @@ export function ProjectsApp() {
 
         {selected.id === 'edgeos-studio' ? (
           <EdgeOSShowcase project={selected} />
-        ) : isPrincipalProject ? (
+        ) : isSpoofScopeProject ? (
           <section
             className="projects-app__showcase"
             aria-label="Presentación destacada de SpoofScope"
           >
             <header className="projects-app__showcase-header">
               <div>
-                <span>PROYECTO PRINCIPAL</span>
+                <span>CIBERSEGURIDAD</span>
                 <strong>Inteligencia de dominio</strong>
               </div>
               <span className="projects-app__showcase-verification">

@@ -5,12 +5,12 @@ describe('portfolioContent', () => {
   it('keeps the verified Spanish portfolio identity and project catalog', () => {
     expect(portfolioContent.locale).toBe('es');
     expect(portfolioContent.projects.map(({ id }) => id)).toEqual([
+      'edgeos-studio',
       'spoofscope',
       'hookshield',
       'clientflow',
       'changelens',
       'own-installer',
-      'edgeos-studio',
     ]);
     expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(6);
     expect(portfolioContent.projects.find(({ id }) => id === 'edgeos-studio')).toMatchObject({
@@ -29,17 +29,21 @@ describe('portfolioContent', () => {
       title: 'Desarrollo de software · IA aplicada · Automatización',
       location: 'Tenerife, Islas Canarias',
     });
+    expect(portfolioContent.cv.projects[0]).toMatchObject({
+      id: portfolioContent.projects[0].id,
+      featured: true,
+    });
     expect(cv).not.toHaveProperty('available');
     expect(cv).not.toHaveProperty('downloadUrl');
     expect(cv).not.toHaveProperty('experience');
     expect(cv).not.toHaveProperty('languages');
     expect((cv.projects as Array<{ name: string }>).map(({ name }) => name)).toEqual([
+      'EdgeOS Studio',
       'SpoofScope',
       'HookShield',
       'ClientFlow',
       'ChangeLens',
       'Own-Installer',
-      'EdgeOS Studio',
     ]);
   });
 

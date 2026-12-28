@@ -27,6 +27,35 @@ export const portfolioContent: PortfolioContent = {
   },
   projects: [
     {
+      id: 'edgeos-studio',
+      name: 'EdgeOS Studio',
+      category: 'Sistemas embebidos · ESP32',
+      status: 'Demo interactiva',
+      summary:
+        'Diseña automatizaciones para ESP32 con un editor visual. Prueba la alarma de un depósito en tu navegador, sin conectar una placa.',
+      problem:
+        'Una alarma mal calibrada puede pasar inadvertida si solo se comprueba la salida analógica del sensor.',
+      solution:
+        'El editor conecta sensores, condiciones y salidas. El simulador reproduce lecturas y comprueba tanto la señal como el aviso esperado.',
+      engineering:
+        'El simulador en TypeScript y el firmware en C++ interpretan el mismo flujo JSON. La versión de escritorio permite desplegarlo en QEMU.',
+      evidence: [
+        '31 comprobaciones en cinco escenarios de simulación',
+        'Diez pruebas de paridad entre TypeScript y C++',
+        'Firmware para ESP32 y ESP32-S3 ejecutado en QEMU',
+      ],
+      image: edgeOSImage,
+      imageAlt: 'Señales del sensor y de la salida de Estación de nivel en EdgeOS Studio',
+      identity: {
+        label: 'SIMULADOR PARA ESP32',
+        frameLabel: 'Estación de nivel',
+        signals: ['Lectura ADC', 'Umbral', 'Salida DAC'],
+      },
+      stack: ['React', 'TypeScript', 'Electron', 'C++', 'ESP-IDF', 'QEMU'],
+      repositoryUrl: 'https://github.com/JMDcore/esp32-edgeos-studio',
+      demoUrl: '/edgeos/',
+    },
+    {
       id: 'spoofscope',
       name: 'SpoofScope',
       category: 'Ciberseguridad · Inteligencia defensiva',
@@ -166,35 +195,6 @@ export const portfolioContent: PortfolioContent = {
       stack: ['C#', '.NET Framework 4.8', 'Inno Setup', 'PowerShell', 'JSON', 'GitHub Actions'],
       repositoryUrl: 'https://github.com/JMDcore/Own-Installer',
     },
-    {
-      id: 'edgeos-studio',
-      name: 'EdgeOS Studio',
-      category: 'Sistemas embebidos · ESP32',
-      status: 'Demo interactiva',
-      summary:
-        'Prueba una alarma de nivel sin conectar una placa. Cambia el umbral del depósito y observa qué ocurre con la señal y el aviso.',
-      problem:
-        'Una alarma mal calibrada puede pasar inadvertida si solo se comprueba la salida analógica del sensor.',
-      solution:
-        'El editor conecta sensores, condiciones y salidas. El simulador reproduce lecturas y comprueba tanto la señal como el aviso esperado.',
-      engineering:
-        'El simulador en TypeScript y el firmware en C++ interpretan el mismo flujo JSON. La versión de escritorio permite desplegarlo en QEMU.',
-      evidence: [
-        '31 comprobaciones en cinco escenarios de simulación',
-        'Diez pruebas de paridad entre TypeScript y C++',
-        'Firmware para ESP32 y ESP32-S3 ejecutado en QEMU',
-      ],
-      image: edgeOSImage,
-      imageAlt: 'Señales del sensor y de la salida de Estación de nivel en EdgeOS Studio',
-      identity: {
-        label: 'SIMULADOR PARA ESP32',
-        frameLabel: 'Estación de nivel',
-        signals: ['Lectura ADC', 'Umbral', 'Salida DAC'],
-      },
-      stack: ['React', 'TypeScript', 'Electron', 'C++', 'ESP-IDF', 'QEMU'],
-      repositoryUrl: 'https://github.com/JMDcore/esp32-edgeos-studio',
-      demoUrl: '/edgeos/',
-    },
   ],
   credentials: academyCredentials,
   timeline: [
@@ -208,10 +208,20 @@ export const portfolioContent: PortfolioContent = {
       kind: 'education',
     },
     {
+      id: 'edgeos-studio',
+      date: 'Dic 2026',
+      sortOrder: 20261228,
+      title: 'EdgeOS Studio · automatización para ESP32',
+      description: 'Editor de flujos y simulador de sensores con firmware probado en QEMU.',
+      evidence: 'Simulador interactivo y código en GitHub',
+      kind: 'project',
+      projectId: 'edgeos-studio',
+    },
+    {
       id: 'spoofscope',
       date: '27 sep 2026',
       sortOrder: 20260927,
-      title: 'SpoofScope · proyecto principal',
+      title: 'SpoofScope · inteligencia defensiva',
       description:
         'Inteligencia defensiva para observar la exposición pública de dominios y conservar evidencia explicable.',
       evidence: 'Repositorio público · GitHub',
@@ -261,16 +271,6 @@ export const portfolioContent: PortfolioContent = {
       evidence: 'Repositorio público · GitHub',
       kind: 'project',
       projectId: 'own-installer',
-    },
-    {
-      id: 'edgeos-studio',
-      date: 'Dic 2026',
-      sortOrder: 20261228,
-      title: 'EdgeOS Studio · automatización para ESP32',
-      description: 'Editor de flujos y simulador de sensores con firmware probado en QEMU.',
-      evidence: 'Simulador interactivo y código en GitHub',
-      kind: 'project',
-      projectId: 'edgeos-studio',
     },
     {
       id: 'google-large-language-models',
