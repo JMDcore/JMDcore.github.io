@@ -1,0 +1,188 @@
+/* Keep the full project list accessible in small desktop windows. */
+.window-frame[data-app='projects'] .projects-app__sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.desktop-workspace:has(.window-frame--active .edgeos) .desktop-contact-widget {
+  z-index: 0;
+}
+
+.window-frame .projects-app[data-project='edgeos-studio'] .projects-app__detail {
+  padding-bottom: 100px;
+}
+
+.projects-app[data-project='edgeos-studio'] {
+  --project-accent: #ff6b39;
+  --project-accent-strong: #ff8e63;
+  --project-active: #202327;
+  --project-active-ink: #fff;
+  --edge-rule: #3c4147;
+  --edge-ink: #f5f6f7;
+  --edge-muted: #bbc0c7;
+}
+
+.projects-app[data-project='edgeos-studio'] .projects-app__detail {
+  padding: clamp(22px, 3.2vw, 42px);
+  color: var(--edge-ink);
+  background: #16191c;
+  container: edge-detail / inline-size;
+}
+
+.projects-app[data-project='edgeos-studio'] :is(.projects-app__meta > p, .projects-app__summary,
+  .projects-app__case-study section > p:last-child, .projects-app__evidence li,
+  .projects-app__technology-heading > span) {
+  color: var(--edge-muted);
+}
+
+.projects-app[data-project='edgeos-studio'] :is(.projects-app__status, .app-eyebrow) {
+  color: var(--project-accent-strong);
+}
+
+.projects-app[data-project='edgeos-studio'] .projects-app__heading {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  gap: 16px;
+}
+
+.projects-app[data-project='edgeos-studio'] .projects-app__heading h1 {
+  font-size: clamp(2rem, 8.2cqi, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+
+.projects-app[data-project='edgeos-studio'] :is(.projects-app__heading h1, .projects-app__detail h2,
+  .projects-app__footer li strong, .projects-app__repository-link) {
+  color: var(--edge-ink);
+}
+
+.projects-app[data-project='edgeos-studio'] :is(.projects-app__repository-link,
+  .projects-app__footer, .projects-app__evidence) {
+  border-color: var(--edge-rule);
+  background: #1e2125;
+  border-radius: 7px;
+}
+
+.projects-app[data-project='edgeos-studio'] .projects-app__repository-link {
+  min-height: 42px;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.projects-app[data-project='edgeos-studio'] .projects-app__repository-link:hover {
+  border-color: var(--project-accent);
+}
+
+.projects-app[data-project='edgeos-studio'] :is(.projects-app__case-study section, .projects-app__footer li) {
+  border-color: var(--edge-rule);
+}
+
+.projects-app[data-project='edgeos-studio'] .projects-app__detail a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.projects-app__links { display: contents; }
+
+.edgeos-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.edgeos {
+  margin-top: 18px;
+  border-top: 1px solid var(--edge-rule);
+}
+
+.edgeos header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0;
+}
+
+.edgeos header > div {
+  display: grid;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.edgeos header small {
+  color: var(--edge-muted);
+  font: 600 0.6rem/1.2 "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.095em;
+}
+
+.edgeos header strong {
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+}
+
+.edgeos-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  border-radius: 6px;
+  padding: 0 15px;
+  background: var(--project-accent);
+  color: #141414;
+  font-size: 0.82rem;
+  font-weight: 720;
+  text-decoration: none;
+}
+
+.edgeos-launch:hover { background: #ff905f; }
+
+.edgeos__screen {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--edge-rule);
+  border-radius: 7px;
+}
+
+.edgeos ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.edgeos li { display: grid; gap: 5px; }
+.edgeos li + li { border-left: 1px solid var(--edge-rule); padding-left: 4cqi; }
+.edgeos li span { color: var(--edge-muted); font-size: 0.73rem; }
+.edgeos li strong { font: 500 1.35rem/1.2 ui-monospace, monospace; }
+.edgeos li:nth-child(2) strong { color: var(--project-accent-strong); }
+
+.edgeos p {
+  margin: 0;
+  color: var(--edge-muted);
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
+@container edge-detail (max-width: 430px) {
+  .projects-app__detail .projects-app__technology-heading { flex-wrap: wrap; }
+  .projects-app__detail .projects-app__meta { flex-wrap: wrap; gap: 7px; }
+  .projects-app__detail :is(.projects-app__case-study, .projects-app__evidence) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .projects-app__detail .projects-app__footer ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container edge-detail (max-width: 316px) {
+  .edgeos-actions { gap: 6px; width: 100%; }
+  .edgeos-actions a { width: 100%; justify-content: center; }
+  .edgeos li span { font-size: 0.64rem; }
+  .projects-app__detail .projects-app__footer ul { grid-template-columns: 1fr; }
+  .projects-app__detail .projects-app__technology-heading { gap: 0.5rem; }
+  .projects-app__detail .projects-app__technology-heading > span { display: none; }
+}

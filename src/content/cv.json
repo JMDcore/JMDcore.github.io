@@ -53,6 +53,15 @@
       "stack": ["C#", ".NET Framework 4.8", "Inno Setup", "PowerShell", "JSON"],
       "url": "https://github.com/JMDcore/Own-Installer",
       "featured": false
+    },
+    {
+      "id": "edgeos-studio",
+      "name": "EdgeOS Studio",
+      "label": "Sistemas embebidos · ESP32",
+      "summary": "Editor visual y simulador de automatizaciones para ESP32 con firmware probado en QEMU.",
+      "stack": ["React", "TypeScript", "Electron", "C++", "ESP-IDF", "QEMU"],
+      "url": "https://github.com/JMDcore/esp32-edgeos-studio",
+      "featured": false
     }
   ],
   "skillGroups": [

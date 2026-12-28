@@ -1,4 +1,6 @@
-import { Check, Columns3, Diff, ExternalLink, PackageCheck, Radar, ShieldCheck } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowUpRight, Check, Columns3, Diff, ExternalLink, PackageCheck, Radar, ShieldCheck } from 'lucide-react';
+import { EdgeOSShowcase } from './EdgeOSShowcase';
 import { portfolioContent } from '../../content/portfolio';
 import { usePortfolioRoute } from '../../routing/PortfolioRouter';
 import { navigateToRoute } from '../../routing/portfolio-route';
@@ -17,6 +19,14 @@ export function ProjectsApp() {
   const isHookShieldProject = selected.id === 'hookshield';
   const isChangeLensProject = selected.id === 'changelens';
   const isOwnInstallerProject = selected.id === 'own-installer';
+  const detail = useRef<HTMLElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (detail.current) detail.current.scrollTop = 0;
+    list.current?.querySelector('.is-active')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [selected.id]);
+
   const projectPosition = (selectedIndex + 1).toString().padStart(2, '0');
   const projectCount = portfolioContent.projects.length.toString().padStart(2, '0');
   const ProjectIcon = {
@@ -31,7 +41,7 @@ export function ProjectsApp() {
     <div className="os-app projects-app" data-project={selected.id}>
       <aside className="projects-app__sidebar" aria-label="Lista de proyectos">
         <h2>Proyectos</h2>
-        <div className="projects-app__list">
+        <div ref={list} className="projects-app__list">
           {portfolioContent.projects.map((project, index) => (
             <button
               type="button"
@@ -54,7 +64,7 @@ export function ProjectsApp() {
           ))}
         </div>
       </aside>
-      <article className="projects-app__detail">
+      <article ref={detail} className="projects-app__detail">
         <div className="projects-app__meta">
           <p>Proyecto {projectPosition} de {projectCount}</p>
           <div className="projects-app__status"><span />{selected.status}</div>
@@ -64,33 +74,44 @@ export function ProjectsApp() {
             <p className="app-eyebrow">{selected.category}</p>
             <h1>{selected.name}</h1>
           </div>
-          <a
-            className="projects-app__repository-link"
-            href={selected.repositoryUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Abrir repositorio de ${selected.name}`}
-          >
-            Abrir repositorio <ExternalLink size={14} />
-          </a>
+          <div className={selected.demoUrl ? 'edgeos-actions' : 'projects-app__links'}>
+            {selected.demoUrl && (
+              <a className="edgeos-launch" href={selected.demoUrl} target="_blank" rel="noreferrer">
+                Probar simulador <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
+            <a
+              className="projects-app__repository-link"
+              href={selected.repositoryUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Abrir repositorio de ${selected.name}`}
+            >
+              Abrir repositorio <ExternalLink size={14} />
+            </a>
+          </div>
         </div>
         <p className="projects-app__summary">{selected.summary}</p>
 
-        <section
-          className="projects-app__identity"
-          aria-label={`Identidad de ${selected.name}`}
-        >
-          <div className="projects-app__identity-intro">
-            <span className="projects-app__identity-icon" aria-hidden="true">
-              <ProjectIcon size={22} strokeWidth={1.7} />
-            </span>
-            <div>
-              <strong>{selected.identity.label}</strong>
+        {selected.id !== 'edgeos-studio' && (
+          <section
+            className="projects-app__identity"
+            aria-label={`Identidad de ${selected.name}`}
+          >
+            <div className="projects-app__identity-intro">
+              <span className="projects-app__identity-icon" aria-hidden="true">
+                <ProjectIcon size={22} strokeWidth={1.7} />
+              </span>
+              <div>
+                <strong>{selected.identity.label}</strong>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {isPrincipalProject ? (
+        {selected.id === 'edgeos-studio' ? (
+          <EdgeOSShowcase project={selected} />
+        ) : isPrincipalProject ? (
           <section
             className="projects-app__showcase"
             aria-label="Presentación destacada de SpoofScope"

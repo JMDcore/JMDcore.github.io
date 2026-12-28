@@ -10,8 +10,13 @@ describe('portfolioContent', () => {
       'clientflow',
       'changelens',
       'own-installer',
+      'edgeos-studio',
     ]);
-    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(5);
+    expect(new Set(portfolioContent.projects.map(({ id }) => id)).size).toBe(6);
+    expect(portfolioContent.projects.find(({ id }) => id === 'edgeos-studio')).toMatchObject({
+      repositoryUrl: 'https://github.com/JMDcore/esp32-edgeos-studio',
+      demoUrl: '/edgeos/',
+    });
     expect(portfolioContent.projects.find(({ id }) => id === 'own-installer')?.repositoryUrl)
       .toBe('https://github.com/JMDcore/Own-Installer');
     expect(portfolioContent.contact.email).toMatch(/@/);
@@ -34,6 +39,7 @@ describe('portfolioContent', () => {
       'ClientFlow',
       'ChangeLens',
       'Own-Installer',
+      'EdgeOS Studio',
     ]);
   });
 

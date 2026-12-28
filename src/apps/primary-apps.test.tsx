@@ -130,7 +130,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 01 de 05')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 01 de 06')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
     expect(screen.queryByText('Trabajo seleccionado.')).not.toBeInTheDocument();
     expect(
@@ -195,6 +195,7 @@ describe('primary portfolio apps', () => {
     ['hookshield', 'HookShield', 'Inspector de entregas de HookShield', 'Inspección de entregas'],
     ['changelens', 'ChangeLens', 'Comparación de cambios detectados por ChangeLens', 'Cambios detectados'],
     ['own-installer', 'Own-Installer', 'Editor de recetas de Own-Installer', 'Constructor de instaladores'],
+    ['edgeos-studio', 'EdgeOS Studio', 'Señales del sensor y de la salida de Estación de nivel en EdgeOS Studio', 'Estación de nivel'],
   ])('presents %s with a dedicated product showcase', (projectId, projectName, imageName, showcaseTitle) => {
     window.history.replaceState(null, '', `#/projects/${projectId}`);
 
@@ -232,8 +233,9 @@ describe('primary portfolio apps', () => {
       expect.stringContaining('ClientFlow'),
       expect.stringContaining('ChangeLens'),
       expect.stringContaining('Own-Installer'),
+      expect.stringContaining('EdgeOS Studio'),
     ]);
-    expect(screen.getByText('Proyecto 02 de 05')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 02 de 06')).toBeInTheDocument();
   });
 
   it('links every public project case study to its real repository', () => {
@@ -245,7 +247,7 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 04 de 05')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 04 de 06')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Ingeniería' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
       'href',
@@ -259,6 +261,7 @@ describe('primary portfolio apps', () => {
     ['changelens', 'ChangeLens', 'CAMBIOS WEB'],
     ['hookshield', 'HookShield', 'SEGURIDAD DE WEBHOOKS'],
     ['own-installer', 'Own-Installer', 'RECETAS Y SETUP.EXE'],
+    ['edgeos-studio', 'EdgeOS Studio', 'SIMULADOR PARA ESP32'],
   ])('gives %s a product-specific visual identity', (projectId, projectName, identity) => {
     window.history.replaceState(null, '', `#/projects/${projectId}`);
 

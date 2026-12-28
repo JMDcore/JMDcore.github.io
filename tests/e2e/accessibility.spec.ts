@@ -45,7 +45,7 @@ test('adaptive mobile home has a valid accessible page structure', async ({ page
 
 test('native project explorer has no detectable axe violations', async ({ page }) => {
   await skipBoot(page);
-  for (const projectId of ['spoofscope', 'clientflow', 'changelens', 'hookshield']) {
+  for (const projectId of ['spoofscope', 'clientflow', 'changelens', 'hookshield', 'edgeos-studio']) {
     await page.goto(`/#/projects/${projectId}`);
     await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeVisible();
     await expectNoAxeViolations(page, '[data-window-id="window-projects"]');
