@@ -121,8 +121,8 @@ describe('primary portfolio apps', () => {
     expect(useWindowStore.getState().focusedWindowId).toBe('window-projects');
   });
 
-  it('opens Shift first and preserves the chosen relief in its public demo link', () => {
-    window.history.replaceState(null, '', '#/app/projects');
+  it('opens Shift in second position and preserves the chosen relief in its public demo link', () => {
+    window.history.replaceState(null, '', '#/projects/shift');
 
     render(
       <PortfolioRouter>
@@ -130,9 +130,9 @@ describe('primary portfolio apps', () => {
       </PortfolioRouter>,
     );
 
-    expect(screen.getByText('Proyecto 01 de 07')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 02 de 07')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Proyectos' })).toBeInTheDocument();
-    expect(screen.getByText('Proyecto principal')).toBeInTheDocument();
+    expect(screen.getByText('Demo · Código privado')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Shift' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /repositorio/i })).not.toBeInTheDocument();
     const demo = screen.getByRole('link', { name: 'Probar demo' });
@@ -145,10 +145,11 @@ describe('primary portfolio apps', () => {
     expect(demo).toHaveAttribute('href', '/shift/');
   });
 
-  it('keeps the EdgeOS Studio simulator and its source available as project two', () => {
-    window.history.replaceState(null, '', '#/projects/edgeos-studio');
+  it('opens EdgeOS Studio by default with its simulator and source', () => {
+    window.history.replaceState(null, '', '#/app/projects');
     render(<PortfolioRouter><ProjectsApp /></PortfolioRouter>);
-    expect(screen.getByText('Proyecto 02 de 07')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto 01 de 07')).toBeInTheDocument();
+    expect(screen.getByText('Proyecto principal')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'EdgeOS Studio' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Probar simulador' })).toHaveAttribute('href', '/edgeos/');
     expect(screen.getByRole('link', { name: /Abrir repositorio/i })).toHaveAttribute(
@@ -229,7 +230,7 @@ describe('primary portfolio apps', () => {
     expect(within(showcase).getByText(showcaseTitle)).toBeInTheDocument();
   });
 
-  it('leads with Shift and retains the relative order of the other projects', () => {
+  it('leads with EdgeOS Studio followed by Shift and retains the relative order of the other projects', () => {
     window.history.replaceState(null, '', '#/projects/hookshield');
 
     render(
@@ -240,8 +241,8 @@ describe('primary portfolio apps', () => {
 
     const projectList = screen.getByRole('complementary', { name: 'Lista de proyectos' });
     expect(within(projectList).getAllByRole('button').map((button) => button.textContent)).toEqual([
-      expect.stringContaining('Shift'),
       expect.stringContaining('EdgeOS Studio'),
+      expect.stringContaining('Shift'),
       expect.stringContaining('SpoofScope'),
       expect.stringContaining('HookShield'),
       expect.stringContaining('ClientFlow'),

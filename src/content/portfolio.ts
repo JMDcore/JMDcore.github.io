@@ -28,35 +28,6 @@ export const portfolioContent: PortfolioContent = {
   },
   projects: [
     {
-      id: 'shift',
-      name: 'Shift',
-      category: 'Planificación de turnos',
-      status: 'Demo · Código privado',
-      summary:
-        'Cubre una baja de última hora en el Hotel Nácar. Compara dos relevos y conserva las otras 34 plazas del cuadrante.',
-      problem:
-        'Lucía no puede cubrir la noche del sábado. ¿Quién puede sustituirla sin incumplir el descanso ni cambiar los demás turnos?',
-      solution:
-        'El responsable compara las horas y las noches seguidas de cada candidato. El equipo conserva su calendario hasta que se publica la nueva versión.',
-      engineering:
-        'El motor contrasta cada relevo con las competencias, los contratos y la disponibilidad. El servidor valida el borrador y guarda cada publicación en PostgreSQL.',
-      evidence: [
-        'Comparación de candidatos con motivos de descarte',
-        'Historial de versiones y cambios de titular',
-        'Agenda personal e intercambios con aprobación',
-      ],
-      image: shiftImage,
-      imageAlt: 'El Hotel Nácar frente al mar bajo la luna de Tenerife',
-      identity: {
-        label: 'HOTEL NÁCAR',
-        frameLabel: 'Sábado 6 de febrero',
-        signals: ['Saúl Díaz', 'Ana Pérez', 'Turno de noche'],
-      },
-      stack: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'Playwright'],
-      demoUrl: '/shift/',
-      caseStudyUrl: '/shift/#caso',
-    },
-    {
       id: 'edgeos-studio',
       name: 'EdgeOS Studio',
       category: 'Sistemas embebidos · ESP32',
@@ -84,6 +55,35 @@ export const portfolioContent: PortfolioContent = {
       stack: ['React', 'TypeScript', 'Electron', 'C++', 'ESP-IDF', 'QEMU'],
       repositoryUrl: 'https://github.com/JMDcore/esp32-edgeos-studio',
       demoUrl: '/edgeos/',
+    },
+    {
+      id: 'shift',
+      name: 'Shift',
+      category: 'Planificación de turnos',
+      status: 'Demo · Código privado',
+      summary:
+        'Cubre una baja de última hora en el Hotel Nácar. Compara dos relevos y conserva las otras 34 plazas del cuadrante.',
+      problem:
+        'Lucía no puede cubrir la noche del sábado. ¿Quién puede sustituirla sin incumplir el descanso ni cambiar los demás turnos?',
+      solution:
+        'El responsable compara las horas y las noches seguidas de cada candidato. El equipo conserva su calendario hasta que se publica la nueva versión.',
+      engineering:
+        'El motor contrasta cada relevo con las competencias, los contratos y la disponibilidad. El servidor valida el borrador y guarda cada publicación en PostgreSQL.',
+      evidence: [
+        'Comparación de candidatos con motivos de descarte',
+        'Historial de versiones y cambios de titular',
+        'Agenda personal e intercambios con aprobación',
+      ],
+      image: shiftImage,
+      imageAlt: 'El Hotel Nácar frente al mar bajo la luna de Tenerife',
+      identity: {
+        label: 'HOTEL NÁCAR',
+        frameLabel: 'Sábado 6 de febrero',
+        signals: ['Saúl Díaz', 'Ana Pérez', 'Turno de noche'],
+      },
+      stack: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'Playwright'],
+      demoUrl: '/shift/',
+      caseStudyUrl: '/shift/#caso',
     },
     {
       id: 'spoofscope',
@@ -238,24 +238,24 @@ export const portfolioContent: PortfolioContent = {
       kind: 'education',
     },
     {
-      id: 'shift',
-      date: 'Dic 2026',
-      sortOrder: 20261228.1,
-      title: 'Shift · planificación de turnos',
-      description: 'Planificación semanal con relevos, control de descansos y publicación de versiones.',
-      evidence: 'Demo interactiva y caso de estudio',
-      kind: 'project',
-      projectId: 'shift',
-    },
-    {
       id: 'edgeos-studio',
       date: 'Dic 2026',
-      sortOrder: 20261228,
+      sortOrder: 20261228.1,
       title: 'EdgeOS Studio · automatización para ESP32',
       description: 'Editor de flujos y simulador de sensores con firmware probado en QEMU.',
       evidence: 'Simulador interactivo y código en GitHub',
       kind: 'project',
       projectId: 'edgeos-studio',
+    },
+    {
+      id: 'shift',
+      date: 'Dic 2026',
+      sortOrder: 20261228,
+      title: 'Shift · planificación de turnos',
+      description: 'Planificación semanal con relevos, control de descansos y publicación de versiones.',
+      evidence: 'Demo interactiva y caso de estudio',
+      kind: 'project',
+      projectId: 'shift',
     },
     {
       id: 'spoofscope',

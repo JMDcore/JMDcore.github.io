@@ -653,7 +653,7 @@ test('guides a visitor through real desktop apps and returns control', async ({ 
 
   await tour.getByRole('button', { name: 'Siguiente' }).click();
   await tour.getByRole('button', { name: 'Siguiente' }).click();
-  await expect(page).toHaveURL(/#\/projects\/shift$/);
+  await expect(page).toHaveURL(/#\/projects\/edgeos-studio$/);
   await expect(page.getByRole('dialog', { name: 'Proyectos' })).toBeAttached();
 
   await tour.getByRole('button', { name: 'Cerrar visita' }).click();
@@ -683,15 +683,19 @@ test('reapplies reduced-motion settings after reload', async ({ page }) => {
 });
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 720 }, { width: 390, height: 844 }]) {
-  test(`Shift is the primary project and keeps the selected relief at ${viewport.width}px`, async ({ page }) => {
+  test(`Shift is the second project and keeps the selected relief at ${viewport.width}px`, async ({ page }) => {
     await skipBoot(page);
     await page.setViewportSize(viewport);
-    await page.goto(viewport.width === 1024 ? '/#/projects/shift' : '/#/app/projects');
+    await page.goto('/#/app/projects');
+    const projects = page.locator('.projects-app__list button');
+    await expect(projects.first()).toContainText('EdgeOS Studio');
+    await expect(projects.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(projects.nth(1)).toContainText('Shift');
+    await projects.nth(1).click();
     const card = page.locator('.projects-app[data-project="shift"]');
-    const first = card.locator('.projects-app__list button').first();
-    await expect(first).toContainText('Shift');
-    await expect(first).toHaveAttribute('aria-pressed', 'true');
-    await expect(card.getByText('Proyecto principal', { exact: true })).toBeVisible();
+    await expect(projects.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.getByText('Proyecto 02 de 07')).toBeVisible();
+    await expect(card.getByText('Demo · Código privado')).toBeVisible();
     await expect(card.getByRole('link', { name: /repositorio/i })).toHaveCount(0);
     const demo = card.getByRole('link', { name: 'Probar demo' });
     await expect(demo).toBeInViewport();
